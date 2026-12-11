@@ -370,6 +370,41 @@
     font-size: 0.78rem;
     color: var(--text-muted);
   }
+  .stat-card.clickable {
+    cursor: pointer;
+    transition: border-color var(--transition), transform var(--transition), background var(--transition);
+  }
+  .stat-card.clickable:hover {
+    border-color: var(--accent);
+    transform: translateY(-1px);
+    background: var(--surface-hover);
+  }
+  .refresh-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    padding: 0.75rem;
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--rag-a);
+    border-radius: 9px;
+    background: var(--surface-2);
+    margin-bottom: 0.6rem;
+  }
+  .refresh-item-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.4rem;
+  }
+  .refresh-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.45rem;
+    margin-top: 0.15rem;
+  }
 
   /* Stacked RAG Bar */
   .rag-bar {
@@ -1314,6 +1349,23 @@
         <button class="btn btn-danger btn-sm" onclick="executeSelectedReset()">Yes, Permanently Reset</button>
       </div>
     </div>
+  </div>
+</div>
+
+<!-- Spaced Repetition Refresh Modal -->
+<div class="modal-backdrop" id="refresh-modal" onclick="if(event.target===this) closeRefreshModal()">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="refresh-title">
+    <div class="section-heading">
+      <h2 id="refresh-title">&#9200; Spaced Repetition Refresh (&gt;21 Days)</h2>
+      <div style="display:flex;gap:0.4rem;flex-wrap:wrap;">
+        <button class="btn btn-primary btn-sm" id="refresh-confirm-all-btn" onclick="confirmAllStillGreen()" style="display:none;">&#10003; Confirm All Still Green</button>
+        <button class="btn btn-sm" onclick="closeRefreshModal()">&times; Close</button>
+      </div>
+    </div>
+    <p style="font-size:0.82rem;color:var(--text-muted);margin-bottom:0.85rem;">
+      Statements rated <strong>Green</strong> more than 21 days ago appear here so you can check you still remember them. Confirm if you are still confident, or downgrade to Amber/Red if you need another look.
+    </p>
+    <div id="refresh-list"></div>
   </div>
 </div>
 
@@ -2858,10 +2910,97 @@ function executeSelectedReset() {
   showToast(label);
 }
 
+/* ============================================================================
+   SPACED REPETITION REFRESH MODAL (>21 DAYS)
+   ============================================================================ */
+function getDueRefreshItems() {
+  const pool = getEligibleStatements(null, state.paper);
+  return pool
+    .filter(st => isDueForRefresh(st.id))
+    .sort((a, b) => (state.ratings[a.id]?.updated || 0) - (state.ratings[b.id]?.updated || 0));
+}
+
+function openRefreshModal() {
+  renderRefreshList();
+  document.getElementById("refresh-modal").classList.add("open");
+}
+
+function closeRefreshModal() {
+  document.getElementById("refresh-modal").classList.remove("open");
+}
+
+function renderRefreshList() {
+  const dueItems = getDueRefreshItems();
+  const wrap = document.getElementById("refresh-list");
+  const allBtn = document.getElementById("refresh-confirm-all-btn");
+  if (allBtn) allBtn.style.display = dueItems.length > 1 ? "inline-flex" : "none";
+
+  if (!dueItems.length) {
+    wrap.innerHTML = `
+      <div class="empty-state">
+        <p style="margin-bottom:0.45rem;"><strong>No Green statements are due for a refresh right now!</strong></p>
+        <p style="font-size:0.8rem;">Whenever you rate a statement <strong>Green</strong>, a 21-day spaced repetition timer starts. Once 21 days pass, it will automatically appear in this list so you can test your recall.</p>
+      </div>`;
+    return;
+  }
+
+  const colors = { biology: "#16a34a", chemistry: "#be123c", physics: "#1d4ed8" };
+  wrap.innerHTML = dueItems.map(st => {
+    const rec = state.ratings[st.id];
+    const daysAgo = Math.floor((Date.now() - (rec?.updated || Date.now())) / (1000 * 60 * 60 * 24));
+    const subjCap = st.subject.charAt(0).toUpperCase() + st.subject.slice(1);
+    return `
+      <div class="refresh-item">
+        <div class="refresh-item-top">
+          <div style="font-size:0.74rem;font-weight:800;color:${colors[st.subject]};">
+            ${subjCap} &bull; Paper ${st.paper} &bull; ${escapeHTML(st.section)}
+          </div>
+          <span class="badge badge-refresh">&#9200; ${daysAgo} day${daysAgo === 1 ? "" : "s"} ago</span>
+        </div>
+        <div style="font-size:0.86rem;"><strong>${st.num}.</strong> ${escapeHTML(st.text)}</div>
+        <div class="refresh-actions">
+          <div style="display:flex;gap:0.35rem;flex-wrap:wrap;">
+            <button class="rag-btn active" data-val="G" style="padding:0 0.65rem;" onclick="confirmStillGreen('${st.id}')">&#10003; Still Green</button>
+            <button class="rag-btn" data-val="A" title="Downgrade to Amber" onclick="downgradeFromRefresh('${st.id}','A')">&#8764; A</button>
+            <button class="rag-btn" data-val="R" title="Downgrade to Red" onclick="downgradeFromRefresh('${st.id}','R')">&#10005; R</button>
+          </div>
+          <button class="btn btn-sm" onclick="closeRefreshModal(); jumpToSection('${st.subject}','${st.section.replace(/'/g, "\'")}','${state.paper}')">Open Topic &rarr;</button>
+        </div>
+      </div>`;
+  }).join("");
+}
+
+function confirmStillGreen(id) {
+  state.ratings[id] = { val: "G", updated: Date.now() };
+  saveState();
+  render();
+  renderRefreshList();
+  showToast("Confirmed Green — 21-day timer reset!");
+}
+
+function downgradeFromRefresh(id, val) {
+  rateStatement(id, val, false);
+  renderRefreshList();
+}
+
+function confirmAllStillGreen() {
+  const dueItems = getDueRefreshItems();
+  if (!dueItems.length) return;
+  const now = Date.now();
+  dueItems.forEach(st => {
+    state.ratings[st.id] = { val: "G", updated: now };
+  });
+  saveState();
+  render();
+  renderRefreshList();
+  showToast(`Confirmed ${dueItems.length} statement${dueItems.length === 1 ? "" : "s"} still Green!`);
+}
+
 document.addEventListener("keydown", (e) => {
   if (e.key === "Escape") {
     closeResetModal();
     closeSprintModal();
+    closeRefreshModal();
   }
 });
 
@@ -3080,10 +3219,10 @@ function renderDashboard() {
         <div class="stat-value" style="color:var(--rag-g)">${state.redsConquered || 0}</div>
         <div class="stat-sub">Statements turned from Red &rarr; Amber/Green</div>
       </div>
-      <div class="card stat-card">
+      <div class="card stat-card clickable" onclick="openRefreshModal()" role="button" tabindex="0" aria-label="View Green items due for spaced repetition refresh" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openRefreshModal();}">
         <div class="stat-label">Spaced Repetition</div>
         <div class="stat-value" style="color:${overall.refresh > 0 ? "var(--rag-a)" : "var(--text)"}">${overall.refresh}</div>
-        <div class="stat-sub">Green items due a refresh (&gt;21 days)</div>
+        <div class="stat-sub">Green items due a refresh (&gt;21d) &bull; <strong>Click to review</strong></div>
       </div>
     </section>
 
