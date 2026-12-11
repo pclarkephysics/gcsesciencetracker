@@ -937,6 +937,109 @@
     cursor: pointer;
   }
 
+  /* Reset Modal & Danger Buttons */
+  .btn-danger-outline {
+    color: var(--rag-r);
+    border-color: var(--rag-r-border);
+    background: var(--rag-r-bg);
+  }
+  .btn-danger-outline:hover {
+    background: var(--rag-r);
+    border-color: var(--rag-r);
+    color: #fff;
+  }
+  .btn-danger {
+    background: var(--rag-r);
+    border-color: var(--rag-r);
+    color: #fff;
+  }
+  .btn-danger:hover:not(:disabled) {
+    filter: brightness(0.92);
+  }
+  .btn-danger:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+  .reset-backup-strip {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding: 0.6rem 0.75rem;
+    margin-bottom: 0.85rem;
+    border-radius: 9px;
+    background: var(--surface-2);
+    border: 1px dashed var(--border);
+    font-size: 0.78rem;
+  }
+  .reset-options-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+  }
+  .reset-option {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.65rem;
+    padding: 0.68rem 0.75rem;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    background: var(--surface-2);
+    cursor: pointer;
+    transition: border-color var(--transition), background var(--transition);
+  }
+  .reset-option:hover {
+    border-color: var(--accent);
+    background: var(--surface-hover);
+  }
+  .reset-option.master {
+    background: var(--rag-r-bg);
+    border-color: var(--rag-r-border);
+  }
+  .reset-option input[type="checkbox"] {
+    width: 17px;
+    height: 17px;
+    margin-top: 2px;
+    accent-color: var(--rag-r);
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .reset-option-body { flex: 1; min-width: 0; }
+  .reset-option-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+  }
+  .reset-option-title { font-size: 0.85rem; font-weight: 700; color: var(--text); }
+  .reset-option-desc { font-size: 0.75rem; color: var(--text-muted); margin-top: 2px; }
+  .reset-badge {
+    font-size: 0.71rem;
+    font-weight: 700;
+    padding: 0.12rem 0.48rem;
+    border-radius: 999px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+  }
+  .reset-warning-box {
+    background: var(--rag-r-bg);
+    border: 1.5px solid var(--rag-r-border);
+    border-radius: 10px;
+    padding: 0.9rem 1rem;
+    margin-bottom: 1rem;
+  }
+  .reset-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.5rem;
+    padding-top: 0.65rem;
+    border-top: 1px solid var(--border);
+  }
+
   /* Toast Notification */
   .toast {
     position: fixed;
@@ -1083,6 +1186,7 @@
       <button class="btn btn-sm" onclick="document.getElementById('import-file').click()">&#8679; Import Backup</button>
       <input type="file" id="import-file" accept=".json" style="display:none" onchange="importBackup(event)">
       <button class="btn btn-primary btn-sm" onclick="printPDFReport()">&#128424; Print / Save PDF Report</button>
+      <button class="btn btn-danger-outline btn-sm" onclick="openResetModal()">&#8634; Reset...</button>
     </div>
     <div class="utility-hint">
       <span><strong>Cloud Tip:</strong> Save your exported backup file to <strong>Google Drive</strong> to continue on another device.</span>
@@ -1108,6 +1212,108 @@
       Tackle these 5 priority Red/Amber statements from your current selection. Tick each off as you revise it, or update your confidence rating right here.
     </p>
     <div id="sprint-list"></div>
+  </div>
+</div>
+
+<!-- Reset Progress Modal (Two-Step Confirmation) -->
+<div class="modal-backdrop" id="reset-modal" onclick="if(event.target===this) closeResetModal()">
+  <div class="modal" style="max-width:520px;" role="dialog" aria-modal="true" aria-labelledby="reset-title">
+    <div class="section-heading">
+      <h2 id="reset-title">&#8634; Reset Tracker Data</h2>
+      <button class="btn btn-sm" onclick="closeResetModal()">&times; Close</button>
+    </div>
+
+    <!-- Step 1: Choose what to reset -->
+    <div id="reset-step-1">
+      <p style="font-size:0.83rem;color:var(--text-muted);margin-bottom:0.85rem;">
+        Choose which parts of the tracker you want to clear. You will be asked to confirm before anything is deleted.
+      </p>
+
+      <div class="reset-backup-strip">
+        <span><strong>Tip:</strong> Want to keep a copy first?</span>
+        <button class="btn btn-sm" onclick="exportBackup()">&#8681; Export Backup (.json)</button>
+      </div>
+
+      <div class="reset-options-list">
+        <label class="reset-option master">
+          <input type="checkbox" id="reset-opt-all" onchange="toggleResetAll(this.checked)">
+          <div class="reset-option-body">
+            <div class="reset-option-title">ALL (Reset Everything &amp; Start Fresh)</div>
+            <div class="reset-option-desc">Clears all ticked RAG ratings, Reds Conquered counter, mini-notes, and student name.</div>
+          </div>
+        </label>
+
+        <label class="reset-option">
+          <input type="checkbox" class="reset-sub-opt" id="reset-opt-ratings" onchange="syncResetCheckboxes()">
+          <div class="reset-option-body">
+            <div class="reset-option-top">
+              <span class="reset-option-title">All Ticked RAG Ratings (R / A / G)</span>
+              <span class="reset-badge" id="reset-count-ratings">0 rated</span>
+            </div>
+            <div class="reset-option-desc">Clears every Red, Amber, and Green rating across Biology, Chemistry &amp; Physics.</div>
+          </div>
+        </label>
+
+        <label class="reset-option">
+          <input type="checkbox" class="reset-sub-opt" id="reset-opt-reds" onchange="syncResetCheckboxes()">
+          <div class="reset-option-body">
+            <div class="reset-option-top">
+              <span class="reset-option-title">Reds Conquered Counter</span>
+              <span class="reset-badge" id="reset-count-reds">0</span>
+            </div>
+            <div class="reset-option-desc">Resets the "Reds Conquered" total back to 0.</div>
+          </div>
+        </label>
+
+        <label class="reset-option">
+          <input type="checkbox" class="reset-sub-opt" id="reset-opt-notes" onchange="syncResetCheckboxes()">
+          <div class="reset-option-body">
+            <div class="reset-option-top">
+              <span class="reset-option-title">Mini-Notes</span>
+              <span class="reset-badge" id="reset-count-notes">0 notes</span>
+            </div>
+            <div class="reset-option-desc">Removes all personal revision notes saved on statements.</div>
+          </div>
+        </label>
+
+        <label class="reset-option">
+          <input type="checkbox" class="reset-sub-opt" id="reset-opt-name" onchange="syncResetCheckboxes()">
+          <div class="reset-option-body">
+            <div class="reset-option-top">
+              <span class="reset-option-title">Student Name</span>
+              <span class="reset-badge" id="reset-count-name">Empty</span>
+            </div>
+            <div class="reset-option-desc">Clears the saved student name shown on PDF reports.</div>
+          </div>
+        </label>
+      </div>
+
+      <div class="reset-footer">
+        <button class="btn btn-sm" onclick="closeResetModal()">Cancel</button>
+        <button class="btn btn-danger btn-sm" id="reset-next-btn" onclick="goToResetConfirm()" disabled>Continue &rarr;</button>
+      </div>
+    </div>
+
+    <!-- Step 2: Final confirmation (double prompt) -->
+    <div id="reset-step-2" style="display:none;">
+      <div class="reset-warning-box">
+        <div style="font-weight:800;font-size:0.92rem;color:var(--rag-r);margin-bottom:0.35rem;">
+          &#9888; Final Confirmation: Are you sure?
+        </div>
+        <p style="font-size:0.83rem;margin-bottom:0.5rem;">
+          You are about to permanently clear the following data from this browser:
+        </p>
+        <ul id="reset-confirm-summary" style="padding-left:1.25rem;font-size:0.83rem;line-height:1.55;"></ul>
+        <p style="font-size:0.78rem;color:var(--text-muted);margin-top:0.6rem;">
+          This cannot be undone unless you exported a <strong>.json backup</strong> first.
+        </p>
+      </div>
+
+      <div class="reset-footer">
+        <button class="btn btn-sm" onclick="backToResetStep1()">&larr; Go Back</button>
+        <button class="btn btn-danger btn-sm" onclick="executeSelectedReset()">Yes, Permanently Reset</button>
+      </div>
+    </div>
   </div>
 </div>
 
@@ -2552,6 +2758,112 @@ function importBackup(event) {
   reader.readAsText(file);
   event.target.value = "";
 }
+
+/* ============================================================================
+   SELECTIVE RESET MODAL (TWO-STEP CONFIRMATION)
+   ============================================================================ */
+function openResetModal() {
+  const ratingsCount = Object.keys(state.ratings || {}).length;
+  const redsCount = state.redsConquered || 0;
+  const notesCount = Object.keys(state.notes || {}).length;
+  const nameVal = (state.studentName || "").trim();
+
+  document.getElementById("reset-count-ratings").textContent = `${ratingsCount} rated`;
+  document.getElementById("reset-count-reds").textContent = `${redsCount}`;
+  document.getElementById("reset-count-notes").textContent = `${notesCount} note${notesCount === 1 ? "" : "s"}`;
+  document.getElementById("reset-count-name").textContent = nameVal ? `"${nameVal}"` : "Empty";
+
+  // Start with everything unchecked so nothing can be wiped accidentally
+  document.getElementById("reset-opt-all").checked = false;
+  document.querySelectorAll(".reset-sub-opt").forEach(cb => { cb.checked = false; });
+  syncResetCheckboxes();
+
+  document.getElementById("reset-step-1").style.display = "block";
+  document.getElementById("reset-step-2").style.display = "none";
+  document.getElementById("reset-modal").classList.add("open");
+}
+
+function closeResetModal() {
+  document.getElementById("reset-modal").classList.remove("open");
+}
+
+function toggleResetAll(checked) {
+  document.querySelectorAll(".reset-sub-opt").forEach(cb => { cb.checked = checked; });
+  syncResetCheckboxes();
+}
+
+function syncResetCheckboxes() {
+  const subs = Array.from(document.querySelectorAll(".reset-sub-opt"));
+  const allChecked = subs.every(cb => cb.checked);
+  const anyChecked = subs.some(cb => cb.checked);
+  document.getElementById("reset-opt-all").checked = allChecked;
+  document.getElementById("reset-next-btn").disabled = !anyChecked;
+}
+
+function goToResetConfirm() {
+  const items = [];
+  if (document.getElementById("reset-opt-ratings").checked) {
+    const n = Object.keys(state.ratings || {}).length;
+    items.push(`<strong>All RAG confidence ratings</strong> (${n} statement${n === 1 ? "" : "s"} currently rated)`);
+  }
+  if (document.getElementById("reset-opt-reds").checked) {
+    items.push(`<strong>Reds Conquered counter</strong> (currently ${state.redsConquered || 0})`);
+  }
+  if (document.getElementById("reset-opt-notes").checked) {
+    const n = Object.keys(state.notes || {}).length;
+    items.push(`<strong>All mini-notes</strong> (${n} note${n === 1 ? "" : "s"} saved)`);
+  }
+  if (document.getElementById("reset-opt-name").checked) {
+    const nm = (state.studentName || "").trim();
+    items.push(`<strong>Student name</strong> (${nm ? `"${escapeHTML(nm)}"` : "currently empty"})`);
+  }
+  if (!items.length) return;
+
+  document.getElementById("reset-confirm-summary").innerHTML = items.map(i => `<li>${i}</li>`).join("");
+  document.getElementById("reset-step-1").style.display = "none";
+  document.getElementById("reset-step-2").style.display = "block";
+}
+
+function backToResetStep1() {
+  document.getElementById("reset-step-2").style.display = "none";
+  document.getElementById("reset-step-1").style.display = "block";
+}
+
+function executeSelectedReset() {
+  const cleared = [];
+  if (document.getElementById("reset-opt-ratings").checked) {
+    state.ratings = {};
+    cleared.push("RAG ratings");
+  }
+  if (document.getElementById("reset-opt-reds").checked) {
+    state.redsConquered = 0;
+    cleared.push("Reds Conquered counter");
+  }
+  if (document.getElementById("reset-opt-notes").checked) {
+    state.notes = {};
+    state.openNotes = {};
+    cleared.push("mini-notes");
+  }
+  if (document.getElementById("reset-opt-name").checked) {
+    state.studentName = "";
+    cleared.push("student name");
+  }
+
+  saveState();
+  applyChrome();
+  render();
+  closeResetModal();
+
+  const label = cleared.length === 4 ? "All tracker data has been reset." : `Reset complete: cleared ${cleared.join(", ")}.`;
+  showToast(label);
+}
+
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") {
+    closeResetModal();
+    closeSprintModal();
+  }
+});
 
 /* ============================================================================
    GOOGLE CLASSROOM ONE-PAGE PDF REPORT (@media print)
