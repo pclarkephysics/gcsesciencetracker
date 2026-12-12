@@ -246,6 +246,14 @@
     transition: background var(--transition);
   }
   .icon-btn:hover { background: rgba(255,255,255,0.22); }
+  .spec-btn {
+    text-decoration: none;
+  }
+  .spec-btn svg {
+    width: 13px;
+    height: 13px;
+    flex-shrink: 0;
+  }
 
   /* Subject Navigation Bar */
   .nav-bar {
@@ -641,6 +649,234 @@
     margin-top: 0.15rem;
   }
 
+  /* Visual Progress Guides (Tree, Geode, Prism) */
+  .viz-showcase-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.85rem;
+    margin-bottom: 1.05rem;
+  }
+  @media (max-width: 960px) {
+    .viz-showcase-grid { grid-template-columns: 1fr; }
+  }
+  .viz-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 0.78rem 0.88rem 0.7rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.38rem;
+    cursor: pointer;
+    transition: border-color var(--transition), background var(--transition), transform 0.16s ease, box-shadow 0.16s ease;
+  }
+  .viz-card:hover, .viz-card:focus-visible {
+    border-color: var(--accent);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(15, 23, 42, 0.08);
+    outline: none;
+  }
+  .viz-card-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    cursor: pointer;
+  }
+  .viz-card-title {
+    font-size: 0.94rem;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+  .viz-card-sub {
+    font-size: 0.74rem;
+    color: var(--text-muted);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.4rem;
+  }
+  .viz-svg-wrap {
+    width: 100%;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 0.35rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+  .viz-svg-wrap svg {
+    width: 100%;
+    height: auto;
+    max-height: 255px;
+    display: block;
+    user-select: none;
+  }
+  .viz-showcase-grid .viz-svg-wrap {
+    padding: 0.25rem;
+  }
+  .viz-showcase-grid .viz-svg-wrap svg {
+    max-height: 205px;
+  }
+  .viz-subject-panel {
+    margin-top: 0.85rem;
+    padding-top: 0.85rem;
+    border-top: 1px dashed var(--border);
+  }
+  .viz-subject-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.45fr) minmax(240px, 1fr);
+    gap: 0.9rem;
+    align-items: center;
+    margin-top: 0.65rem;
+  }
+  @media (max-width: 820px) {
+    .viz-subject-layout { grid-template-columns: 1fr; }
+  }
+  .viz-subject-layout .viz-svg-wrap svg {
+    max-height: 330px;
+  }
+  .viz-topic-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
+    gap: 0.4rem;
+  }
+  .viz-topic-pill {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.4rem;
+    padding: 0.38rem 0.58rem;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    font-size: 0.75rem;
+    cursor: pointer;
+    transition: border-color var(--transition), background var(--transition);
+    text-align: left;
+  }
+  .viz-topic-pill:hover {
+    border-color: var(--accent);
+    background: var(--surface-hover);
+  }
+  .viz-node {
+    cursor: pointer;
+    transition: transform 0.14s ease, opacity 0.14s ease;
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+  .viz-node:hover, .viz-node:focus {
+    transform: scale(1.55);
+    outline: none;
+  }
+  .viz-lbl {
+    font-size: 9.5px;
+    font-weight: 800;
+    fill: var(--text-muted);
+    font-family: var(--font-sans);
+    pointer-events: none;
+  }
+  .viz-sub-lbl {
+    font-size: 6.2px;
+    font-weight: 700;
+    font-family: var(--font-sans);
+    pointer-events: none;
+  }
+
+  /* Gentle Visual Animations (~1.8s - 2.4s continuous loops) */
+  @keyframes bioBranchSway {
+    0%, 100% { transform: rotate(-1.35deg); }
+    50% { transform: rotate(1.55deg); }
+  }
+  .bio-branch {
+    transform-box: view-box;
+    animation: bioBranchSway 2.3s ease-in-out infinite;
+  }
+  .bio-branch:hover, .bio-branch:focus-within {
+    animation-play-state: paused;
+  }
+
+  @keyframes chemTileGlow {
+    0%, 100% { opacity: 0; }
+    18% { opacity: 0.6; }
+    42% { opacity: 0.08; }
+    62% { opacity: 0; }
+  }
+  .chem-glow-overlay {
+    pointer-events: none;
+    animation: chemTileGlow 3.2s ease-in-out infinite;
+  }
+
+  @keyframes electricPulse {
+    0% { stroke-dashoffset: 100; }
+    100% { stroke-dashoffset: 0; }
+  }
+  .phys-pulse-core, .phys-pulse-glow {
+    fill: none;
+    stroke-linecap: round;
+    pointer-events: none;
+    animation: electricPulse 1.75s linear infinite;
+  }
+  .phys-pulse-core {
+    stroke-dasharray: 9 91;
+  }
+  .phys-pulse-glow {
+    stroke-dasharray: 15 85;
+  }
+
+  @keyframes gridHubPulse {
+    0%, 100% { opacity: 0.35; transform: scale(1); }
+    50% { opacity: 0.85; transform: scale(1.09); }
+  }
+  .phys-hub-ring {
+    transform-box: fill-box;
+    transform-origin: center;
+    pointer-events: none;
+    animation: gridHubPulse 1.8s ease-in-out infinite;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .bio-branch, .chem-glow-overlay, .phys-pulse-core, .phys-pulse-glow, .phys-hub-ring {
+      animation: none !important;
+    }
+  }
+  .viz-tooltip {
+    position: fixed;
+    z-index: 150;
+    max-width: 310px;
+    background: var(--surface);
+    color: var(--text);
+    border: 1.5px solid var(--accent);
+    border-radius: 10px;
+    padding: 0.6rem 0.75rem;
+    box-shadow: var(--shadow-lg);
+    font-size: 0.78rem;
+    line-height: 1.4;
+    pointer-events: none;
+    opacity: 0;
+    transform: translateY(4px);
+    transition: opacity 0.12s ease, transform 0.12s ease;
+  }
+  .viz-tooltip.show {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  @keyframes stmtPulse {
+    0% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.55); }
+    50% { box-shadow: 0 0 0 6px rgba(220, 38, 38, 0.18); }
+    100% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0); }
+  }
+  .stmt-highlight {
+    animation: stmtPulse 1.6s ease-out 2;
+    outline: 2px solid var(--accent);
+    border-radius: 8px;
+  }
+
   /* Subject View Filter Toolbar */
   .filter-toolbar {
     background: var(--surface);
@@ -957,19 +1193,47 @@
     display: flex;
     align-items: flex-start;
     gap: 0.65rem;
-    padding: 0.7rem;
+    padding: 0.75rem;
     border: 1px solid var(--border);
     border-radius: 9px;
     background: var(--surface-2);
-    margin-bottom: 0.55rem;
+    margin-bottom: 0.6rem;
   }
-  .sprint-item.done { opacity: 0.62; text-decoration: line-through; }
+  .sprint-item.done { opacity: 0.62; }
+  .sprint-item.done .sprint-stmt-text { text-decoration: line-through; }
   .sprint-item input[type="checkbox"] {
     width: 18px;
     height: 18px;
     margin-top: 2px;
     accent-color: var(--accent);
     cursor: pointer;
+    flex-shrink: 0;
+  }
+  .sprint-item-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.4rem;
+    margin-bottom: 0.25rem;
+  }
+  .sprint-topic-btn {
+    border: none;
+    background: transparent;
+    padding: 0;
+    text-align: left;
+    font-size: 0.75rem;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .sprint-topic-btn:hover { text-decoration: underline; }
+  .sprint-controls-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.4rem;
+    margin-bottom: 0.1rem;
   }
 
   /* Reset Modal & Danger Buttons */
@@ -1155,6 +1419,366 @@
     }
     .pr-reds li { break-inside: avoid; margin-bottom: 3px; }
   }
+
+  /* Welcome / Onboarding Modal */
+  .welcome-modal {
+    max-width: 540px;
+    padding: 1.5rem;
+  }
+  .welcome-header {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    margin-bottom: 1rem;
+    padding-bottom: 0.85rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .welcome-logo {
+    width: 54px;
+    height: 54px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    overflow: hidden;
+    background: #141416;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .welcome-logo img, .welcome-logo svg {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+  .onboard-group {
+    margin-bottom: 0.95rem;
+  }
+  .onboard-label {
+    display: block;
+    font-size: 0.8rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    color: var(--text-muted);
+    margin-bottom: 0.4rem;
+  }
+  .choice-grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.55rem;
+  }
+  @media (max-width: 480px) {
+    .choice-grid-2 { grid-template-columns: 1fr; }
+  }
+  .choice-card {
+    border: 2px solid var(--border);
+    background: var(--surface-2);
+    border-radius: 10px;
+    padding: 0.68rem 0.8rem;
+    text-align: left;
+    transition: all var(--transition);
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .choice-card:hover {
+    border-color: var(--accent);
+    background: var(--surface-hover);
+  }
+  .choice-card.active {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+  }
+  .choice-card-title {
+    font-size: 0.88rem;
+    font-weight: 800;
+    color: var(--text);
+  }
+  .choice-card-sub {
+    font-size: 0.74rem;
+    color: var(--text-muted);
+  }
+
+  /* Greeting & Year 11 Exam Countdown Banner */
+  .greeting-banner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.65rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--accent);
+    border-radius: var(--radius);
+    padding: 0.75rem 1rem;
+    margin-bottom: 0.95rem;
+    box-shadow: var(--shadow);
+  }
+  .greeting-title {
+    font-size: 0.96rem;
+    font-weight: 800;
+    color: var(--text);
+  }
+  .greeting-sub {
+    font-size: 0.77rem;
+    color: var(--text-muted);
+  }
+  .countdown-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 0.95rem 1.05rem;
+    margin-bottom: 1.05rem;
+  }
+  .countdown-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+  .countdown-timers {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+  .cd-pill {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 0.55rem 0.85rem;
+    min-width: 195px;
+  }
+  .cd-pill-label {
+    font-size: 0.7rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    color: var(--text-muted);
+  }
+  .cd-pill-time {
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: var(--accent);
+    line-height: 1.25;
+    margin: 2px 0;
+  }
+  .cd-pill-date {
+    font-size: 0.73rem;
+    color: var(--text-muted);
+  }
+  .cd-schedule-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 0.55rem;
+    margin-top: 0.85rem;
+    padding-top: 0.85rem;
+    border-top: 1px dashed var(--border);
+  }
+  .cd-exam-row {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 0.55rem 0.7rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.78rem;
+  }
+
+  /* Slide-Out Reference Drawer (Physics Equations & Chemistry Periodic Table) */
+  .drawer-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.55);
+    z-index: 110;
+    justify-content: flex-end;
+  }
+  .drawer-backdrop.open {
+    display: flex;
+  }
+  .ref-drawer {
+    background: var(--surface);
+    color: var(--text);
+    width: 100%;
+    max-width: 780px;
+    height: 100%;
+    overflow-y: auto;
+    box-shadow: -8px 0 32px rgba(0, 0, 0, 0.28);
+    border-left: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    animation: drawerSlideIn 0.22s ease-out;
+  }
+  .ref-drawer.wide {
+    max-width: 1080px;
+  }
+  @keyframes drawerSlideIn {
+    from { transform: translateX(36px); opacity: 0.6; }
+    to { transform: translateX(0); opacity: 1; }
+  }
+  .drawer-header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: var(--header-bg);
+    color: #fff;
+    padding: 0.9rem 1.15rem;
+    border-bottom: 3px solid var(--header-accent);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.6rem;
+  }
+  .drawer-header h2 {
+    font-size: 1.05rem;
+    font-weight: 800;
+    color: #fff;
+  }
+  .drawer-header p {
+    font-size: 0.76rem;
+    color: rgba(255,255,255,0.8);
+    margin-top: 2px;
+  }
+  .drawer-body {
+    padding: 1rem 1.15rem 2rem;
+    flex: 1;
+  }
+  .drawer-tip {
+    background: var(--accent-soft);
+    border: 1px solid var(--accent-border);
+    border-radius: 9px;
+    padding: 0.65rem 0.85rem;
+    font-size: 0.8rem;
+    margin-bottom: 0.9rem;
+    color: var(--text);
+  }
+
+  /* Equation Sheet Table inside Drawer */
+  .eq-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.83rem;
+  }
+  .eq-table th {
+    text-align: left;
+    background: var(--surface-2);
+    border-bottom: 2px solid var(--border);
+    padding: 0.55rem 0.65rem;
+    font-size: 0.74rem;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    color: var(--text-muted);
+  }
+  .eq-table td {
+    padding: 0.62rem 0.65rem;
+    border-bottom: 1px solid var(--border);
+    vertical-align: middle;
+  }
+  .eq-table tr:hover td {
+    background: var(--surface-hover);
+  }
+  .eq-sym {
+    font-family: "Cambria Math", "Times New Roman", Georgia, serif;
+    font-size: 0.98rem;
+    font-weight: 700;
+    white-space: nowrap;
+    color: var(--accent);
+  }
+
+  /* Official AQA Periodic Table Grid inside Drawer */
+  .pt-scroll-wrap {
+    overflow-x: auto;
+    padding-bottom: 0.5rem;
+  }
+  .pt-grid {
+    display: grid;
+    grid-template-columns: repeat(18, minmax(49px, 1fr));
+    gap: 3px;
+    min-width: 920px;
+  }
+  .pt-group-hdr {
+    text-align: center;
+    font-weight: 800;
+    font-size: 0.78rem;
+    color: var(--accent);
+    padding: 0.25rem 0;
+  }
+  .pt-cell {
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    border-radius: 5px;
+    padding: 3px 2px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 58px;
+    transition: transform 0.12s ease, border-color 0.12s ease, background 0.12s ease;
+  }
+  .pt-cell:hover {
+    transform: scale(1.12);
+    z-index: 5;
+    border-color: var(--accent);
+    background: var(--surface);
+    box-shadow: var(--shadow);
+  }
+  .pt-cell.pt-highlight {
+    background: var(--accent-soft);
+    border: 2px solid var(--accent);
+  }
+  .pt-cell.pt-dim {
+    opacity: 0.3;
+  }
+  .pt-mass {
+    font-size: 0.6rem;
+    color: var(--text-muted);
+    line-height: 1.05;
+  }
+  .pt-sym {
+    font-size: 0.88rem;
+    font-weight: 800;
+    color: var(--text);
+    line-height: 1.1;
+  }
+  .pt-name {
+    font-size: 0.52rem;
+    color: var(--text-muted);
+    line-height: 1.05;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .pt-num {
+    font-size: 0.6rem;
+    font-weight: 700;
+    color: var(--accent);
+    line-height: 1.05;
+  }
+  .pt-key-box {
+    grid-column: 4 / span 4;
+    grid-row: 2 / span 2;
+    border: 1.5px solid var(--accent);
+    background: var(--surface);
+    border-radius: 8px;
+    padding: 0.45rem 0.65rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.65rem;
+    font-size: 0.72rem;
+  }
+  .pt-key-sample {
+    border: 1.5px solid var(--text);
+    border-radius: 5px;
+    padding: 3px 8px;
+    text-align: center;
+    min-width: 54px;
+  }
+
 </style>
 </head>
 <body>
@@ -1169,6 +1793,10 @@
       </div>
     </div>
     <div class="header-controls">
+      <div class="seg-group" role="group" aria-label="Year Group">
+        <button class="seg-btn" id="btn-y10" onclick="setYearGroup('Y10')">Y10</button>
+        <button class="seg-btn" id="btn-y11" onclick="setYearGroup('Y11')">Y11</button>
+      </div>
       <div class="seg-group" role="group" aria-label="Course">
         <button class="seg-btn" id="btn-trilogy" onclick="setCourse('trilogy')">Trilogy</button>
         <button class="seg-btn" id="btn-separate" onclick="setCourse('separate')">Separate</button>
@@ -1177,6 +1805,20 @@
         <button class="seg-btn" id="btn-foundation" onclick="setTier('foundation')">Foundation</button>
         <button class="seg-btn" id="btn-higher" onclick="setTier('higher')">Higher</button>
       </div>
+      <a class="icon-btn spec-btn"
+         id="spec-btn"
+         href="https://www.aqa.org.uk/subjects/science/gcse"
+         target="_blank"
+         rel="noopener noreferrer"
+         title="Open AQA Specification"
+         aria-label="Open AQA Specification">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+          <polyline points="15 3 21 3 21 9"></polyline>
+          <line x1="10" y1="14" x2="21" y2="3"></line>
+        </svg>
+        <span id="spec-btn-label">Spec</span>
+      </a>
       <button class="icon-btn" id="theme-toggle" onclick="toggleTheme()" aria-label="Toggle dark or light mode">
         <span id="theme-icon"></span>
         <span id="theme-label">Dark</span>
@@ -1244,7 +1886,7 @@
       </div>
     </div>
     <p style="font-size:0.82rem;color:var(--text-muted);margin-bottom:0.85rem;">
-      Tackle these 5 priority Red/Amber statements from your current selection. Tick each off as you revise it, or update your confidence rating right here.
+      Tackle these 5 priority Red/Amber statements from your current selection. Launch BBC Bitesize, Cognito, or PMT directly below, click <strong>Open in Topic</strong> to jump straight to that statement, or update your RAG rating right here.
     </p>
     <div id="sprint-list"></div>
   </div>
@@ -1374,6 +2016,92 @@
 
 <!-- Celebratory Toast -->
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- Interactive Visual Node Tooltip -->
+<div class="viz-tooltip" id="viz-tooltip" role="tooltip" aria-hidden="true"></div>
+
+
+<!-- First-Visit Welcome & Onboarding Modal -->
+<div class="modal-backdrop" id="welcome-modal">
+  <div class="modal welcome-modal" role="dialog" aria-modal="true" aria-labelledby="welcome-title">
+    <div class="welcome-header">
+      <div class="welcome-logo" id="welcome-logo-wrap"></div>
+      <div>
+        <h2 id="welcome-title" style="font-size:1.12rem;font-weight:800;">Welcome to St Romero's Science Tracker</h2>
+        <p style="font-size:0.8rem;color:var(--text-muted);">Set up your personal AQA GCSE Science specification in 10 seconds.</p>
+      </div>
+    </div>
+
+    <div class="onboard-group">
+      <label class="onboard-label" for="onboard-name">1. Your Name (for your personal greeting &amp; PDF reports)</label>
+      <input type="text" id="onboard-name" class="text-input" style="width:100%;" placeholder="e.g. Maya Patel">
+    </div>
+
+    <div class="onboard-group">
+      <span class="onboard-label">2. Your Year Group</span>
+      <div class="choice-grid-2">
+        <button type="button" class="choice-card" id="ob-year-Y10" onclick="selectOnboardYear('Y10')">
+          <span class="choice-card-title">Year 10</span>
+          <span class="choice-card-sub">Building core Paper 1 &amp; Paper 2 knowledge</span>
+        </button>
+        <button type="button" class="choice-card" id="ob-year-Y11" onclick="selectOnboardYear('Y11')">
+          <span class="choice-card-title">Year 11</span>
+          <span class="choice-card-sub">Includes May/June 2027 GCSE exam countdown</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="onboard-group">
+      <span class="onboard-label">3. Your GCSE Science Course</span>
+      <div class="choice-grid-2">
+        <button type="button" class="choice-card" id="ob-course-trilogy" onclick="selectOnboardCourse('trilogy')">
+          <span class="choice-card-title">Combined Science: Trilogy</span>
+          <span class="choice-card-sub">AQA 8464 (2 GCSEs &bull; hides Separate-only statements)</span>
+        </button>
+        <button type="button" class="choice-card" id="ob-course-separate" onclick="selectOnboardCourse('separate')">
+          <span class="choice-card-title">Separate Science (Triple)</span>
+          <span class="choice-card-sub">AQA 8461 / 8462 / 8463 (3 separate GCSEs)</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="onboard-group">
+      <span class="onboard-label">4. Your Exam Tier</span>
+      <div class="choice-grid-2">
+        <button type="button" class="choice-card" id="ob-tier-foundation" onclick="selectOnboardTier('foundation')">
+          <span class="choice-card-title">Foundation Tier</span>
+          <span class="choice-card-sub">Grades 1–5 (hides Higher Tier only statements)</span>
+        </button>
+        <button type="button" class="choice-card" id="ob-tier-higher" onclick="selectOnboardTier('higher')">
+          <span class="choice-card-title">Higher Tier</span>
+          <span class="choice-card-sub">Grades 4–9 (includes all Higher Tier statements)</span>
+        </button>
+      </div>
+    </div>
+
+    <p style="font-size:0.75rem;color:var(--text-muted);margin-bottom:0.9rem;">
+      Your browser remembers these choices automatically. If you ever change groups (e.g. moving between Separate and Trilogy), you can switch anytime in the top bar without losing your saved ratings.
+    </p>
+
+    <div style="display:flex;justify-content:flex-end;gap:0.5rem;">
+      <button type="button" class="btn btn-primary" style="width:100%;padding:0.65rem;" onclick="completeOnboarding()">Start Tracking My Progress &rarr;</button>
+    </div>
+  </div>
+</div>
+
+<!-- Slide-Out Reference Drawer (Physics Equations / Chemistry Periodic Table) -->
+<div class="drawer-backdrop" id="ref-drawer-backdrop" onclick="if(event.target===this) closeRefDrawer()">
+  <aside class="ref-drawer" id="ref-drawer" role="dialog" aria-modal="true" aria-labelledby="ref-drawer-title">
+    <div class="drawer-header">
+      <div>
+        <h2 id="ref-drawer-title">Reference Sheet</h2>
+        <p id="ref-drawer-sub">AQA GCSE Science Insert</p>
+      </div>
+      <button type="button" class="icon-btn" onclick="closeRefDrawer()">&times; Close</button>
+    </div>
+    <div class="drawer-body" id="ref-drawer-body"></div>
+  </aside>
+</div>
 
 <script>
 /* ============================================================================
@@ -2440,23 +3168,41 @@ function getRevisionLinks(subject, sectionName) {
 /* ============================================================================
    APP STATE & PERSISTENCE (localStorage)
    ============================================================================ */
+
+/* ============================================================================
+   EDITABLE YEAR 11 GCSE EXAM DATES (MAY / JUNE 2027 — AQA TIMETABLE)
+   Update any ISO date/time below and commit to GitHub to update all students.
+   ============================================================================ */
+const EXAM_DATES_2027 = [
+  { id: "b1", subject: "biology",   paper: "1", label: "Biology Paper 1",   code: "8461/1 & 8464/B/1", dateStr: "Tue 11 May 2027 (AM)", iso: "2027-05-11T09:00:00" },
+  { id: "c1", subject: "chemistry", paper: "1", label: "Chemistry Paper 1", code: "8462/1 & 8464/C/1", dateStr: "Mon 17 May 2027 (AM)", iso: "2027-05-17T09:00:00" },
+  { id: "p1", subject: "physics",   paper: "1", label: "Physics Paper 1",   code: "8463/1 & 8464/P/1", dateStr: "Tue 25 May 2027 (AM)", iso: "2027-05-25T09:00:00" },
+  { id: "b2", subject: "biology",   paper: "2", label: "Biology Paper 2",   code: "8461/2 & 8464/B/2", dateStr: "Thu 10 Jun 2027 (AM)", iso: "2027-06-10T09:00:00" },
+  { id: "c2", subject: "chemistry", paper: "2", label: "Chemistry Paper 2", code: "8462/2 & 8464/C/2", dateStr: "Tue 15 Jun 2027 (AM)", iso: "2027-06-15T09:00:00" },
+  { id: "p2", subject: "physics",   paper: "2", label: "Physics Paper 2",   code: "8463/2 & 8464/P/2", dateStr: "Fri 18 Jun 2027 (AM)", iso: "2027-06-18T09:00:00" }
+];
+
 const STORAGE_KEY = "st_romeros_gcse_science_v1";
 const REFRESH_DAYS = 21;
 
 let state = {
   theme: "light",
+  yearGroup: "Y11",     // "Y10" | "Y11"
   course: "separate",   // "trilogy" | "separate"
   tier: "higher",       // "foundation" | "higher"
+  onboarded: false,     // true once student completes first-visit setup
+  showAllExams: false,
   subject: "dashboard", // "dashboard" | "biology" | "chemistry" | "physics"
   paper: "all",         // "all" | "1" | "2"
   search: "",
-  chip: "all",          // "all"|"R"|"A"|"G"|"U"|"refresh"|"rp"|"math"
+  chip: "all",          // "all"|"R"|"A"|"G"|"U"|"refresh"|"rp"|"math"|"notes"
   studentName: "",
   redsConquered: 0,
   ratings: {},          // { [id]: { val: "R"|"A"|"G", updated: timestamp } }
   notes: {},            // { [id]: "student mini-note" }
   openSections: {},     // { [sectionKey]: true }
-  openNotes: {}         // { [id]: true }
+  openNotes: {},        // { [id]: true }
+  showSubjectVisual: true
 };
 
 function loadState() {
@@ -2469,6 +3215,11 @@ function loadState() {
       if (!state.notes) state.notes = {};
       if (!state.openSections) state.openSections = {};
       if (!state.openNotes) state.openNotes = {};
+      if (!state.yearGroup) state.yearGroup = "Y11";
+      // If returning user already had saved ratings/name before onboarding existed, mark onboarded
+      if (parsed.onboarded === undefined && (Object.keys(state.ratings).length > 0 || (state.studentName || "").trim().length > 0)) {
+        state.onboarded = true;
+      }
     }
   } catch (e) { console.warn("Could not read saved state:", e); }
 }
@@ -2477,12 +3228,15 @@ function saveState() {
   try {
     const toSave = {
       theme: state.theme,
+      yearGroup: state.yearGroup,
       course: state.course,
       tier: state.tier,
+      onboarded: state.onboarded,
       studentName: state.studentName,
       redsConquered: state.redsConquered,
       ratings: state.ratings,
-      notes: state.notes
+      notes: state.notes,
+      showSubjectVisual: state.showSubjectVisual
     };
     localStorage.setItem(STORAGE_KEY, JSON.stringify(toSave));
   } catch (e) { console.warn("Could not save state:", e); }
@@ -2575,6 +3329,8 @@ function applyChrome() {
   document.documentElement.setAttribute("data-theme", state.theme);
   document.documentElement.setAttribute("data-subject", state.subject);
 
+  document.getElementById("btn-y10").classList.toggle("active", state.yearGroup === "Y10");
+  document.getElementById("btn-y11").classList.toggle("active", state.yearGroup === "Y11");
   document.getElementById("btn-trilogy").classList.toggle("active", state.course === "trilogy");
   document.getElementById("btn-separate").classList.toggle("active", state.course === "separate");
   document.getElementById("btn-foundation").classList.toggle("active", state.tier === "foundation");
@@ -2582,7 +3338,46 @@ function applyChrome() {
 
   const courseTxt = state.course === "trilogy" ? "Combined Science: Trilogy (8464)" : "Separate Science (8461/8462/8463)";
   const tierTxt = state.tier === "foundation" ? "Foundation Tier" : "Higher Tier";
-  document.getElementById("spec-subtitle").textContent = `AQA GCSE ${courseTxt} • ${tierTxt}`;
+  document.getElementById("spec-subtitle").textContent = `${state.yearGroup} • AQA GCSE ${courseTxt} • ${tierTxt}`;
+
+  const specBtn = document.getElementById("spec-btn");
+  const specLabel = document.getElementById("spec-btn-label");
+  if (specBtn) {
+    const specMap = {
+      trilogy: {
+        url: "https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification",
+        label: "Spec (8464)",
+        title: "Open AQA GCSE Combined Science: Trilogy (8464) Specification"
+      },
+      biology: {
+        url: "https://www.aqa.org.uk/subjects/biology/gcse/biology-8461/specification",
+        label: "Spec (8461)",
+        title: "Open AQA GCSE Biology (8461) Specification"
+      },
+      chemistry: {
+        url: "https://www.aqa.org.uk/subjects/chemistry/gcse/chemistry-8462/specification",
+        label: "Spec (8462)",
+        title: "Open AQA GCSE Chemistry (8462) Specification"
+      },
+      physics: {
+        url: "https://www.aqa.org.uk/subjects/physics/gcse/physics-8463/specification",
+        label: "Spec (8463)",
+        title: "Open AQA GCSE Physics (8463) Specification"
+      },
+      separateDashboard: {
+        url: "https://www.aqa.org.uk/subjects/science/gcse",
+        label: "Spec",
+        title: "Open AQA GCSE Science Specifications"
+      }
+    };
+    const activeSpec = state.course === "trilogy"
+      ? specMap.trilogy
+      : (specMap[state.subject] || specMap.separateDashboard);
+    specBtn.href = activeSpec.url;
+    specBtn.title = activeSpec.title;
+    specBtn.setAttribute("aria-label", activeSpec.title);
+    if (specLabel) specLabel.textContent = activeSpec.label;
+  }
 
   document.getElementById("theme-label").textContent = state.theme === "dark" ? "Light" : "Dark";
   document.getElementById("theme-icon").innerHTML = state.theme === "dark" ? "&#9728;" : "&#9790;";
@@ -2600,10 +3395,73 @@ function toggleTheme() {
   state.theme = state.theme === "dark" ? "light" : "dark";
   saveState();
   applyChrome();
+  render();
 }
-function setCourse(c) { state.course = c; saveState(); applyChrome(); render(); }
+function setYearGroup(y) { state.yearGroup = y; saveState(); applyChrome(); render(); }
+function setCourse(c) {
+  state.course = c;
+  saveState();
+  applyChrome();
+  render();
+  // If Physics equation drawer is currently open, refresh its content immediately
+  if (document.getElementById("ref-drawer-backdrop").classList.contains("open") && activeRefDrawer === "physics") {
+    openPhysicsEquationDrawer();
+  }
+}
+
+/* ============================================================================
+   FIRST-VISIT WELCOME / ONBOARDING MODAL
+   ============================================================================ */
+let onboardDraft = { yearGroup: "Y11", course: "separate", tier: "higher" };
+
+function openWelcomeModal() {
+  onboardDraft = {
+    yearGroup: state.yearGroup || "Y11",
+    course: state.course || "separate",
+    tier: state.tier || "higher"
+  };
+  const nameInput = document.getElementById("onboard-name");
+  if (nameInput) nameInput.value = state.studentName || "";
+  renderLogoInto(document.getElementById("welcome-logo-wrap"));
+  syncOnboardCards();
+  document.getElementById("welcome-modal").classList.add("open");
+}
+
+function selectOnboardYear(y) { onboardDraft.yearGroup = y; syncOnboardCards(); }
+function selectOnboardCourse(c) { onboardDraft.course = c; syncOnboardCards(); }
+function selectOnboardTier(t) { onboardDraft.tier = t; syncOnboardCards(); }
+
+function syncOnboardCards() {
+  ["Y10", "Y11"].forEach(y => {
+    const el = document.getElementById(`ob-year-${y}`);
+    if (el) el.classList.toggle("active", onboardDraft.yearGroup === y);
+  });
+  ["trilogy", "separate"].forEach(c => {
+    const el = document.getElementById(`ob-course-${c}`);
+    if (el) el.classList.toggle("active", onboardDraft.course === c);
+  });
+  ["foundation", "higher"].forEach(t => {
+    const el = document.getElementById(`ob-tier-${t}`);
+    if (el) el.classList.toggle("active", onboardDraft.tier === t);
+  });
+}
+
+function completeOnboarding() {
+  const nameVal = (document.getElementById("onboard-name")?.value || "").trim();
+  state.studentName = nameVal;
+  state.yearGroup = onboardDraft.yearGroup;
+  state.course = onboardDraft.course;
+  state.tier = onboardDraft.tier;
+  state.onboarded = true;
+  saveState();
+  applyChrome();
+  render();
+  document.getElementById("welcome-modal").classList.remove("open");
+  const greetName = nameVal ? `, ${nameVal}` : "";
+  showToast(`Welcome${greetName}! Your ${state.yearGroup} ${state.course === "trilogy" ? "Trilogy" : "Separate"} (${state.tier}) tracker is ready.`);
+}
 function setTier(t) { state.tier = t; saveState(); applyChrome(); render(); }
-function setSubject(s) { state.subject = s; state.search = ""; state.chip = "all"; applyChrome(); render(); window.scrollTo({ top: 0, behavior: "smooth" }); }
+function setSubject(s) { state.subject = s; state.search = ""; state.chip = "all"; if (s !== "dashboard") state.showSubjectVisual = true; applyChrome(); render(); window.scrollTo({ top: 0, behavior: "smooth" }); }
 function setPaper(p) { state.paper = p; applyChrome(); render(); }
 function saveStudentName(val) { state.studentName = val; saveState(); }
 function setSearch(val) { state.search = val; renderSubjectSectionsOnly(); }
@@ -2677,6 +3535,36 @@ function jumpToSection(subject, secName, paper = "all") {
   }, 60);
 }
 
+function jumpToStatement(subject, secName, paper, stmtId) {
+  hideVizTooltip();
+  state.subject = subject;
+  state.paper = paper;
+  state.search = "";
+  state.chip = "all";
+  const key = sectionKey(subject, secName);
+  state.openSections[key] = true;
+  applyChrome();
+  render();
+  setTimeout(() => {
+    const row = document.getElementById(`stmt-${stmtId}`);
+    if (row) {
+      row.scrollIntoView({ behavior: "smooth", block: "center" });
+      row.classList.remove("stmt-highlight");
+      void row.offsetWidth;
+      row.classList.add("stmt-highlight");
+    } else {
+      const acc = document.getElementById(`acc-${key}`);
+      if (acc) acc.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  }, 75);
+}
+
+function toggleSubjectVisual() {
+  state.showSubjectVisual = !state.showSubjectVisual;
+  saveState();
+  render();
+}
+
 function toggleRevDropdown(e, id) {
   e.stopPropagation();
   const target = document.getElementById(id);
@@ -2695,6 +3583,223 @@ function showToast(msg) {
   t.classList.add("show");
   clearTimeout(toastTimer);
   toastTimer = setTimeout(() => t.classList.remove("show"), 3400);
+}
+
+
+/* ============================================================================
+   SLIDE-OUT REFERENCE DRAWERS (AQA PHYSICS EQUATIONS & CHEMISTRY PERIODIC TABLE)
+   ============================================================================ */
+let activeRefDrawer = null;
+let eqFilterMode = "all"; // "all" | "sep" | "ht"
+let eqSearchQuery = "";
+let ptSearchQuery = "";
+let ptGroupHighlight = "all"; // "all" | "g1" | "g7" | "g0" | "tm"
+
+// Official AQA GCSE Physics (8463 — all 35) & Combined Science: Trilogy (8464 — 28) Equations
+const AQA_PHYSICS_EQUATIONS = [
+  { topic: "Energy", words: "kinetic energy = 0.5 × mass × (speed)²", sym: "E_k = ½ m v²", sep: false, ht: false },
+  { topic: "Energy", words: "elastic potential energy = 0.5 × spring constant × (extension)²", sym: "E_e = ½ k e²", sep: false, ht: false },
+  { topic: "Energy", words: "gravitational potential energy = mass × gravitational field strength × height", sym: "E_p = m g h", sep: false, ht: false },
+  { topic: "Energy", words: "change in thermal energy = mass × specific heat capacity × temperature change", sym: "ΔE = m c Δθ", sep: false, ht: false },
+  { topic: "Energy", words: "power = energy transferred ÷ time", sym: "P = E ÷ t", sep: false, ht: false },
+  { topic: "Energy", words: "power = work done ÷ time", sym: "P = W ÷ t", sep: false, ht: false },
+  { topic: "Energy", words: "efficiency = useful output energy transfer ÷ total input energy transfer", sym: "—", sep: false, ht: false },
+  { topic: "Energy", words: "efficiency = useful power output ÷ total power input", sym: "—", sep: false, ht: false },
+  { topic: "Electricity", words: "charge flow = current × time", sym: "Q = I t", sep: false, ht: false },
+  { topic: "Electricity", words: "potential difference = current × resistance", sym: "V = I R", sep: false, ht: false },
+  { topic: "Electricity", words: "power = potential difference × current", sym: "P = V I", sep: false, ht: false },
+  { topic: "Electricity", words: "power = (current)² × resistance", sym: "P = I² R", sep: false, ht: false },
+  { topic: "Electricity", words: "energy transferred = power × time", sym: "E = P t", sep: false, ht: false },
+  { topic: "Electricity", words: "energy transferred = charge flow × potential difference", sym: "E = Q V", sep: false, ht: false },
+  { topic: "Particle Model", words: "density = mass ÷ volume", sym: "ρ = m ÷ V", sep: false, ht: false },
+  { topic: "Particle Model", words: "thermal energy for a change of state = mass × specific latent heat", sym: "E = m L", sep: false, ht: false },
+  { topic: "Particle Model", words: "for gases: pressure × volume = constant", sym: "p V = constant", sep: true, ht: false },
+  { topic: "Forces", words: "weight = mass × gravitational field strength", sym: "W = m g", sep: false, ht: false },
+  { topic: "Forces", words: "work done = force × distance (along the line of action of the force)", sym: "W = F s", sep: false, ht: false },
+  { topic: "Forces", words: "force applied to a spring = spring constant × extension", sym: "F = k e", sep: false, ht: false },
+  { topic: "Forces", words: "moment of a force = force × distance (normal to direction of force)", sym: "M = F d", sep: true, ht: false },
+  { topic: "Forces", words: "pressure = force normal to a surface ÷ area of that surface", sym: "p = F ÷ A", sep: true, ht: false },
+  { topic: "Forces", words: "pressure due to a column of liquid = height of column × density of liquid × gravitational field strength", sym: "p = h ρ g", sep: true, ht: true },
+  { topic: "Forces", words: "distance travelled = speed × time", sym: "s = v t", sep: false, ht: false },
+  { topic: "Forces", words: "acceleration = change in velocity ÷ time taken", sym: "a = Δv ÷ t", sep: false, ht: false },
+  { topic: "Forces", words: "(final velocity)² − (initial velocity)² = 2 × acceleration × distance", sym: "v² − u² = 2 a s", sep: false, ht: false },
+  { topic: "Forces", words: "resultant force = mass × acceleration", sym: "F = m a", sep: false, ht: false },
+  { topic: "Forces", words: "momentum = mass × velocity", sym: "p = m v", sep: false, ht: true },
+  { topic: "Forces", words: "force = change in momentum ÷ time taken", sym: "F = m Δv ÷ Δt", sep: true, ht: true },
+  { topic: "Waves", words: "period = 1 ÷ frequency", sym: "T = 1 ÷ f", sep: false, ht: false },
+  { topic: "Waves", words: "wave speed = frequency × wavelength", sym: "v = f λ", sep: false, ht: false },
+  { topic: "Waves", words: "magnification = image height ÷ object height", sym: "—", sep: true, ht: false },
+  { topic: "Magnetism", words: "force on a conductor (at right angles to a magnetic field) carrying a current = magnetic flux density × current × length", sym: "F = B I l", sep: false, ht: true },
+  { topic: "Magnetism", words: "potential difference across primary coil ÷ potential difference across secondary coil = number of turns in primary coil ÷ number of turns in secondary coil", sym: "V_p ÷ V_s = n_p ÷ n_s", sep: true, ht: true },
+  { topic: "Magnetism", words: "potential difference across primary coil × current in primary coil = potential difference across secondary coil × current in secondary coil", sym: "V_p I_p = V_s I_s", sep: false, ht: true }
+];
+
+// Official AQA Periodic Table Elements (1-118, lanthanoids 58-71 & actinoids 90-103 omitted per AQA insert)
+// Format: [atomicNum, sym, name, mass, row, col, groupTag]
+const AQA_PERIODIC_ELEMENTS = [
+  [1,"H","hydrogen","1",1,1,""], [2,"He","helium","4",1,18,"g0"],
+  [3,"Li","lithium","7",2,1,"g1"], [4,"Be","beryllium","9",2,2,""], [5,"B","boron","11",2,13,""], [6,"C","carbon","12",2,14,""], [7,"N","nitrogen","14",2,15,""], [8,"O","oxygen","16",2,16,""], [9,"F","fluorine","19",2,17,"g7"], [10,"Ne","neon","20",2,18,"g0"],
+  [11,"Na","sodium","23",3,1,"g1"], [12,"Mg","magnesium","24",3,2,""], [13,"Al","aluminium","27",3,13,""], [14,"Si","silicon","28",3,14,""], [15,"P","phosphorus","31",3,15,""], [16,"S","sulfur","32",3,16,""], [17,"Cl","chlorine","35.5",3,17,"g7"], [18,"Ar","argon","40",3,18,"g0"],
+  [19,"K","potassium","39",4,1,"g1"], [20,"Ca","calcium","40",4,2,""], [21,"Sc","scandium","45",4,3,"tm"], [22,"Ti","titanium","48",4,4,"tm"], [23,"V","vanadium","51",4,5,"tm"], [24,"Cr","chromium","52",4,6,"tm"], [25,"Mn","manganese","55",4,7,"tm"], [26,"Fe","iron","56",4,8,"tm"], [27,"Co","cobalt","59",4,9,"tm"], [28,"Ni","nickel","59",4,10,"tm"], [29,"Cu","copper","63.5",4,11,"tm"], [30,"Zn","zinc","65",4,12,"tm"], [31,"Ga","gallium","70",4,13,""], [32,"Ge","germanium","73",4,14,""], [33,"As","arsenic","75",4,15,""], [34,"Se","selenium","79",4,16,""], [35,"Br","bromine","80",4,17,"g7"], [36,"Kr","krypton","84",4,18,"g0"],
+  [37,"Rb","rubidium","85",5,1,"g1"], [38,"Sr","strontium","88",5,2,""], [39,"Y","yttrium","89",5,3,"tm"], [40,"Zr","zirconium","91",5,4,"tm"], [41,"Nb","niobium","93",5,5,"tm"], [42,"Mo","molybdenum","96",5,6,"tm"], [43,"Tc","technetium","[98]",5,7,"tm"], [44,"Ru","ruthenium","101",5,8,"tm"], [45,"Rh","rhodium","103",5,9,"tm"], [46,"Pd","palladium","106",5,10,"tm"], [47,"Ag","silver","108",5,11,"tm"], [48,"Cd","cadmium","112",5,12,"tm"], [49,"In","indium","115",5,13,""], [50,"Sn","tin","119",5,14,""], [51,"Sb","antimony","122",5,15,""], [52,"Te","tellurium","128",5,16,""], [53,"I","iodine","127",5,17,"g7"], [54,"Xe","xenon","131",5,18,"g0"],
+  [55,"Cs","caesium","133",6,1,"g1"], [56,"Ba","barium","137",6,2,""], [57,"La*","lanthanum","139",6,3,"tm"], [72,"Hf","hafnium","178",6,4,"tm"], [73,"Ta","tantalum","181",6,5,"tm"], [74,"W","tungsten","184",6,6,"tm"], [75,"Re","rhenium","186",6,7,"tm"], [76,"Os","osmium","190",6,8,"tm"], [77,"Ir","iridium","192",6,9,"tm"], [78,"Pt","platinum","195",6,10,"tm"], [79,"Au","gold","197",6,11,"tm"], [80,"Hg","mercury","201",6,12,"tm"], [81,"Tl","thallium","204",6,13,""], [82,"Pb","lead","207",6,14,""], [83,"Bi","bismuth","209",6,15,""], [84,"Po","polonium","[209]",6,16,""], [85,"At","astatine","[210]",6,17,"g7"], [86,"Rn","radon","[222]",6,18,"g0"],
+  [87,"Fr","francium","[223]",7,1,"g1"], [88,"Ra","radium","[226]",7,2,""], [89,"Ac*","actinium","[227]",7,3,"tm"], [104,"Rf","rutherfordium","[267]",7,4,"tm"], [105,"Db","dubnium","[268]",7,5,"tm"], [106,"Sg","seaborgium","[271]",7,6,"tm"], [107,"Bh","bohrium","[270]",7,7,"tm"], [108,"Hs","hassium","[277]",7,8,"tm"], [109,"Mt","meitnerium","[278]",7,9,"tm"], [110,"Ds","darmstadtium","[281]",7,10,"tm"], [111,"Rg","roentgenium","[282]",7,11,"tm"], [112,"Cn","copernicium","[285]",7,12,"tm"], [113,"Nh","nihonium","[286]",7,13,""], [114,"Fl","flerovium","[289]",7,14,""], [115,"Mc","moscovium","[290]",7,15,""], [116,"Lv","livermorium","[293]",7,16,""], [117,"Ts","tennessine","[294]",7,17,"g7"], [118,"Og","oganesson","[294]",7,18,"g0"]
+];
+
+function openPhysicsEquationDrawer() {
+  activeRefDrawer = "physics";
+  const drawer = document.getElementById("ref-drawer");
+  drawer.classList.remove("wide");
+  const isSep = state.course === "separate";
+  document.getElementById("ref-drawer-title").textContent = isSep
+    ? "AQA GCSE Physics (8463) — Equations Sheet"
+    : "AQA Combined Science: Trilogy (8464) — Physics Equations Sheet";
+  document.getElementById("ref-drawer-sub").textContent = isSep
+    ? "Separate Science insert (all 35 equations, including the 7 Physics-only equations)"
+    : "Combined Science: Trilogy insert (28 equations — switch to Separate in top bar for Separate Physics equations)";
+  renderPhysicsEquationBody();
+  document.getElementById("ref-drawer-backdrop").classList.add("open");
+}
+
+function renderPhysicsEquationBody() {
+  const isSep = state.course === "separate";
+  let list = AQA_PHYSICS_EQUATIONS.filter(eq => isSep || !eq.sep);
+  if (eqFilterMode === "sep") list = list.filter(eq => eq.sep);
+  if (eqFilterMode === "ht") list = list.filter(eq => eq.ht);
+  const q = eqSearchQuery.trim().toLowerCase();
+  if (q) {
+    list = list.filter(eq => eq.words.toLowerCase().includes(q) || eq.sym.toLowerCase().includes(q) || eq.topic.toLowerCase().includes(q));
+  }
+
+  const body = document.getElementById("ref-drawer-body");
+  body.innerHTML = `
+    <div class="drawer-tip">
+      <strong>Exam Tip:</strong> A clean copy of this equation sheet is provided inside your AQA Physics exam paper. You still need to <strong>select the right equation</strong>, <strong>convert units</strong> (e.g. g &rarr; kg, cm &rarr; m, kJ &rarr; J, minutes &rarr; s), and <strong>rearrange</strong> where required.
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:0.5rem;align-items:center;justify-content:space-between;margin-bottom:0.85rem;">
+      <input type="search" class="text-input" style="flex:1;min-width:210px;" value="${escapeHTML(eqSearchQuery)}" placeholder="Search equations (e.g. kinetic, pressure, transformer, momentum)..." oninput="eqSearchQuery=this.value; renderPhysicsEquationBody();">
+      <div class="chips-row">
+        <button class="chip ${eqFilterMode === 'all' ? 'active' : ''}" onclick="eqFilterMode='all'; renderPhysicsEquationBody();">All (${AQA_PHYSICS_EQUATIONS.filter(eq => isSep || !eq.sep).length})</button>
+        ${isSep ? `<button class="chip ${eqFilterMode === 'sep' ? 'active' : ''}" onclick="eqFilterMode='sep'; renderPhysicsEquationBody();">Separate Only (7)</button>` : ""}
+        <button class="chip ${eqFilterMode === 'ht' ? 'active' : ''}" onclick="eqFilterMode='ht'; renderPhysicsEquationBody();">Higher Tier (HT)</button>
+      </div>
+    </div>
+    ${list.length ? `
+      <div style="overflow-x:auto;">
+        <table class="eq-table">
+          <thead>
+            <tr>
+              <th>Topic</th>
+              <th>Word Equation</th>
+              <th>Symbols</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${list.map(eq => `
+              <tr>
+                <td style="white-space:nowrap;">
+                  <div style="font-size:0.74rem;font-weight:800;color:var(--text-muted);">${eq.topic}</div>
+                  <div style="display:flex;gap:3px;flex-wrap:wrap;margin-top:2px;">
+                    ${eq.ht ? `<span class="badge badge-ht">HT</span>` : ""}
+                    ${eq.sep ? `<span class="badge badge-sep">Separate</span>` : ""}
+                  </div>
+                </td>
+                <td>${escapeHTML(eq.words)}</td>
+                <td class="eq-sym">${escapeHTML(eq.sym)}</td>
+              </tr>
+            `).join("")}
+          </tbody>
+        </table>
+      </div>
+    ` : `<div class="empty-state">No equations match your current filter.</div>`}
+  `;
+}
+
+function openChemistryPeriodicDrawer() {
+  activeRefDrawer = "chemistry";
+  const drawer = document.getElementById("ref-drawer");
+  drawer.classList.add("wide");
+  document.getElementById("ref-drawer-title").textContent = "AQA GCSE Chemistry — The Periodic Table of Elements";
+  document.getElementById("ref-drawer-sub").textContent = "Official AQA exam insert layout (atomic numbers, relative atomic masses & group numbers)";
+  renderChemistryPeriodicBody();
+  document.getElementById("ref-drawer-backdrop").classList.add("open");
+}
+
+function renderChemistryPeriodicBody() {
+  const q = ptSearchQuery.trim().toLowerCase();
+  const groupCols = { 1: "1", 2: "2", 13: "3", 14: "4", 15: "5", 16: "6", 17: "7", 18: "0" };
+
+  let headersHTML = "";
+  for (let c = 1; c <= 18; c++) {
+    headersHTML += `<div class="pt-group-hdr" style="grid-row:1;grid-column:${c};">${groupCols[c] || ""}</div>`;
+  }
+
+  const keyBoxHTML = `
+    <div class="pt-key-box">
+      <div class="pt-key-sample">
+        <div class="pt-mass">12</div>
+        <div class="pt-sym">C</div>
+        <div class="pt-name">carbon</div>
+        <div class="pt-num">6</div>
+      </div>
+      <div style="line-height:1.35;color:var(--text-muted);">
+        <div><strong style="color:var(--text);">Key:</strong></div>
+        <div>relative atomic mass (<em>A</em><sub>r</sub>)</div>
+        <div><strong>atomic symbol</strong> &amp; name</div>
+        <div style="color:var(--accent);font-weight:700;">atomic (proton) number</div>
+      </div>
+    </div>
+  `;
+
+  const cellsHTML = AQA_PERIODIC_ELEMENTS.map(([num, sym, name, mass, row, col, tag]) => {
+    const matchesSearch = q && (
+      name.toLowerCase().includes(q) ||
+      sym.toLowerCase().replace("*", "") === q ||
+      sym.toLowerCase().includes(q) ||
+      String(num) === q
+    );
+    const matchesGroup = ptGroupHighlight !== "all" && tag === ptGroupHighlight;
+    const isHighlighted = matchesSearch || matchesGroup;
+    const isDimmed = (q && !matchesSearch) || (!q && ptGroupHighlight !== "all" && !matchesGroup);
+
+    return `
+      <div class="pt-cell ${isHighlighted ? "pt-highlight" : ""} ${isDimmed ? "pt-dim" : ""}" style="grid-row:${row + 1};grid-column:${col};" title="${name.charAt(0).toUpperCase() + name.slice(1)} (${sym.replace('*','')}) — Atomic number: ${num}, Relative atomic mass: ${mass}">
+        <div class="pt-mass">${mass}</div>
+        <div class="pt-sym">${sym}</div>
+        <div class="pt-name">${name}</div>
+        <div class="pt-num">${num}</div>
+      </div>
+    `;
+  }).join("");
+
+  const body = document.getElementById("ref-drawer-body");
+  body.innerHTML = `
+    <div style="display:flex;flex-wrap:wrap;gap:0.5rem;align-items:center;justify-content:space-between;margin-bottom:0.85rem;">
+      <input type="search" class="text-input" style="flex:1;min-width:210px;" value="${escapeHTML(ptSearchQuery)}" placeholder="Highlight element (e.g. sodium, Cl, 26, gold)..." oninput="ptSearchQuery=this.value; renderChemistryPeriodicBody();">
+      <div class="chips-row">
+        <button class="chip ${ptGroupHighlight === 'all' ? 'active' : ''}" onclick="ptGroupHighlight='all'; renderChemistryPeriodicBody();">All Elements</button>
+        <button class="chip ${ptGroupHighlight === 'g1' ? 'active' : ''}" onclick="ptGroupHighlight='g1'; renderChemistryPeriodicBody();">Group 1 (Alkali Metals)</button>
+        <button class="chip ${ptGroupHighlight === 'g7' ? 'active' : ''}" onclick="ptGroupHighlight='g7'; renderChemistryPeriodicBody();">Group 7 (Halogens)</button>
+        <button class="chip ${ptGroupHighlight === 'g0' ? 'active' : ''}" onclick="ptGroupHighlight='g0'; renderChemistryPeriodicBody();">Group 0 (Noble Gases)</button>
+        <button class="chip ${ptGroupHighlight === 'tm' ? 'active' : ''}" onclick="ptGroupHighlight='tm'; renderChemistryPeriodicBody();">Transition Metals</button>
+      </div>
+    </div>
+    <div class="pt-scroll-wrap">
+      <div class="pt-grid">
+        ${headersHTML}
+        ${keyBoxHTML}
+        ${cellsHTML}
+      </div>
+    </div>
+    <p style="font-size:0.74rem;color:var(--text-muted);margin-top:0.75rem;">
+      * The lanthanoids (atomic numbers 58–71) and the actinoids (atomic numbers 90–103) have been omitted, matching the official AQA GCSE Chemistry Periodic Table insert. Relative atomic masses for copper (63.5) and chlorine (35.5) are given to one decimal place.
+    </p>
+  `;
+}
+
+function closeRefDrawer() {
+  activeRefDrawer = null;
+  document.getElementById("ref-drawer-backdrop").classList.remove("open");
 }
 
 /* ============================================================================
@@ -2731,26 +3836,47 @@ function shuffle(arr) {
   return copy;
 }
 
+function jumpFromSprint(stmtId) {
+  const st = STATEMENT_MAP.get(stmtId);
+  if (!st) return;
+  closeSprintModal();
+  jumpToStatement(st.subject, st.section, state.paper, st.id);
+}
+
 function renderSprintList() {
   const wrap = document.getElementById("sprint-list");
   if (!currentSprint.length) {
     wrap.innerHTML = `<div class="empty-state">Every statement in this filter is rated Green and up to date. Brilliant work!</div>`;
     return;
   }
+  const isDark = state.theme === "dark";
+  const subjColors = isDark
+    ? { biology: "#4ade80", chemistry: "#fb7185", physics: "#60a5fa" }
+    : { biology: "#15803d", chemistry: "#be123c", physics: "#1d4ed8" };
+
   wrap.innerHTML = currentSprint.map(st => {
     const rVal = state.ratings[st.id]?.val || "";
     const done = !!sprintChecked[st.id];
     const subjCap = st.subject.charAt(0).toUpperCase() + st.subject.slice(1);
+    const links = getRevisionLinks(st.subject, st.section);
     return `
       <div class="sprint-item ${done ? "done" : ""}">
         <input type="checkbox" ${done ? "checked" : ""} onchange="sprintChecked['${st.id}']=this.checked; renderSprintList();">
         <div style="flex:1;min-width:0;">
-          <div style="font-size:0.73rem;font-weight:800;color:var(--accent);margin-bottom:2px;">
-            ${subjCap} &bull; Paper ${st.paper} &bull; ${escapeHTML(st.section)}
+          <div class="sprint-item-top">
+            <button type="button" class="sprint-topic-btn" style="color:${subjColors[st.subject] || 'var(--accent)'};" onclick="jumpFromSprint('${st.id}')" title="Jump to this statement in ${escapeHTML(st.section)}">
+              ${subjCap} &bull; Paper ${st.paper} &bull; ${escapeHTML(st.section)}
+            </button>
           </div>
-          <div style="font-size:0.86rem;margin-bottom:0.45rem;">${st.num}. ${escapeHTML(st.text)}</div>
-          <div style="display:flex;gap:0.3rem;flex-wrap:wrap;">
-            ${renderRagButtonsHTML(st.id, rVal, true)}
+          <div class="sprint-stmt-text" style="font-size:0.86rem;margin-bottom:0.45rem;"><strong>${st.num}.</strong> ${escapeHTML(st.text)}</div>
+          <div class="sprint-controls-row">
+            <div style="display:flex;gap:0.3rem;flex-wrap:wrap;">
+              ${renderRagButtonsHTML(st.id, rVal, true)}
+            </div>
+            <button type="button" class="btn btn-sm" onclick="jumpFromSprint('${st.id}')">Open in Topic &rarr;</button>
+          </div>
+          <div class="revise-links-bar">
+            ${links.map(l => `<a class="rev-link" href="${l.url}" target="_blank" rel="noopener noreferrer">${l.label} &#8599;</a>`).join("")}
           </div>
         </div>
       </div>`;
@@ -2998,6 +4124,7 @@ function confirmAllStillGreen() {
 
 document.addEventListener("keydown", (e) => {
   if (e.key === "Escape") {
+    closeRefDrawer();
     closeResetModal();
     closeSprintModal();
     closeRefreshModal();
@@ -3114,6 +4241,703 @@ function printPDFReport() {
 }
 
 /* ============================================================================
+   INTERACTIVE VISUAL PROGRESS ENGINE (TREE, PERIODIC TABLE, NATIONAL GRID PCB)
+   ============================================================================ */
+const STATEMENT_MAP = new Map(STATEMENTS.map(st => [st.id, st]));
+
+const TOPIC_TITLES = {
+  B1: "B1 Cell Biology",
+  B2: "B2 Organisation",
+  B3: "B3 Infection & Response",
+  B4: "B4 Bioenergetics",
+  B5: "B5 Homeostasis & Response",
+  B6: "B6 Inheritance & Evolution",
+  B7: "B7 Ecology",
+  C1: "C1 Atomic Structure & Periodic Table",
+  C2: "C2 Bonding & Structure",
+  C3: "C3 Quantitative Chemistry",
+  C4: "C4 Chemical Changes",
+  C5: "C5 Energy Changes",
+  C6: "C6 Rate & Extent of Change",
+  C7: "C7 Organic Chemistry",
+  C8: "C8 Chemical Analysis",
+  C9: "C9 Chemistry of the Atmosphere",
+  C10: "C10 Using Resources",
+  P1: "P1 Energy",
+  P2: "P2 Electricity",
+  P3: "P3 Particle Model of Matter",
+  P4: "P4 Atomic Structure",
+  P5: "P5 Forces",
+  P6: "P6 Waves",
+  P7: "P7 Magnetism & Electromagnetism",
+  P8: "P8 Space Physics"
+};
+
+function getNodeColors(stmtId) {
+  const rec = state.ratings[stmtId];
+  const isDark = state.theme === "dark";
+  if (!rec) {
+    return {
+      fill: isDark ? "#3b4354" : "#cbd5e1",
+      stroke: isDark ? "#525d73" : "#94a3b8",
+      text: isDark ? "#cbd5e1" : "#475569",
+      due: false
+    };
+  }
+  if (rec.val === "R") {
+    return { fill: isDark ? "#ef4444" : "#dc2626", stroke: isDark ? "#fca5a5" : "#991b1b", text: "#ffffff", due: false };
+  }
+  if (rec.val === "A") {
+    return { fill: isDark ? "#f59e0b" : "#d97706", stroke: isDark ? "#fde68a" : "#92400e", text: "#ffffff", due: false };
+  }
+  const due = isDueForRefresh(stmtId);
+  return {
+    fill: isDark ? "#22c55e" : "#16a34a",
+    stroke: due ? (isDark ? "#fbbf24" : "#d97706") : (isDark ? "#86efac" : "#14532d"),
+    text: "#ffffff",
+    due
+  };
+}
+
+function groupByMainTopic(subject, codes) {
+  const eligible = getEligibleStatements(subject, "all");
+  const groups = codes.map(code => ({
+    code,
+    title: TOPIC_TITLES[code] || code,
+    items: [],
+    firstSection: null
+  }));
+  const map = new Map(groups.map(g => [g.code, g]));
+  eligible.forEach(st => {
+    const m = st.section.match(/^([BCP]\d+)/);
+    const code = m ? m[1] : null;
+    if (code && map.has(code)) {
+      const g = map.get(code);
+      g.items.push(st);
+      if (!g.firstSection) g.firstSection = st.section;
+    }
+  });
+  return groups;
+}
+
+function isStatementActiveInPaper(st) {
+  return state.paper === "all" || String(st.paper) === String(state.paper);
+}
+
+/* Quadratic Bezier point & tangent helper */
+function quadBez(p0, p1, p2, t) {
+  const mt = 1 - t;
+  const x = mt * mt * p0[0] + 2 * mt * t * p1[0] + t * t * p2[0];
+  const y = mt * mt * p0[1] + 2 * mt * t * p1[1] + t * t * p2[1];
+  const dx = 2 * mt * (p1[0] - p0[0]) + 2 * t * (p2[0] - p1[0]);
+  const dy = 2 * mt * (p1[1] - p0[1]) + 2 * t * (p2[1] - p1[1]);
+  const angle = Math.atan2(dy, dx) * (180 / Math.PI);
+  return { x, y, angle };
+}
+
+/* 1. BIOLOGY KNOWLEDGE TREE SVG (Gently Swaying in a Breeze) */
+function buildBiologyTreeSVG(interactiveNodes = true) {
+  const isDark = state.theme === "dark";
+  const bark = isDark ? "#8d6e53" : "#78553a";
+  const barkDark = isDark ? "#6d523c" : "#5c3f28";
+  const groundFill = isDark ? "rgba(34,197,94,0.12)" : "rgba(22,163,74,0.12)";
+  const groups = groupByMainTopic("biology", ["B1", "B2", "B3", "B4", "B5", "B6", "B7"]);
+
+  const branchConfigs = {
+    B1: {
+      lbl: [34, 174], aura: [112, 168, 46], pivot: [214, 198], delay: 0.0, dur: 2.35,
+      curves: [
+        { p0: [214, 198], p1: [142, 186], p2: [62, 172], w: 5.5 },
+        { p0: [165, 188], p1: [126, 162], p2: [88, 144], w: 3.2 },
+        { p0: [134, 182], p1: [104, 194], p2: [74, 202], w: 2.8 }
+      ]
+    },
+    B2: {
+      lbl: [44, 110], aura: [122, 114, 46], pivot: [215, 176], delay: 0.28, dur: 2.25,
+      curves: [
+        { p0: [215, 176], p1: [148, 144], p2: [74, 112], w: 5.5 },
+        { p0: [166, 150], p1: [134, 114], p2: [104, 84], w: 3.2 },
+        { p0: [138, 136], p1: [102, 136], p2: [72, 136], w: 2.8 }
+      ]
+    },
+    B3: {
+      lbl: [96, 44], aura: [152, 74, 40], pivot: [217, 156], delay: 0.56, dur: 2.15,
+      curves: [
+        { p0: [217, 156], p1: [168, 108], p2: [118, 58], w: 4.8 },
+        { p0: [182, 118], p1: [162, 82], p2: [146, 46], w: 2.8 }
+      ]
+    },
+    B4: {
+      lbl: [172, 18], aura: [192, 58, 36], pivot: [219, 146], delay: 0.84, dur: 2.05,
+      curves: [
+        { p0: [219, 146], p1: [200, 92], p2: [182, 34], w: 4.4 },
+        { p0: [204, 104], p1: [182, 76], p2: [162, 52], w: 2.6 }
+      ]
+    },
+    B7: {
+      lbl: [274, 20], aura: [256, 62, 44], pivot: [221, 146], delay: 1.12, dur: 2.1,
+      curves: [
+        { p0: [221, 146], p1: [244, 92], p2: [268, 36], w: 4.6 },
+        { p0: [236, 104], p1: [232, 68], p2: [228, 32], w: 2.8 },
+        { p0: [244, 94], p1: [274, 74], p2: [302, 56], w: 2.8 }
+      ]
+    },
+    B6: {
+      lbl: [392, 98], aura: [314, 106, 54], pivot: [224, 168], delay: 1.4, dur: 2.25,
+      curves: [
+        { p0: [224, 168], p1: [294, 134], p2: [368, 100], w: 5.5 },
+        { p0: [264, 148], p1: [294, 104], p2: [322, 64], w: 3.2 },
+        { p0: [288, 136], p1: [326, 132], p2: [368, 128], w: 3.0 },
+        { p0: [306, 126], p1: [332, 98], p2: [354, 74], w: 2.6 }
+      ]
+    },
+    B5: {
+      lbl: [404, 174], aura: [324, 168, 48], pivot: [225, 192], delay: 1.68, dur: 2.35,
+      curves: [
+        { p0: [225, 192], p1: [302, 180], p2: [378, 168], w: 5.5 },
+        { p0: [274, 184], p1: [314, 158], p2: [352, 138], w: 3.2 },
+        { p0: [302, 178], p1: [336, 190], p2: [368, 198], w: 2.8 }
+      ]
+    }
+  };
+
+  let branchesSVG = "";
+
+  groups.forEach(g => {
+    const cfg = branchConfigs[g.code];
+    if (!cfg) return;
+    const stStats = computeStats(g.items);
+    const activePaper = g.items.some(isStatementActiveInPaper);
+    const branchOpacity = activePaper ? 1 : 0.25;
+
+    const greenRatio = stStats.total ? (stStats.g / stStats.total) : 0;
+    const auraColor = greenRatio > 0.5
+      ? (isDark ? "rgba(34,197,94,0.16)" : "rgba(22,163,74,0.14)")
+      : (isDark ? "rgba(148,163,184,0.07)" : "rgba(148,163,184,0.11)");
+
+    let inner = `<circle cx="${cfg.aura[0]}" cy="${cfg.aura[1]}" r="${cfg.aura[2]}" fill="${auraColor}" opacity="${branchOpacity}"/>`;
+
+    cfg.curves.forEach(c => {
+      inner += `<path d="M ${c.p0[0]},${c.p0[1]} Q ${c.p1[0]},${c.p1[1]} ${c.p2[0]},${c.p2[1]}" fill="none" stroke="${bark}" stroke-width="${c.w}" stroke-linecap="round" opacity="${branchOpacity}"/>`;
+    });
+
+    const weights = cfg.curves.map((_, idx) => idx === 0 ? 1.55 : 1.0);
+    const totalW = weights.reduce((a, b) => a + b, 0);
+    let cursor = 0;
+
+    cfg.curves.forEach((c, cIdx) => {
+      const share = cIdx === cfg.curves.length - 1
+        ? g.items.length - cursor
+        : Math.round((weights[cIdx] / totalW) * g.items.length);
+      const slice = g.items.slice(cursor, cursor + share);
+      cursor += slice.length;
+
+      slice.forEach((st, i) => {
+        const count = slice.length;
+        const t = count === 1 ? 0.85 : (0.24 + (i / (count - 1)) * 0.74);
+        const pt = quadBez(c.p0, c.p1, c.p2, t);
+        const side = (i % 2 === 0) ? 1 : -1;
+        const isTip = (i === count - 1);
+        const perpRad = ((pt.angle + side * 90) * Math.PI) / 180;
+        const offsetDist = isTip ? 3.5 : (5.2 + (i % 3) * 1.1);
+        const lx = pt.x + (isTip ? Math.cos((pt.angle * Math.PI) / 180) * 4 : Math.cos(perpRad) * offsetDist);
+        const ly = pt.y + (isTip ? Math.sin((pt.angle * Math.PI) / 180) * 4 : Math.sin(perpRad) * offsetDist);
+        const leafRot = isTip ? (pt.angle + 90) : (pt.angle + side * 48 + 90);
+
+        const col = getNodeColors(st.id);
+        const itemOpacity = isStatementActiveInPaper(st) ? 1 : 0.22;
+        const leafAttrs = interactiveNodes
+          ? `class="viz-node" data-stmt-id="${st.id}" tabindex="0" onmouseenter="showVizTooltip(event,'${st.id}')" onmousemove="moveVizTooltip(event)" onmouseleave="hideVizTooltip()" onclick="handleVizNodeClick('${st.id}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();handleVizNodeClick('${st.id}');}"`
+          : "";
+        inner += `<g transform="translate(${lx.toFixed(1)},${ly.toFixed(1)}) rotate(${leafRot.toFixed(1)})">
+          <path ${leafAttrs}
+            d="M 0,-4.4 C 2.9,-1.8 2.9,1.8 0,4.4 C -2.9,1.8 -2.9,-1.8 0,-4.4 Z"
+            fill="${col.fill}" stroke="${col.stroke}" stroke-width="${col.due ? 1.4 : 0.75}" opacity="${itemOpacity}"/>
+        </g>`;
+      });
+    });
+
+    inner += `<text class="viz-lbl" x="${cfg.lbl[0]}" y="${cfg.lbl[1]}" text-anchor="middle" opacity="${branchOpacity}">${g.code}</text>`;
+
+    branchesSVG += `<g class="bio-branch" style="transform-origin:${cfg.pivot[0]}px ${cfg.pivot[1]}px;animation-duration:${cfg.dur}s;animation-delay:-${cfg.delay}s;">${inner}</g>`;
+  });
+
+  return `
+    <svg viewBox="0 0 440 275" role="img" aria-label="Biology Knowledge Tree swaying gently in a breeze, showing progress across B1 to B7">
+      <!-- Ground mound & roots -->
+      <ellipse cx="220" cy="256" rx="135" ry="12" fill="${groundFill}"/>
+      <path d="M 208,248 Q 190,255 168,258 M 214,250 Q 204,258 194,262 M 232,248 Q 250,255 272,258 M 226,250 Q 236,258 246,262" fill="none" stroke="${barkDark}" stroke-width="3" stroke-linecap="round"/>
+      <!-- Gently swaying branches, leaves, and topic labels -->
+      ${branchesSVG}
+      <!-- Main tapered trunk -->
+      <path d="M 207,252 Q 212,202 214,144 L 226,144 Q 228,202 233,252 Z" fill="${bark}" stroke="${barkDark}" stroke-width="1"/>
+      <path d="M 218,246 Q 219,198 220,152" fill="none" stroke="${barkDark}" stroke-width="1.3" opacity="0.55"/>
+    </svg>`;
+}
+
+/* 2. CHEMISTRY MASTERY PERIODIC TABLE SVG (Gentle Flowing Glow Wave) */
+function buildChemistryPeriodicTableSVG(interactiveNodes = true) {
+  const isDark = state.theme === "dark";
+  const glowFill = isDark ? "rgba(255, 255, 255, 0.42)" : "rgba(255, 255, 255, 0.78)";
+  const glowStroke = isDark ? "rgba(253, 224, 71, 0.85)" : "rgba(244, 63, 94, 0.65)";
+  const dividerStroke = isDark ? "rgba(148, 163, 184, 0.16)" : "rgba(100, 116, 139, 0.18)";
+
+  const groups = groupByMainTopic("chemistry", ["C1", "C2", "C3", "C4", "C5", "C6", "C7", "C8", "C9", "C10"]);
+  const groupMap = new Map(groups.map(g => [g.code, g]));
+
+  // Iconic Periodic Table silhouette across 20 columns:
+  // Tall left s-block (C1, C2), recessed d-block valley (C3-C6), tall right p-block (C7, C8),
+  // plus floating 2-row Lanthanide/Actinide f-block at the bottom (C9, C10)
+  const mainBlocks = [
+    { code: "C1", col0: 0, w: 2 },
+    { code: "C2", col0: 2, w: 2 },
+    { code: "C3", col0: 4, w: 2 },
+    { code: "C4", col0: 6, w: 4 },
+    { code: "C5", col0: 10, w: 2 },
+    { code: "C6", col0: 12, w: 3 },
+    { code: "C7", col0: 15, w: 3 },
+    { code: "C8", col0: 18, w: 2 }
+  ];
+
+  const pitchX = 20.6;
+  const pitchY = 16.6;
+  const tileW = 18.2;
+  const tileH = 14.4;
+  const xOrigin = 14;
+  const baseRowY = 204; // Bottom baseline of main periodic table
+
+  let tilesSVG = "";
+  let labelsSVG = "";
+
+  const renderTile = (st, x, y, colIdx, rowIdx) => {
+    const col = getNodeColors(st.id);
+    const active = isStatementActiveInPaper(st);
+    const itemOpacity = active ? 1 : 0.2;
+    // Gentle diagonal glow wave sweeping smoothly across the table every ~3.2s
+    const delay = ((colIdx * 0.13) + (rowIdx * 0.045)).toFixed(2);
+    const cx = x + tileW / 2;
+    const cy = y + tileH / 2 + 2.2;
+    const tileAttrs = interactiveNodes
+      ? `class="viz-node" data-stmt-id="${st.id}" tabindex="0" onmouseenter="showVizTooltip(event,'${st.id}')" onmousemove="moveVizTooltip(event)" onmouseleave="hideVizTooltip()" onclick="handleVizNodeClick('${st.id}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();handleVizNodeClick('${st.id}');}"`
+      : "";
+
+    tilesSVG += `
+      <g ${tileAttrs} opacity="${itemOpacity}">
+        <rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${tileW}" height="${tileH}" rx="2.6"
+          fill="${col.fill}" stroke="${col.stroke}" stroke-width="${col.due ? 1.35 : 0.75}"/>
+        <text class="viz-sub-lbl" x="${cx.toFixed(1)}" y="${cy.toFixed(1)}" text-anchor="middle" fill="${col.text}" opacity="0.9">${st.num}</text>
+        ${active ? `<rect class="chem-glow-overlay" x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${tileW}" height="${tileH}" rx="2.6"
+          fill="${glowFill}" stroke="${glowStroke}" stroke-width="1.15" style="animation-delay:-${delay}s;"/>` : ""}
+      </g>`;
+  };
+
+  // Main Table Blocks (C1 - C8), stacked upward from baseline so columns form the periodic silhouette
+  mainBlocks.forEach(blk => {
+    const g = groupMap.get(blk.code);
+    if (!g || !g.items.length) return;
+    const activePaper = g.items.some(isStatementActiveInPaper);
+    const lblOpacity = activePaper ? 1 : 0.28;
+    const rows = Math.ceil(g.items.length / blk.w);
+
+    // Fill rows from bottom up so any partial top row sits cleanly on the outer shoulder (like H/He!)
+    g.items.forEach((st, idx) => {
+      const rFromBottom = Math.floor(idx / blk.w);
+      let cOffset = idx % blk.w;
+      // On C8 (rightmost noble-gas column), right-align top partial row like Helium!
+      if (blk.code === "C8" && rFromBottom === rows - 1 && g.items.length % blk.w !== 0) {
+        cOffset = blk.w - 1 - cOffset;
+      }
+      const colIdx = blk.col0 + cOffset;
+      const rowIdx = 11 - rFromBottom;
+      const x = xOrigin + colIdx * pitchX;
+      const y = baseRowY - (rFromBottom + 1) * pitchY;
+      renderTile(st, x, y, colIdx, rowIdx);
+    });
+
+    const lblX = xOrigin + (blk.col0 + blk.w / 2) * pitchX - 1.2;
+    const lblY = baseRowY - rows * pitchY - 5;
+    labelsSVG += `<text class="viz-lbl" x="${lblX.toFixed(1)}" y="${lblY.toFixed(1)}" text-anchor="middle" opacity="${lblOpacity}">${blk.code}</text>`;
+  });
+
+  // Subtle horizontal separator above f-block (Lanthanide/Actinide style)
+  const fLineY = 216;
+  const fBlockRows = [
+    { code: "C9", y: 224, rowIdx: 12 },
+    { code: "C10", y: 242, rowIdx: 13 }
+  ];
+
+  fBlockRows.forEach(fb => {
+    const g = groupMap.get(fb.code);
+    if (!g || !g.items.length) return;
+    const activePaper = g.items.some(isStatementActiveInPaper);
+    const lblOpacity = activePaper ? 1 : 0.28;
+    const startCol = 2; // Indented cleanly under columns 2..19 like Lanthanides & Actinides
+
+    labelsSVG += `<text class="viz-lbl" x="34" y="${(fb.y + tileH / 2 + 3).toFixed(1)}" text-anchor="end" opacity="${lblOpacity}">${fb.code}</text>`;
+
+    g.items.forEach((st, idx) => {
+      const colIdx = startCol + idx;
+      const x = xOrigin + colIdx * pitchX;
+      renderTile(st, x, fb.y, colIdx, fb.rowIdx);
+    });
+  });
+
+  return `
+    <svg viewBox="0 0 440 275" role="img" aria-label="Chemistry Mastery Periodic Table with gentle flowing glow across C1 to C10">
+      <!-- Subtle f-block divider -->
+      <line x1="22" y1="${fLineY}" x2="424" y2="${fLineY}" stroke="${dividerStroke}" stroke-width="1" stroke-dasharray="3 3"/>
+      <text x="220" y="270" text-anchor="middle" font-size="7.5" font-weight="700" fill="var(--text-muted)" opacity="0.72">
+        Mastery Periodic Table &bull; Groups C1–C8 (Main) &amp; C9–C10 (Earth &amp; Resources)
+      </text>
+      ${tilesSVG}
+      ${labelsSVG}
+    </svg>`;
+}
+
+/* 3. PHYSICS LIVE CIRCUIT BOARD / NATIONAL GRID SVG (Animated Electricity Pulses) */
+function buildPhysicsCircuitSVG(interactiveNodes = true) {
+  const isDark = state.theme === "dark";
+  const pcbGridStroke = isDark ? "rgba(96, 165, 250, 0.08)" : "rgba(37, 99, 235, 0.07)";
+  const traceBaseDefault = isDark ? "#334155" : "#cbd5e1";
+  const busColor = isDark ? "#3b82f6" : "#1d4ed8";
+  const hubBg = isDark ? "#0f172a" : "#eff6ff";
+  const hubStroke = isDark ? "#60a5fa" : "#2563eb";
+  const padStroke = isDark ? "#64748b" : "#94a3b8";
+
+  const activeCodes = state.course === "trilogy"
+    ? ["P1", "P2", "P3", "P4", "P5", "P6", "P7"]
+    : ["P1", "P2", "P3", "P4", "P5", "P6", "P7", "P8"];
+  const groups = groupByMainTopic("physics", activeCodes).filter(g => g.items.length > 0);
+
+  // Allocate 1, 2, or 3 parallel sub-tracks per topic depending on statement count
+  const layout = groups.map(g => {
+    const n = g.items.length;
+    const nTracks = n > 65 ? 3 : (n > 38 ? 2 : 1);
+    return { g, nTracks };
+  });
+
+  const totalSubtracks = layout.reduce((sum, item) => sum + item.nTracks, 0);
+  const groupGap = 5;
+  const availY = 238 - (layout.length - 1) * groupGap;
+  const trackH = availY / Math.max(totalSubtracks, 1);
+
+  let tracesSVG = "";
+  let pulsesSVG = "";
+  let nodesSVG = "";
+  let labelsSVG = "";
+
+  const busX = 72;
+  const splitX = 96;
+  const nodeStartX = 108;
+  const nodeEndX = 390;
+  const termX = 402;
+  const hubY = 137;
+
+  let curY = 18;
+  let busMinY = 275;
+  let busMaxY = 0;
+
+  layout.forEach((item, bIdx) => {
+    const { g, nTracks } = item;
+    const activePaper = g.items.some(isStatementActiveInPaper);
+    const branchOpacity = activePaper ? 1 : 0.22;
+
+    // Choose live pulse color based on topic mastery
+    const stStats = computeStats(g.items);
+    let pulseColor = isDark ? "#38bdf8" : "#2563eb";
+    let traceColor = traceBaseDefault;
+    if (stStats.rated > 0) {
+      if (stStats.g / Math.max(stStats.total, 1) >= 0.6) {
+        pulseColor = isDark ? "#4ade80" : "#16a34a";
+        traceColor = isDark ? "rgba(34,197,94,0.35)" : "rgba(22,163,74,0.32)";
+      } else if (stStats.r > stStats.a && stStats.r > stStats.g) {
+        pulseColor = isDark ? "#f87171" : "#dc2626";
+        traceColor = isDark ? "rgba(239,68,68,0.32)" : "rgba(220,38,38,0.28)";
+      } else {
+        pulseColor = isDark ? "#fbbf24" : "#d97706";
+        traceColor = isDark ? "rgba(245,158,11,0.34)" : "rgba(217,119,6,0.3)";
+      }
+    }
+
+    const trackYs = [];
+    for (let t = 0; t < nTracks; t++) {
+      trackYs.push(curY + (t + 0.5) * trackH);
+    }
+    const midY = (trackYs[0] + trackYs[trackYs.length - 1]) / 2;
+    busMinY = Math.min(busMinY, midY);
+    busMaxY = Math.max(busMaxY, midY);
+
+    // Feeder from National Grid vertical busbar (busX) with 45-degree PCB bend into splitX
+    const feederY = midY;
+    const bendOffset = Math.min(10, Math.abs(feederY - hubY) * 0.25);
+    const startBusY = feederY < hubY ? feederY + bendOffset : feederY - bendOffset;
+    const feederPath = `M ${busX},${startBusY.toFixed(1)} L ${(busX + 10).toFixed(1)},${feederY.toFixed(1)} L ${splitX},${feederY.toFixed(1)}`;
+    tracesSVG += `<path d="${feederPath}" fill="none" stroke="${traceColor}" stroke-width="2" stroke-linejoin="round" opacity="${branchOpacity}"/>`;
+
+    // Stagger pulse timing across branches so electric pulses ripple continuously every ~1.6-2.0s
+    const pulseDur = (1.65 + (bIdx % 3) * 0.16).toFixed(2);
+    const pulseDelay = (bIdx * 0.24).toFixed(2);
+
+    // Distribute statements evenly across the branch's parallel circuit tracks
+    const perTrack = Math.ceil(g.items.length / nTracks);
+    const rNode = perTrack > 32 ? 2.55 : (perTrack > 24 ? 2.85 : 3.15);
+
+    trackYs.forEach((ty, tIdx) => {
+      const slice = g.items.slice(tIdx * perTrack, (tIdx + 1) * perTrack);
+      // Full PCB path from National Grid hub -> vertical bus -> branch feeder -> parallel rail -> substation terminal
+      const railPath = nTracks === 1
+        ? `M ${busX},${startBusY.toFixed(1)} L ${(busX + 10).toFixed(1)},${ty.toFixed(1)} L ${termX},${ty.toFixed(1)}`
+        : `M ${busX},${startBusY.toFixed(1)} L ${(busX + 10).toFixed(1)},${feederY.toFixed(1)} L ${splitX},${feederY.toFixed(1)} L ${(splitX + 8).toFixed(1)},${ty.toFixed(1)} L ${(termX - 8).toFixed(1)},${ty.toFixed(1)} L ${termX},${feederY.toFixed(1)}`;
+
+      tracesSVG += `<path d="${railPath}" fill="none" stroke="${traceColor}" stroke-width="1.85" stroke-linejoin="round" opacity="${branchOpacity}"/>`;
+
+      if (activePaper) {
+        const subDelay = (parseFloat(pulseDelay) + tIdx * 0.14).toFixed(2);
+        pulsesSVG += `<path d="${railPath}" pathLength="100" class="phys-pulse-glow" stroke="${pulseColor}" stroke-width="5" opacity="0.28" style="animation-duration:${pulseDur}s;animation-delay:-${subDelay}s;"/>`;
+        pulsesSVG += `<path d="${railPath}" pathLength="100" class="phys-pulse-core" stroke="${pulseColor}" stroke-width="2.1" opacity="0.95" style="animation-duration:${pulseDur}s;animation-delay:-${subDelay}s;"/>`;
+      }
+
+      // Place each statement as an interactive circuit LED/component node along the rail
+      slice.forEach((st, i) => {
+        const frac = slice.length === 1 ? 0.5 : i / (slice.length - 1);
+        const nx = nodeStartX + frac * (nodeEndX - nodeStartX);
+        const col = getNodeColors(st.id);
+        const itemOpacity = isStatementActiveInPaper(st) ? 1 : 0.22;
+
+        const nodeAttrs = interactiveNodes
+          ? `class="viz-node" data-stmt-id="${st.id}" tabindex="0" onmouseenter="showVizTooltip(event,'${st.id}')" onmousemove="moveVizTooltip(event)" onmouseleave="hideVizTooltip()" onclick="handleVizNodeClick('${st.id}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();handleVizNodeClick('${st.id}');}"`
+          : "";
+        nodesSVG += `<circle ${nodeAttrs}
+          cx="${nx.toFixed(1)}" cy="${ty.toFixed(1)}" r="${rNode}"
+          fill="${col.fill}" stroke="${col.stroke}" stroke-width="${col.due ? 1.4 : 0.75}" opacity="${itemOpacity}"/>`;
+      });
+    });
+
+    // Right-hand substation terminal via + topic label
+    tracesSVG += `<circle cx="${termX}" cy="${feederY.toFixed(1)}" r="3.4" fill="${hubBg}" stroke="${activePaper ? pulseColor : padStroke}" stroke-width="1.5" opacity="${branchOpacity}"/>`;
+    labelsSVG += `<text class="viz-lbl" x="421" y="${feederY.toFixed(1)}" text-anchor="middle" dominant-baseline="middle" opacity="${branchOpacity}">${g.code}</text>`;
+
+    curY += nTracks * trackH + groupGap;
+  });
+
+  // Subtle PCB engineering grid lines
+  let gridLines = "";
+  for (let gx = 20; gx <= 420; gx += 28) {
+    gridLines += `<line x1="${gx}" y1="8" x2="${gx}" y2="267" stroke="${pcbGridStroke}" stroke-width="0.8"/>`;
+  }
+  for (let gy = 20; gy <= 260; gy += 28) {
+    gridLines += `<line x1="8" y1="${gy}" x2="432" y2="${gy}" stroke="${pcbGridStroke}" stroke-width="0.8"/>`;
+  }
+
+  return `
+    <svg viewBox="0 0 440 275" role="img" aria-label="Physics National Grid and live circuit board with animated electricity pulses across P1 to P8">
+      <!-- Subtle PCB Background Grid & Mounting Vias -->
+      ${gridLines}
+      <circle cx="14" cy="14" r="2.5" fill="none" stroke="${padStroke}" stroke-width="1" opacity="0.45"/>
+      <circle cx="426" cy="14" r="2.5" fill="none" stroke="${padStroke}" stroke-width="1" opacity="0.45"/>
+      <circle cx="14" cy="261" r="2.5" fill="none" stroke="${padStroke}" stroke-width="1" opacity="0.45"/>
+      <circle cx="426" cy="261" r="2.5" fill="none" stroke="${padStroke}" stroke-width="1" opacity="0.45"/>
+
+      <!-- Main National Grid Vertical Distribution Busbar -->
+      <line x1="${busX}" y1="${Math.max(20, busMinY - 4).toFixed(1)}" x2="${busX}" y2="${Math.min(255, busMaxY + 4).toFixed(1)}" stroke="${busColor}" stroke-width="3.2" stroke-linecap="round" opacity="0.65"/>
+      <line x1="56" y1="${hubY}" x2="${busX}" y2="${hubY}" stroke="${busColor}" stroke-width="3.2"/>
+
+      <!-- Branch PCB Traces & Animated Electricity Pulses -->
+      ${tracesSVG}
+      ${pulsesSVG}
+
+      <!-- National Grid Power Station Hub (Left) -->
+      <g>
+        <rect x="12" y="106" width="46" height="62" rx="9" fill="${hubBg}" stroke="${hubStroke}" stroke-width="1.8"/>
+        <circle class="phys-hub-ring" cx="35" cy="131" r="14" fill="none" stroke="${hubStroke}" stroke-width="1.4"/>
+        <!-- Lightning bolt icon -->
+        <polygon points="37,120 28,133 34,133 32,143 42,129 36,129" fill="${hubStroke}"/>
+        <text x="35" y="156" text-anchor="middle" font-size="6.4" font-weight="800" fill="${hubStroke}">GRID</text>
+        <text x="35" y="163" text-anchor="middle" font-size="5.6" font-weight="700" fill="var(--text-muted)">230V AC</text>
+      </g>
+
+      <!-- Statement LED / Component Nodes & Labels -->
+      ${nodesSVG}
+      ${labelsSVG}
+    </svg>`;
+}
+
+function buildSubjectVisualSVG(subject, interactiveNodes = true) {
+  if (subject === "biology") return buildBiologyTreeSVG(interactiveNodes);
+  if (subject === "chemistry") return buildChemistryPeriodicTableSVG(interactiveNodes);
+  return buildPhysicsCircuitSVG(interactiveNodes);
+}
+
+function getVisualMeta(subject) {
+  if (subject === "biology") {
+    return {
+      icon: "&#127795;",
+      name: "Biology Knowledge Tree",
+      unit: "leaves",
+      desc: "7 swaying topic branches (B1–B7) &bull; Click any leaf to jump to that statement"
+    };
+  }
+  if (subject === "chemistry") {
+    return {
+      icon: "&#9883;",
+      name: "Chemistry Mastery Periodic Table",
+      unit: "tiles",
+      desc: "10 topic families (C1–C10) &bull; Click any element tile to jump to that statement"
+    };
+  }
+  return {
+    icon: "&#9889;",
+    name: "Physics National Grid Circuit",
+    unit: "nodes",
+    desc: `${state.course === "trilogy" ? "7" : "8"} live power branches &bull; Click any circuit node to jump to that statement`
+  };
+}
+
+/* Tooltip & Click Interaction Handlers */
+function showVizTooltip(e, stmtId) {
+  const st = STATEMENT_MAP.get(stmtId);
+  const tip = document.getElementById("viz-tooltip");
+  if (!st || !tip) return;
+
+  const rec = state.ratings[stmtId];
+  const due = isDueForRefresh(stmtId);
+  let statusBadge = `<span style="color:var(--text-muted);font-weight:700;">Unrated</span>`;
+  if (rec?.val === "G") {
+    statusBadge = due
+      ? `<span style="color:var(--rag-a);font-weight:800;">&#10003; Green (Due Refresh &gt;21d)</span>`
+      : `<span style="color:var(--rag-g);font-weight:800;">&#10003; Green (Confident)</span>`;
+  } else if (rec?.val === "A") {
+    statusBadge = `<span style="color:var(--rag-a);font-weight:800;">&#8764; Amber (Developing)</span>`;
+  } else if (rec?.val === "R") {
+    statusBadge = `<span style="color:var(--rag-r);font-weight:800;">&#10005; Red (Needs Revision)</span>`;
+  }
+
+  const subjCap = st.subject.charAt(0).toUpperCase() + st.subject.slice(1);
+  tip.innerHTML = `
+    <div style="font-size:0.71rem;font-weight:800;color:var(--accent);margin-bottom:2px;">
+      ${subjCap} &bull; Paper ${st.paper} &bull; ${escapeHTML(st.section)}
+    </div>
+    <div style="margin-bottom:5px;"><strong>${st.num}.</strong> ${escapeHTML(st.text)}</div>
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;border-top:1px solid var(--border);padding-top:4px;font-size:0.71rem;">
+      ${statusBadge}
+      <span style="color:var(--text-muted);">Click to open &rarr;</span>
+    </div>
+  `;
+  tip.classList.add("show");
+  moveVizTooltip(e);
+}
+
+function moveVizTooltip(e) {
+  const tip = document.getElementById("viz-tooltip");
+  if (!tip || !tip.classList.contains("show")) return;
+  const pad = 14;
+  const rect = tip.getBoundingClientRect();
+  let x = (e.clientX || 0) + pad;
+  let y = (e.clientY || 0) + pad;
+  if (x + rect.width > window.innerWidth - 10) {
+    x = Math.max(10, (e.clientX || 0) - rect.width - pad);
+  }
+  if (y + rect.height > window.innerHeight - 10) {
+    y = Math.max(10, (e.clientY || 0) - rect.height - pad);
+  }
+  tip.style.left = `${x}px`;
+  tip.style.top = `${y}px`;
+}
+
+function hideVizTooltip() {
+  const tip = document.getElementById("viz-tooltip");
+  if (tip) tip.classList.remove("show");
+}
+
+function handleVizNodeClick(stmtId) {
+  const st = STATEMENT_MAP.get(stmtId);
+  if (!st) return;
+  jumpToStatement(st.subject, st.section, state.paper, st.id);
+}
+
+function renderDashboardVisualShowcase() {
+  const subjects = ["biology", "chemistry", "physics"];
+  const colors = { biology: "#16a34a", chemistry: "#be123c", physics: "#1d4ed8" };
+
+  return `
+    <section aria-label="Visual subject progress trackers">
+      <div class="viz-showcase-grid">
+        ${subjects.map(sub => {
+          const meta = getVisualMeta(sub);
+          const sList = getEligibleStatements(sub, state.paper);
+          const sSt = computeStats(sList);
+          const subjLabel = sub.charAt(0).toUpperCase() + sub.slice(1);
+          return `
+            <div class="viz-card" role="button" tabindex="0" onclick="setSubject('${sub}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();setSubject('${sub}');}" title="Open full-size ${subjLabel} tracker">
+              <div class="viz-card-head">
+                <span class="viz-card-title" style="color:${colors[sub]}">${meta.icon} ${meta.name}</span>
+                <span style="font-weight:800;font-size:0.92rem;color:${colors[sub]}">${sSt.readiness}%</span>
+              </div>
+              <div class="viz-svg-wrap">
+                ${buildSubjectVisualSVG(sub, false)}
+              </div>
+              <div class="viz-card-sub">
+                <span>${sSt.rated}/${sSt.total} ${meta.unit} &bull; <strong style="color:var(--rag-g)">${sSt.g}G</strong> <strong style="color:var(--rag-a)">${sSt.a}A</strong> <strong style="color:var(--rag-r)">${sSt.r}R</strong></span>
+                <span style="font-weight:700;color:${colors[sub]};">Open ${subjLabel} &rarr;</span>
+              </div>
+            </div>`;
+        }).join("")}
+      </div>
+    </section>`;
+}
+
+function renderSubjectVisualPanel(subject) {
+  const meta = getVisualMeta(subject);
+  const codes = subject === "biology"
+    ? ["B1", "B2", "B3", "B4", "B5", "B6", "B7"]
+    : subject === "chemistry"
+      ? ["C1", "C2", "C3", "C4", "C5", "C6", "C7", "C8", "C9", "C10"]
+      : (state.course === "trilogy" ? ["P1", "P2", "P3", "P4", "P5", "P6", "P7"] : ["P1", "P2", "P3", "P4", "P5", "P6", "P7", "P8"]);
+
+  const topicGroups = groupByMainTopic(subject, codes).filter(g => {
+    if (state.paper === "all") return g.items.length > 0;
+    return g.items.some(st => String(st.paper) === String(state.paper));
+  });
+
+  return `
+    <div class="viz-subject-panel">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.5rem;">
+        <div>
+          <strong style="font-size:0.9rem;color:var(--accent);">${meta.icon} ${meta.name}</strong>
+          <span style="font-size:0.76rem;color:var(--text-muted);margin-left:0.45rem;">${meta.desc}</span>
+        </div>
+        <button class="btn btn-sm" onclick="toggleSubjectVisual()">
+          ${state.showSubjectVisual ? "Hide Visual &#9652;" : "Show Visual &#9662;"}
+        </button>
+      </div>
+      ${state.showSubjectVisual ? `
+        <div class="viz-subject-layout">
+          <div class="viz-svg-wrap">
+            ${buildSubjectVisualSVG(subject)}
+          </div>
+          <div>
+            <div style="font-size:0.76rem;font-weight:800;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.03em;margin-bottom:0.45rem;">
+              Topic Breakdown (Click to jump)
+            </div>
+            <div class="viz-topic-list">
+              ${topicGroups.map(g => {
+                const relevant = state.paper === "all" ? g.items : g.items.filter(st => String(st.paper) === String(state.paper));
+                const st = computeStats(relevant);
+                const targetSec = relevant[0]?.section || g.firstSection || "";
+                return `
+                  <button class="viz-topic-pill" onclick="jumpToSection('${subject}','${targetSec.replace(/'/g, "\\'")}','${state.paper}')">
+                    <span style="font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${escapeHTML(g.title)}</span>
+                    <span style="font-weight:800;color:var(--accent);white-space:nowrap;">${st.readiness}%</span>
+                  </button>`;
+              }).join("")}
+            </div>
+          </div>
+        </div>
+      ` : ""}
+    </div>`;
+}
+
+/* ============================================================================
    RENDERING ENGINE
    ============================================================================ */
 function renderRagBarHTML(st, sm = false) {
@@ -3133,6 +4957,96 @@ function renderRagButtonsHTML(id, currentVal, fromSprint = false) {
     <button class="rag-btn ${currentVal === "G" ? "active" : ""}" data-val="G" aria-pressed="${currentVal === "G"}" title="Green: Very Confident" onclick="rateStatement('${id}','G'${fs})">&#10003; G</button>
   `;
 }
+
+
+function formatCountdownDiff(targetIso) {
+  const diff = new Date(targetIso).getTime() - Date.now();
+  if (diff <= 0) return "Exam window reached";
+  const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+  const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+  const mins = Math.floor((diff / (1000 * 60)) % 60);
+  return `${days}d ${hours}h ${mins}m`;
+}
+
+function renderGreetingAndCountdownHTML() {
+  const cleanName = (state.studentName || "").trim();
+  const courseLabel = state.course === "trilogy" ? "Combined Science: Trilogy" : "Separate Science (Triple)";
+  const tierLabel = state.tier === "foundation" ? "Foundation Tier" : "Higher Tier";
+  const greetingText = cleanName ? `Welcome back, ${escapeHTML(cleanName)}!` : "Welcome to your GCSE Science Revision Hub!";
+
+  const greetingHTML = `
+    <div class="greeting-banner">
+      <div>
+        <div class="greeting-title">&#128075; ${greetingText}</div>
+        <div class="greeting-sub">${state.yearGroup} &bull; ${courseLabel} &bull; ${tierLabel}</div>
+      </div>
+      <button type="button" class="btn btn-sm" onclick="openWelcomeModal()">&#9998; Edit Course / Profile</button>
+    </div>
+  `;
+
+  if (state.yearGroup !== "Y11") {
+    return greetingHTML;
+  }
+
+  const now = Date.now();
+  const upcomingP1 = EXAM_DATES_2027.find(e => e.paper === "1" && new Date(e.iso).getTime() > now) || EXAM_DATES_2027[0];
+  const upcomingP2 = EXAM_DATES_2027.find(e => e.paper === "2" && new Date(e.iso).getTime() > now) || EXAM_DATES_2027[3];
+
+  const examCardsHTML = EXAM_DATES_2027.map(ex => {
+    const sStats = computeStats(getEligibleStatements(ex.subject, ex.paper));
+    const rem = sStats.r + sStats.u;
+    const daysLeft = Math.max(0, Math.ceil((new Date(ex.iso).getTime() - now) / (1000 * 60 * 60 * 24)));
+    return `
+      <div class="cd-exam-row">
+        <div>
+          <div style="font-weight:800;color:var(--text);">${ex.label}</div>
+          <div style="font-size:0.71rem;color:var(--text-muted);">${ex.dateStr} &bull; ${rem} Red/unrated left</div>
+        </div>
+        <div style="font-weight:800;color:var(--accent);white-space:nowrap;">${daysLeft} days</div>
+      </div>
+    `;
+  }).join("");
+
+  return greetingHTML + `
+    <section class="countdown-card" aria-label="Year 11 GCSE 2027 Exam Countdown">
+      <div class="countdown-top">
+        <div>
+          <div style="font-size:0.95rem;font-weight:800;display:flex;align-items:center;gap:0.4rem;">
+            &#9203; Year 11 GCSE Exam Countdown (Summer 2027)
+          </div>
+          <div style="font-size:0.76rem;color:var(--text-muted);">
+            AQA May/June 2027 timetable &bull; Stay on track with your Paper 1 &amp; Paper 2 readiness
+          </div>
+        </div>
+        <div class="countdown-timers">
+          <div class="cd-pill">
+            <div class="cd-pill-label">Next Paper 1 (${upcomingP1.label})</div>
+            <div class="cd-pill-time" data-cd-iso="${upcomingP1.iso}">${formatCountdownDiff(upcomingP1.iso)}</div>
+            <div class="cd-pill-date">${upcomingP1.dateStr}</div>
+          </div>
+          <div class="cd-pill">
+            <div class="cd-pill-label">First Paper 2 (${upcomingP2.label})</div>
+            <div class="cd-pill-time" data-cd-iso="${upcomingP2.iso}">${formatCountdownDiff(upcomingP2.iso)}</div>
+            <div class="cd-pill-date">${upcomingP2.dateStr}</div>
+          </div>
+        </div>
+      </div>
+      <div style="margin-top:0.65rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.4rem;">
+        <span style="font-size:0.73rem;color:var(--text-muted);">Final GCSE Science paper: Fri 18 Jun 2027 (Physics Paper 2)</span>
+        <button type="button" class="btn btn-sm" onclick="state.showAllExams=!state.showAllExams; render();">
+          ${state.showAllExams ? "Hide All 6 Exam Dates &#9652;" : "View All 6 Exam Dates &#9662;"}
+        </button>
+      </div>
+      ${state.showAllExams ? `<div class="cd-schedule-grid">${examCardsHTML}</div>` : ""}
+    </section>
+  `;
+}
+
+setInterval(() => {
+  document.querySelectorAll("[data-cd-iso]").forEach(el => {
+    el.textContent = formatCountdownDiff(el.dataset.cdIso);
+  });
+}, 30000);
 
 function renderDashboard() {
   const activeList = getEligibleStatements(null, state.paper);
@@ -3197,6 +5111,7 @@ function renderDashboard() {
   }).join("");
 
   return `
+    ${renderGreetingAndCountdownHTML()}
     <!-- Top Metrics -->
     <section class="stats-grid" aria-label="Overall progress summary">
       <div class="card stat-card">
@@ -3225,6 +5140,9 @@ function renderDashboard() {
         <div class="stat-sub">Green items due a refresh (&gt;21d) &bull; <strong>Click to review</strong></div>
       </div>
     </section>
+
+    <!-- Interactive Animated Progress Guides (Biology Tree, Chemistry Periodic Table, Physics National Grid) -->
+    ${renderDashboardVisualShowcase()}
 
     <div class="dash-grid">
       <!-- What Should I Revise Now? -->
@@ -3320,6 +5238,7 @@ function renderSubjectView() {
   const baseList = getEligibleStatements(state.subject, state.paper);
   const subjStats = computeStats(baseList);
   const subjTitle = state.subject.charAt(0).toUpperCase() + state.subject.slice(1);
+  const notesCount = baseList.filter(st => (state.notes[st.id] || "").trim().length > 0).length;
 
   const chips = [
     ["all", `All (${baseList.length})`],
@@ -3328,9 +5247,18 @@ function renderSubjectView() {
     ["G", `Green Only (${subjStats.g})`],
     ["U", `Unrated (${subjStats.u})`],
     ["refresh", `Needs Refresh >21d (${subjStats.refresh})`],
+    ["notes", `My Notes (${notesCount})`],
     ["rp", "Required Practicals"],
     ["math", "Maths / Equations"]
   ];
+
+  let refDrawerBtnHTML = "";
+  if (state.subject === "physics") {
+    const eqLabel = state.course === "trilogy" ? "Trilogy Equation Sheet (28)" : "Physics Equation Sheet (35)";
+    refDrawerBtnHTML = `<button class="btn btn-sm" style="border-color:var(--accent);color:var(--accent);background:var(--accent-soft);" onclick="openPhysicsEquationDrawer()">&#128208; ${eqLabel}</button>`;
+  } else if (state.subject === "chemistry") {
+    refDrawerBtnHTML = `<button class="btn btn-sm" style="border-color:var(--accent);color:var(--accent);background:var(--accent-soft);" onclick="openChemistryPeriodicDrawer()">&#129514; Periodic Table Insert</button>`;
+  }
 
   return `
     <section class="card" style="margin-bottom:1rem;">
@@ -3340,6 +5268,7 @@ function renderSubjectView() {
           <p style="font-size:0.8rem;color:var(--text-muted);">${subjStats.rated} of ${subjStats.total} statements rated &bull; ${subjStats.readiness}% readiness</p>
         </div>
         <div style="display:flex;flex-wrap:wrap;gap:0.4rem;">
+          ${refDrawerBtnHTML}
           <button class="btn btn-primary btn-sm" onclick="generateFocusSprint()">&#9889; 20-Min ${subjTitle} Sprint</button>
           <button class="btn btn-sm" onclick="expandAllSections(true)">Expand All</button>
           <button class="btn btn-sm" onclick="expandAllSections(false)">Collapse All</button>
@@ -3352,6 +5281,7 @@ function renderSubjectView() {
         <span><i class="lg-dot" style="background:var(--rag-r)"></i> Red: ${subjStats.r}</span>
         <span><i class="lg-dot" style="background:var(--rag-u)"></i> Unrated: ${subjStats.u}</span>
       </div>
+      ${renderSubjectVisualPanel(state.subject)}
     </section>
 
     <section class="filter-toolbar" aria-label="Search and filter statements">
@@ -3383,6 +5313,7 @@ function buildSubjectSectionsHTML() {
     if (state.chip === "G" && rec?.val !== "G") return false;
     if (state.chip === "U" && rec) return false;
     if (state.chip === "refresh" && !isDueForRefresh(st.id)) return false;
+    if (state.chip === "notes" && !(state.notes[st.id] || "").trim()) return false;
     if (state.chip === "rp" && !st.tags.includes("Required Practical")) return false;
     if (state.chip === "math" && !st.tags.includes("Maths / Equation")) return false;
     if (q && !(st.text.toLowerCase().includes(q) || st.section.toLowerCase().includes(q) || st.tags.join(" ").toLowerCase().includes(q))) return false;
@@ -3420,7 +5351,7 @@ function buildSubjectSectionsHTML() {
       const val = rec?.val || "";
       const due = isDueForRefresh(st.id);
       const note = state.notes[st.id] || "";
-      const noteOpen = !!state.openNotes[st.id];
+      const noteOpen = state.chip === "notes" ? true : !!state.openNotes[st.id];
 
       const badges = [];
       if (st.tags.includes("Required Practical")) badges.push(`<span class="badge badge-rp">Required Practical</span>`);
@@ -3430,7 +5361,7 @@ function buildSubjectSectionsHTML() {
       if (due) badges.push(`<span class="badge badge-refresh">&#9200; Due for quick refresh (&gt;21d)</span>`);
 
       return `
-        <div class="stmt-row ${val ? `rated-${val}` : ""}">
+        <div id="stmt-${st.id}" class="stmt-row ${val ? `rated-${val}` : ""}">
           <div class="stmt-main">
             <div class="stmt-text-col">
               <span class="stmt-num">${st.num}.</span>
@@ -3499,6 +5430,9 @@ loadState();
 renderLogoInto(document.getElementById("header-logo-wrap"));
 applyChrome();
 render();
+if (!state.onboarded) {
+  openWelcomeModal();
+}
 </script>
 </body>
 </html>
