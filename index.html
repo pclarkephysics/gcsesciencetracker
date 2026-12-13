@@ -1385,7 +1385,7 @@
   #print-report { display: none; }
   @media print {
     body { background: #fff !important; color: #111 !important; font-size: 11px; }
-    .app-header, .nav-bar, .container, .modal-backdrop, .toast { display: none !important; }
+    .app-header, .nav-bar, .container, .modal-backdrop, .ug-lightbox, .help-overlay, .toast { display: none !important; }
     #print-report { display: block !important; padding: 0; }
     .pr-header {
       display: flex;
@@ -1912,6 +1912,418 @@
     font-size: 0.8rem;
   }
 
+
+  /* ==========================================================================
+     v9.5 TOP HEADER HELP CONTROLS, INTERACTIVE USER GUIDE & SINGLE-BOX SPOTLIGHT TOUR
+     ========================================================================== */
+  .ug-label-short { display: none; }
+  @media (max-width: 559px) {
+    .ug-label-full { display: none; }
+    .ug-label-short { display: inline; }
+  }
+
+  #help-mode-btn.active {
+    background: #f59e0b;
+    border-color: #fbbf24;
+    color: #111827;
+    font-weight: 800;
+    box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.38);
+  }
+  #help-mode-btn.active:hover {
+    background: #fbbf24;
+  }
+
+  /* Interactive User Guide Modal */
+  .guide-modal-box {
+    max-width: 960px;
+    width: 100%;
+    max-height: 90vh;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  .ug-sticky-toolbar {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 0.85rem 1.1rem 0.7rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    box-shadow: 0 3px 12px rgba(15, 23, 42, 0.06);
+  }
+  .ug-toolbar-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+  .ug-toolbar-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem;
+  }
+  .ug-search-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem;
+  }
+  .ug-search-input-wrap {
+    flex: 1;
+    min-width: 210px;
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+  .ug-search-input-wrap input {
+    width: 100%;
+    padding: 0.44rem 2.1rem 0.44rem 2rem;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    font-size: 0.84rem;
+    outline: none;
+  }
+  .ug-search-input-wrap input:focus {
+    border-color: var(--accent);
+  }
+  .ug-search-icon {
+    position: absolute;
+    left: 0.62rem;
+    color: var(--text-muted);
+    pointer-events: none;
+    font-size: 0.82rem;
+  }
+  .ug-search-clear {
+    position: absolute;
+    right: 0.45rem;
+    border: none;
+    background: transparent;
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    padding: 0.1rem 0.3rem;
+    display: none;
+  }
+  .ug-search-clear.visible { display: inline-block; }
+  .ug-match-counter {
+    font-size: 0.76rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    min-width: 56px;
+    text-align: center;
+    padding: 0.25rem 0.5rem;
+    border-radius: 6px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+  }
+  .ug-jump-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+  }
+  .ug-pill {
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text-muted);
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 0.28rem 0.65rem;
+    border-radius: 999px;
+    transition: all var(--transition);
+  }
+  .ug-pill:hover {
+    border-color: var(--accent);
+    color: var(--text);
+  }
+  .ug-pill.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+  }
+
+  .ug-scroll-body {
+    padding: 1.1rem 1.25rem 2.2rem;
+    overflow-y: auto;
+    scroll-behavior: smooth;
+    flex: 1;
+  }
+  .ug-section {
+    padding-bottom: 1.35rem;
+    margin-bottom: 1.35rem;
+    border-bottom: 1px solid var(--border);
+    scroll-margin-top: 12px;
+  }
+  .ug-section:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+  }
+  .ug-section h3 {
+    font-size: 1.06rem;
+    font-weight: 800;
+    color: var(--accent);
+    margin-bottom: 0.5rem;
+  }
+  .ug-section h4 {
+    font-size: 0.9rem;
+    font-weight: 800;
+    color: var(--text);
+    margin: 0.85rem 0 0.35rem;
+  }
+  .ug-section p, .ug-section li {
+    font-size: 0.84rem;
+    line-height: 1.55;
+    color: var(--text);
+  }
+  .ug-section ol, .ug-section ul {
+    padding-left: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.38rem;
+    margin-top: 0.35rem;
+  }
+  .ug-table-wrap {
+    overflow-x: auto;
+    margin: 0.6rem 0;
+  }
+  .ug-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.8rem;
+  }
+  .ug-table th, .ug-table td {
+    text-align: left;
+    padding: 0.5rem 0.6rem;
+    border: 1px solid var(--border);
+    vertical-align: top;
+  }
+  .ug-table th {
+    background: var(--surface-2);
+    font-weight: 800;
+    font-size: 0.74rem;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    color: var(--text-muted);
+  }
+  .ug-faq-card {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-left: 3.5px solid var(--accent);
+    border-radius: 9px;
+    padding: 0.65rem 0.85rem;
+    margin-bottom: 0.6rem;
+  }
+  .ug-faq-q {
+    font-weight: 800;
+    font-size: 0.85rem;
+    margin-bottom: 0.25rem;
+  }
+
+  /* Keyword Highlight Marks */
+  mark.ug-mark {
+    background: #fef08a;
+    color: #111827;
+    padding: 0 2px;
+    border-radius: 3px;
+  }
+  mark.ug-mark.active {
+    background: #f59e0b;
+    color: #111827;
+    outline: 2px solid #b45309;
+    font-weight: 700;
+  }
+
+  /* Screenshot Thumbnails & Click-to-Enlarge Lightbox */
+  .ug-shots-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 0.65rem;
+    margin-top: 0.65rem;
+  }
+  .ug-shot {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 0.45rem;
+    cursor: zoom-in;
+    transition: border-color var(--transition), transform 0.15s ease;
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+  .ug-shot:hover {
+    border-color: var(--accent);
+    transform: translateY(-1px);
+  }
+  .ug-shot img {
+    width: 100%;
+    height: 132px;
+    object-fit: cover;
+    object-position: top center;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+  }
+  .ug-shot figcaption {
+    font-size: 0.72rem;
+    color: var(--text-muted);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.35rem;
+  }
+  .ug-lightbox {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 160;
+    background: rgba(9, 11, 16, 0.86);
+    align-items: center;
+    justify-content: center;
+    padding: 1.25rem;
+    cursor: zoom-out;
+  }
+  .ug-lightbox.open { display: flex; }
+  .ug-lightbox-inner {
+    max-width: 1060px;
+    max-height: 92vh;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 0.75rem;
+    box-shadow: var(--shadow-lg);
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+    cursor: default;
+  }
+  .ug-lightbox-inner img {
+    max-width: 100%;
+    max-height: 78vh;
+    object-fit: contain;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+  }
+  .ug-lightbox-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    font-size: 0.82rem;
+    font-weight: 700;
+  }
+
+  /* Interactive ? Help Mode (Spotlight Tour) */
+  .help-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 90;
+    background: rgba(9, 12, 18, 0.62);
+  }
+  .help-overlay.open { display: block; }
+  .help-spotlight-box {
+    position: fixed;
+    border: 2.5px solid #ffffff;
+    border-radius: 10px;
+    background: rgba(251, 191, 36, 0.22);
+    box-shadow: 0 0 0 3px #f59e0b, 0 0 26px rgba(251, 191, 36, 0.85);
+    pointer-events: none;
+    z-index: 94;
+  }
+  .help-spot-num {
+    position: absolute;
+    top: -11px;
+    left: -11px;
+    min-width: 24px;
+    height: 24px;
+    padding: 0 5px;
+    border-radius: 999px;
+    background: #ffffff;
+    color: #111827;
+    border: 2.5px solid #f59e0b;
+    font-size: 0.75rem;
+    font-weight: 900;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+  }
+  .help-spot-pin {
+    position: fixed;
+    min-width: 22px;
+    height: 22px;
+    padding: 0 5px;
+    border-radius: 999px;
+    background: rgba(245, 158, 11, 0.92);
+    color: #111827;
+    border: 2px solid rgba(255, 255, 255, 0.92);
+    font-size: 0.72rem;
+    font-weight: 900;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+    cursor: pointer;
+    z-index: 92;
+    transition: transform 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+  }
+  .help-spot-pin:hover {
+    transform: scale(1.16);
+    background: #ffffff;
+    border-color: #f59e0b;
+    box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.55), 0 4px 10px rgba(0, 0, 0, 0.45);
+    z-index: 95;
+  }
+  .help-callout {
+    position: fixed;
+    z-index: 96;
+    width: min(350px, calc(100vw - 24px));
+    background: var(--surface);
+    color: var(--text);
+    border: 2px solid #f59e0b;
+    border-radius: 12px;
+    padding: 0.9rem 1rem;
+    box-shadow: 0 16px 38px rgba(0, 0, 0, 0.45);
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+  }
+  .help-callout-step {
+    font-size: 0.71rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: #d97706;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .help-callout-title {
+    font-size: 0.94rem;
+    font-weight: 800;
+    color: var(--text);
+  }
+  .help-callout-desc {
+    font-size: 0.81rem;
+    line-height: 1.48;
+    color: var(--text-muted);
+  }
+  .help-callout-nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.4rem;
+    padding-top: 0.45rem;
+    border-top: 1px solid var(--border);
+  }
+
 </style>
 </head>
 <body>
@@ -1926,6 +2338,15 @@
       </div>
     </div>
     <div class="header-controls">
+      <button type="button" class="icon-btn" id="help-mode-btn" onclick="toggleHelpMode()" aria-pressed="false" title="Toggle Interactive Help Mode">
+        <span id="help-mode-icon">?</span>
+        <span id="help-mode-label">Help</span>
+      </button>
+      <button type="button" class="icon-btn" id="user-guide-btn" onclick="openUserGuideModal()" title="Open Student User Guide">
+        <span aria-hidden="true">&#128214;</span>
+        <span class="ug-label-full">User Guide</span>
+        <span class="ug-label-short">Guide</span>
+      </button>
       <div class="seg-group" role="group" aria-label="Year Group">
         <button class="seg-btn" id="btn-y10" onclick="setYearGroup('Y10')">Y10</button>
         <button class="seg-btn" id="btn-y11" onclick="setYearGroup('Y11')">Y11</button>
@@ -2299,6 +2720,360 @@
     </div>
     <div class="drawer-body" id="ref-drawer-body"></div>
   </aside>
+</div>
+
+<!-- Interactive Student User Guide Modal -->
+<div class="modal-backdrop" id="guide-modal" onclick="if(event.target===this) closeUserGuideModal()">
+  <div class="modal guide-modal-box" role="dialog" aria-modal="true" aria-labelledby="ug-modal-title">
+    <!-- Sticky Top Toolbar -->
+    <div class="ug-sticky-toolbar" id="ug-toolbar">
+      <div class="ug-toolbar-top">
+        <div>
+          <h2 id="ug-modal-title" style="font-size:1.05rem;font-weight:800;">&#128214; Student User Guide</h2>
+          <p style="font-size:0.74rem;color:var(--text-muted);">St Romero's GCSE Science Tracker &bull; Complete AQA Revision Handbook</p>
+        </div>
+        <div class="ug-toolbar-actions">
+          <button type="button" class="btn btn-primary btn-sm" id="ug-download-pdf-btn" onclick="downloadUserGuidePDF()">&#128196; Download User_Guide.pdf</button>
+          <button type="button" class="btn btn-sm" onclick="closeUserGuideModal(); toggleHelpMode(true);">? Spotlight Help</button>
+          <button type="button" class="btn btn-sm" onclick="closeUserGuideModal()">&times; Close</button>
+        </div>
+      </div>
+
+      <!-- Live Keyword Search -->
+      <div class="ug-search-bar">
+        <div class="ug-search-input-wrap">
+          <span class="ug-search-icon">&#128269;</span>
+          <input type="text" id="ug-search-input" placeholder="Search guide (e.g. Chromebook, Safari, Sprint, Periodic Table, backup)..." oninput="runGuideSearch()" onkeydown="handleGuideSearchKey(event)">
+          <button type="button" class="ug-search-clear" id="ug-search-clear" aria-label="Clear search" onclick="clearGuideSearch()">&times;</button>
+        </div>
+        <span class="ug-match-counter" id="ug-search-count">0 matches</span>
+        <button type="button" class="btn btn-sm" id="ug-prev-match" onclick="stepGuideMatch(-1)" disabled>&uarr; Prev</button>
+        <button type="button" class="btn btn-sm" id="ug-next-match" onclick="stepGuideMatch(1)" disabled>&darr; Next</button>
+      </div>
+
+      <!-- Section Jump Pills -->
+      <div class="ug-jump-pills" id="ug-jump-pills" role="navigation" aria-label="User Guide sections">
+        <button type="button" class="ug-pill active" data-ug-target="ug-sec-1" onclick="jumpToGuideSection('ug-sec-1')">1. Quick Start</button>
+        <button type="button" class="ug-pill" data-ug-target="ug-sec-2" onclick="jumpToGuideSection('ug-sec-2')">2. Feature Summary</button>
+        <button type="button" class="ug-pill" data-ug-target="ug-sec-3" onclick="jumpToGuideSection('ug-sec-3')">3. Step-by-Step</button>
+        <button type="button" class="ug-pill" data-ug-target="ug-sec-4" onclick="jumpToGuideSection('ug-sec-4')">4. Pro Tips</button>
+        <button type="button" class="ug-pill" data-ug-target="ug-sec-5" onclick="jumpToGuideSection('ug-sec-5')">5. Quick Fixes</button>
+      </div>
+    </div>
+
+    <!-- Scrollable Guide Content -->
+    <div class="ug-scroll-body" id="ug-scroll-body" onscroll="updateGuideScrollSpy()">
+      <!-- 1. Quick Start -->
+      <section class="ug-section" id="ug-sec-1">
+        <h3>1. Quick Start (Get Going in 60 Seconds)</h3>
+        <p>St Romero's GCSE Science Tracker turns the entire AQA GCSE Biology, Chemistry, and Physics specification into an interactive confidence checklist so you always know what to revise next.</p>
+        <ol>
+          <li><strong>Set Up Your Profile (10 Seconds):</strong> Enter your name (used for your personal greeting and Google Classroom PDF reports) and select Year 10 or Year 11, Combined Science: Trilogy or Separate Science (Triple), and Foundation or Higher Tier.</li>
+          <li><strong>Pick a Subject &amp; Rate Statements (R / A / G):</strong> Open Biology, Chemistry, or Physics in the navigation bar, expand any topic accordion, and rate each AQA specification statement using <strong>R</strong> (Red &mdash; don't know it yet), <strong>A</strong> (Amber &mdash; partly sure / need practice), or <strong>G</strong> (Green &mdash; confident &amp; exam-ready).</li>
+          <li><strong>Jot Down Memory Hooks (&#9998;):</strong> Click the pencil icon beside any statement to save a key formula, definition, or question to ask your teacher.</li>
+          <li><strong>Target Your Weakest Areas:</strong> Return to the Dashboard to view your Top 3 Priority Revision Topics or launch a 20-Minute Focus Sprint with one-click links to BBC Bitesize, Cognito, FreeScienceLessons, and Physics &amp; Maths Tutor.</li>
+        </ol>
+        <div class="ug-shots-grid">
+          <figure class="ug-shot" onclick="openGuideLightbox('guide-images/welcome box.png', 'First-Visit Welcome & Profile Setup Box')">
+            <img src="guide-images/welcome box.png" alt="Welcome setup modal" loading="lazy" onerror="this.closest('.ug-shot').style.display='none'">
+            <figcaption><span>Welcome Profile Box</span><span>&#128269; Enlarge</span></figcaption>
+          </figure>
+          <figure class="ug-shot" onclick="openGuideLightbox('guide-images/Dashboard 1.png', 'Student Dashboard Overview & Readiness Cards')">
+            <img src="guide-images/Dashboard 1.png" alt="Dashboard overview" loading="lazy" onerror="this.closest('.ug-shot').style.display='none'">
+            <figcaption><span>Dashboard Overview</span><span>&#128269; Enlarge</span></figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- 2. Feature Summary -->
+      <section class="ug-section" id="ug-sec-2">
+        <h3>2. Feature Summary (Everything at a Glance)</h3>
+        <div class="ug-table-wrap">
+          <table class="ug-table">
+            <thead>
+              <tr>
+                <th>Feature / Control</th>
+                <th>Where to Find It</th>
+                <th>What It Does</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>User Guide &amp; ? Help Mode</strong></td>
+                <td>Top header bar (left of Y10/Y11)</td>
+                <td>Opens the searchable Student User Guide (with User_Guide.pdf download) or activates interactive on-screen Spotlight Help.</td>
+              </tr>
+              <tr>
+                <td><strong>Year, Course &amp; Tier Toggles</strong></td>
+                <td>Top header bar</td>
+                <td>Switch between Y10 / Y11, Trilogy / Separate, and Foundation / Higher anytime without losing saved ratings.</td>
+              </tr>
+              <tr>
+                <td><strong>Spec Link &amp; Dark/Light Mode</strong></td>
+                <td>Top header bar (right)</td>
+                <td>Opens the official AQA specification webpage or toggles between Light and Dark themes.</td>
+              </tr>
+              <tr>
+                <td><strong>Subject Tabs &amp; Paper Filter</strong></td>
+                <td>Navigation bar below header</td>
+                <td>Switch between Dashboard, Biology, Chemistry, and Physics, and filter by All Papers, Paper 1, or Paper 2.</td>
+              </tr>
+              <tr>
+                <td><strong>Summer 2027 Exam Countdown</strong></td>
+                <td>Year 11 Dashboard</td>
+                <td>Shows live countdowns to your next Paper 1 and Paper 2 exams, plus an expandable timetable of all 6 AQA exam dates.</td>
+              </tr>
+              <tr>
+                <td><strong>Interactive Subject Visuals</strong></td>
+                <td>Dashboard &amp; Subject headers</td>
+                <td>Live Biology Knowledge Tree, Chemistry Mastery Periodic Table, and Physics National Grid Circuit coloured by your RAG ratings.</td>
+              </tr>
+              <tr>
+                <td><strong>Readiness &amp; Spaced Repetition</strong></td>
+                <td>Dashboard top metric cards</td>
+                <td>Tracks Overall Readiness %, R/A/G split, Reds Conquered count, and Green statements due a refresh after &gt;21 days.</td>
+              </tr>
+              <tr>
+                <td><strong>What Should I Revise Now?</strong></td>
+                <td>Dashboard</td>
+                <td>Automatically ranks your top 3 Red-heavy topics with direct links to BBC Bitesize, Cognito, FreeScienceLessons &amp; PMT.</td>
+              </tr>
+              <tr>
+                <td><strong>20-Minute Focus Sprint</strong></td>
+                <td>Dashboard &amp; Subject headers</td>
+                <td>Selects 5 priority Red/Amber statements for a focused 20-minute revision session with live RAG updating inside the window.</td>
+              </tr>
+              <tr>
+                <td><strong>Exam Reference Inserts</strong></td>
+                <td>Chemistry &amp; Physics headers</td>
+                <td>Opens the searchable AQA Periodic Table Insert (Chemistry) or AQA Equations Sheet (Physics).</td>
+              </tr>
+              <tr>
+                <td><strong>Backup, PDF Report &amp; Reset Bar</strong></td>
+                <td>Bottom of every page</td>
+                <td>Export/import portable .json backups, print a one-page PDF Report for Google Classroom, or reset ratings/notes.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="ug-shots-grid">
+          <figure class="ug-shot" onclick="openGuideLightbox('guide-images/subject selector.png', 'Subject Navigation Tabs')">
+            <img src="guide-images/subject selector.png" alt="Subject selector" loading="lazy" onerror="this.closest('.ug-shot').style.display='none'">
+            <figcaption><span>Subject Selector</span><span>&#128269; Enlarge</span></figcaption>
+          </figure>
+          <figure class="ug-shot" onclick="openGuideLightbox('guide-images/paper selector.png', 'Paper 1 / Paper 2 Filter Pills')">
+            <img src="guide-images/paper selector.png" alt="Paper selector" loading="lazy" onerror="this.closest('.ug-shot').style.display='none'">
+            <figcaption><span>Paper Selector</span><span>&#128269; Enlarge</span></figcaption>
+          </figure>
+          <figure class="ug-shot" onclick="openGuideLightbox('guide-images/y11 exam countdown.png', 'Year 11 Summer 2027 Exam Countdown')">
+            <img src="guide-images/y11 exam countdown.png" alt="Y11 Exam Countdown" loading="lazy" onerror="this.closest('.ug-shot').style.display='none'">
+            <figcaption><span>Y11 Exam Countdown</span><span>&#128269; Enlarge</span></figcaption>
+          </figure>
+          <figure class="ug-shot" onclick="openGuideLightbox('guide-images/y11 exam dates.png', 'Expanded 6-Exam AQA Timetable')">
+            <img src="guide-images/y11 exam dates.png" alt="Y11 Exam Dates" loading="lazy" onerror="this.closest('.ug-shot').style.display='none'">
+            <figcaption><span>Y11 Exam Dates</span><span>&#128269; Enlarge</span></figcaption>
+          </figure>
+          <figure class="ug-shot" onclick="openGuideLightbox('guide-images/subject visuals dashboard view.png', 'Interactive Subject Visuals on Dashboard')">
+            <img src="guide-images/subject visuals dashboard view.png" alt="Subject visuals dashboard view" loading="lazy" onerror="this.closest('.ug-shot').style.display='none'">
+            <figcaption><span>Subject Visuals</span><span>&#128269; Enlarge</span></figcaption>
+          </figure>
+          <figure class="ug-shot" onclick="openGuideLightbox('guide-images/paper 1 v paper 2 readiness.png', 'Paper 1 vs Paper 2 Readiness Comparison')">
+            <img src="guide-images/paper 1 v paper 2 readiness.png" alt="Paper 1 vs Paper 2 readiness" loading="lazy" onerror="this.closest('.ug-shot').style.display='none'">
+            <figcaption><span>Paper 1 vs Paper 2</span><span>&#128269; Enlarge</span></figcaption>
+          </figure>
+          <figure class="ug-shot" onclick="openGuideLightbox('guide-images/dashboard 2.png', 'Paper Readiness & Topic Breakdown')">
+            <img src="guide-images/dashboard 2.png" alt="Dashboard lower view" loading="lazy" onerror="this.closest('.ug-shot').style.display='none'">
+            <figcaption><span>Paper &amp; Subject Cards</span><span>&#128269; Enlarge</span></figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- 3. Step-by-Step Instructions -->
+      <section class="ug-section" id="ug-sec-3">
+        <h3>3. Step-by-Step Instructions</h3>
+
+        <h4>A. How to Rate Statements &amp; Add Revision Notes</h4>
+        <ol>
+          <li>Select <strong>Biology</strong>, <strong>Chemistry</strong>, or <strong>Physics</strong> in the navigation bar.</li>
+          <li>Click any topic bar (e.g., <em>B1.1 Cell Structure</em> or <em>P1.1 Energy changes in a system</em>) to expand its statements, or click <strong>Expand All</strong>.</li>
+          <li>Tap <strong>R</strong>, <strong>A</strong>, or <strong>G</strong> on the right of each statement. Tapping an active button a second time clears the rating.</li>
+          <li>Check the badges beneath statements to identify <strong>Required Practical</strong>, <strong>Maths / Equation</strong>, <strong>HT Only</strong>, or <strong>Separate Only</strong> items.</li>
+          <li>Click the pencil icon (<strong>&#9998;</strong>) to open a personal note box under that statement; notes save automatically as you type.</li>
+        </ol>
+        <div class="ug-shots-grid">
+          <figure class="ug-shot" onclick="openGuideLightbox('guide-images/topic RAG.png', 'Rating Statements R / A / G & Adding Notes')">
+            <img src="guide-images/topic RAG.png" alt="Topic RAG rating" loading="lazy" onerror="this.closest('.ug-shot').style.display='none'">
+            <figcaption><span>Topic RAG Rating</span><span>&#128269; Enlarge</span></figcaption>
+          </figure>
+          <figure class="ug-shot" onclick="openGuideLightbox('guide-images/topic progress breakdown.png', 'Topic Progress Breakdown Grid')">
+            <img src="guide-images/topic progress breakdown.png" alt="Topic progress breakdown" loading="lazy" onerror="this.closest('.ug-shot').style.display='none'">
+            <figcaption><span>Topic Progress Breakdown</span><span>&#128269; Enlarge</span></figcaption>
+          </figure>
+        </div>
+
+        <h4>B. How to Search &amp; Filter Statements</h4>
+        <ol>
+          <li>Inside any subject tab, type a keyword into the search bar (e.g., <em>osmosis</em>, <em>titration</em>, <em>Hooke</em>, or <em>practical</em>) to filter matching statements immediately.</li>
+          <li>Click any filter chip below the search bar&mdash;<strong>Red Only</strong>, <strong>Amber Only</strong>, <strong>Green Only</strong>, <strong>Unrated</strong>, <strong>Needs Refresh &gt;21d</strong>, <strong>My Notes</strong>, <strong>Required Practicals</strong>, or <strong>Maths / Equations</strong>&mdash;to focus on a specific subset.</li>
+        </ol>
+        <div class="ug-shots-grid">
+          <figure class="ug-shot" onclick="openGuideLightbox('guide-images/statement search anf filter.png', 'Statement Keyword Search & Filter Chips')">
+            <img src="guide-images/statement search anf filter.png" alt="Statement search and filter" loading="lazy" onerror="this.closest('.ug-shot').style.display='none'">
+            <figcaption><span>Search &amp; Filter Bar</span><span>&#128269; Enlarge</span></figcaption>
+          </figure>
+        </div>
+
+        <h4>C. How to Run a 20-Minute Focus Sprint</h4>
+        <ol>
+          <li>Click <strong>&#9889; Start 20-Min Sprint</strong> on the Dashboard (for a mixed-science sprint) or <strong>&#9889; 20-Min [Subject] Sprint</strong> at the top of Biology, Chemistry, or Physics.</li>
+          <li>Work through the 5 targeted Red/Amber statements using the direct <strong>BBC Bitesize</strong>, <strong>Cognito Videos</strong>, <strong>FreeScienceLessons</strong>, and <strong>Physics &amp; Maths Tutor</strong> links underneath each item.</li>
+          <li>Tick each statement off, update its <strong>R / A / G</strong> rating directly inside the Sprint window, or click <strong>&#8635; Shuffle 5 New</strong> for another set.</li>
+        </ol>
+        <div class="ug-shots-grid">
+          <figure class="ug-shot" onclick="openGuideLightbox('guide-images/20 minute focus sprint.png', '20-Minute Focus Sprint Modal')">
+            <img src="guide-images/20 minute focus sprint.png" alt="20 minute focus sprint" loading="lazy" onerror="this.closest('.ug-shot').style.display='none'">
+            <figcaption><span>20-Minute Focus Sprint</span><span>&#128269; Enlarge</span></figcaption>
+          </figure>
+          <figure class="ug-shot" onclick="openGuideLightbox('guide-images/quick revision sprint.png', 'Quick Revision Sprint Launcher')">
+            <img src="guide-images/quick revision sprint.png" alt="Quick revision sprint" loading="lazy" onerror="this.closest('.ug-shot').style.display='none'">
+            <figcaption><span>Quick Revision Sprint</span><span>&#128269; Enlarge</span></figcaption>
+          </figure>
+          <figure class="ug-shot" onclick="openGuideLightbox('guide-images/what should i revise now.png', 'What Should I Revise Now? Priority Cards')">
+            <img src="guide-images/what should i revise now.png" alt="What should I revise now" loading="lazy" onerror="this.closest('.ug-shot').style.display='none'">
+            <figcaption><span>Priority Revision Topics</span><span>&#128269; Enlarge</span></figcaption>
+          </figure>
+          <figure class="ug-shot" onclick="openGuideLightbox('guide-images/revision links.png', 'One-Click Revision Resource Links')">
+            <img src="guide-images/revision links.png" alt="Revision links" loading="lazy" onerror="this.closest('.ug-shot').style.display='none'">
+            <figcaption><span>Direct Revision Links</span><span>&#128269; Enlarge</span></figcaption>
+          </figure>
+        </div>
+
+        <h4>D. How to Use the Built-In Exam Inserts (Chemistry &amp; Physics)</h4>
+        <ol>
+          <li>In <strong>Chemistry</strong>, click <strong>&#129514; Periodic Table Insert</strong> to open the official AQA Periodic Table layout, search elements by name, symbol, or atomic number, or highlight Group 1, Group 7, Group 0, and Transition Metals.</li>
+          <li>In <strong>Physics</strong>, click <strong>&#128208; Equation Sheet</strong> to search all AQA GCSE Physics equations (28 for Trilogy, 35 for Separate Science) and filter by Separate Only or Higher Tier (HT).</li>
+        </ol>
+        <div class="ug-shots-grid">
+          <figure class="ug-shot" onclick="openGuideLightbox('guide-images/periodic table drawer.png', 'AQA Chemistry Periodic Table Insert Drawer')">
+            <img src="guide-images/periodic table drawer.png" alt="Periodic Table drawer" loading="lazy" onerror="this.closest('.ug-shot').style.display='none'">
+            <figcaption><span>Periodic Table Insert</span><span>&#128269; Enlarge</span></figcaption>
+          </figure>
+          <figure class="ug-shot" onclick="openGuideLightbox('guide-images/equation sheet drawer.png', 'AQA Physics Equations Sheet Drawer')">
+            <img src="guide-images/equation sheet drawer.png" alt="Equation sheet drawer" loading="lazy" onerror="this.closest('.ug-shot').style.display='none'">
+            <figcaption><span>Physics Equation Sheet</span><span>&#128269; Enlarge</span></figcaption>
+          </figure>
+        </div>
+
+        <h4>E. How to Save a Backup or Export a PDF Report for Google Classroom</h4>
+        <ol>
+          <li>Scroll to the bottom bar (or click <strong>&#128424; PDF / Backup &#8595;</strong> in the Dashboard welcome card).</li>
+          <li>Confirm your <strong>Student Name</strong> is filled in, then click <strong>&#128424; Print / Save PDF Report</strong> and choose <strong>Save as PDF</strong> in your browser's print dialog to attach a one-page summary to Google Classroom.</li>
+          <li>Click <strong>&#8681; Export Backup (.json)</strong> to download a portable save file you can keep in Google Drive and reload anywhere using <strong>&#8679; Import Backup</strong>.</li>
+        </ol>
+        <div class="ug-shots-grid">
+          <figure class="ug-shot" onclick="openGuideLightbox('guide-images/exprort import print report.png', 'Export Backup, Import Backup & PDF Report Bar')">
+            <img src="guide-images/exprort import print report.png" alt="Export import print report bar" loading="lazy" onerror="this.closest('.ug-shot').style.display='none'">
+            <figcaption><span>Backup &amp; Report Bar</span><span>&#128269; Enlarge</span></figcaption>
+          </figure>
+          <figure class="ug-shot" onclick="openGuideLightbox('guide-images/print report.png', 'One-Page Google Classroom PDF Report Preview')">
+            <img src="guide-images/print report.png" alt="Print PDF report preview" loading="lazy" onerror="this.closest('.ug-shot').style.display='none'">
+            <figcaption><span>PDF Report Preview</span><span>&#128269; Enlarge</span></figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- 4. Pro Tips -->
+      <section class="ug-section" id="ug-sec-4">
+        <h3>4. Pro Tips (Revision Habits That Save Time)</h3>
+        <ul>
+          <li><strong>Shared School Chromebooks &amp; Desktop PCs &mdash; Always Export to Google Drive:</strong> This tracker is designed primarily for home use on your personal laptop, tablet, or phone, where your browser saves progress automatically. On shared school Chromebooks or school desktop PCs, your school account clears temporary browser storage when you log out. Whenever you use a school computer, click <strong>&#8681; Export Backup (.json)</strong> and save the file to your Google Drive before signing off&mdash;then click <strong>&#8679; Import Backup</strong> next lesson to restore everything in seconds.</li>
+          <li><strong>Click the Interactive Visual Maps to Jump Straight to Weak Spots:</strong> Every leaf on the Biology Knowledge Tree, tile on the Chemistry Mastery Periodic Table, and node on the Physics National Grid Circuit is linked to a real specification statement. Hover over any shape to preview it, or click it to jump straight to that row.</li>
+          <li><strong>Filter by Paper 1 or Paper 2 Before Mocks:</strong> Switch the navigation pill from <strong>All Papers</strong> to <strong>Paper 1</strong> or <strong>Paper 2</strong> during mock weeks so every readiness percentage, visual map, priority card, and 20-Minute Sprint focuses strictly on that exam paper.</li>
+          <li><strong>Build Your Reds Conquered &amp; Spaced Repetition Momentum:</strong> Turning a Red statement into Amber or Green increments <strong>Reds Conquered</strong>, and Green ratings older than 21 days automatically flag under <strong>Spaced Repetition</strong> on the Dashboard so you re-test long-term recall.</li>
+          <li><strong>Use ? Help Mode Anytime:</strong> Click the <strong>? Help</strong> button in the top header bar on any page to spotlight every control on screen and tap any highlighted region for a concise explanation.</li>
+        </ul>
+        <div class="ug-shots-grid">
+          <figure class="ug-shot" onclick="openGuideLightbox('guide-images/biology confidence tracker.png', 'Interactive Biology Knowledge Tree Visual Map')">
+            <img src="guide-images/biology confidence tracker.png" alt="Biology Knowledge Tree" loading="lazy" onerror="this.closest('.ug-shot').style.display='none'">
+            <figcaption><span>Biology Knowledge Tree</span><span>&#128269; Enlarge</span></figcaption>
+          </figure>
+          <figure class="ug-shot" onclick="openGuideLightbox('guide-images/chemistry confidence tracker.png', 'Interactive Chemistry Mastery Periodic Table Map')">
+            <img src="guide-images/chemistry confidence tracker.png" alt="Chemistry Mastery Periodic Table" loading="lazy" onerror="this.closest('.ug-shot').style.display='none'">
+            <figcaption><span>Chemistry Periodic Map</span><span>&#128269; Enlarge</span></figcaption>
+          </figure>
+          <figure class="ug-shot" onclick="openGuideLightbox('guide-images/physics confidence tracker.png', 'Interactive Physics National Grid Circuit Map')">
+            <img src="guide-images/physics confidence tracker.png" alt="Physics National Grid Circuit" loading="lazy" onerror="this.closest('.ug-shot').style.display='none'">
+            <figcaption><span>Physics Circuit Map</span><span>&#128269; Enlarge</span></figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- 5. Quick Fixes -->
+      <section class="ug-section" id="ug-sec-5">
+        <h3>5. Quick Fixes (Troubleshooting &amp; FAQ)</h3>
+        <div class="ug-faq-card">
+          <div class="ug-faq-q">Q: Why did my progress disappear after logging off a school computer or not opening the app on my iPhone/iPad?</div>
+          <p><strong>Fix:</strong> Your progress is stored privately in your browser's local storage (no school login required). On shared school Chromebooks or school PCs, logging out wipes local browser data&mdash;always save an <strong>Export Backup (.json)</strong> file to Google Drive before logging off. On iPhone or iPad Safari, Apple clears browser data after 7 days without a visit unless you tap <strong>Share &#8593; &rarr; Add to Home Screen</strong> and open the tracker from that Home Screen icon.</p>
+        </div>
+        <div class="ug-faq-card">
+          <div class="ug-faq-q">Q: I can't see Triple Science topics or Higher Tier statements (or I'm seeing extra statements I don't study).</div>
+          <p><strong>Fix:</strong> Check the <strong>Trilogy / Separate</strong> and <strong>Foundation / Higher</strong> toggles in the top header bar, or click <strong>&#9998; Edit Profile</strong> on the Dashboard. Switching them updates every statement list and readiness score immediately without deleting saved ratings.</p>
+        </div>
+        <div class="ug-faq-card">
+          <div class="ug-faq-q">Q: Buttons or text look cramped on my Chromebook or phone screen.</div>
+          <p><strong>Fix:</strong> Reset browser zoom to 100% (<strong>Ctrl + 0</strong> on Chromebook/Windows or <strong>Cmd + 0</strong> on Mac). On phones, the header and topic cards stack automatically for vertical scrolling.</p>
+        </div>
+        <div class="ug-faq-card">
+          <div class="ug-faq-q">Q: How do I start fresh for a new term or mock cycle without losing my notes?</div>
+          <p><strong>Fix:</strong> Click <strong>&#8634; Reset...</strong> in the bottom bar. A two-step confirmation dialog lets you clear ratings only (keeping your notes), notes only, or everything, and reminds you to export a backup first.</p>
+        </div>
+        <div class="ug-shots-grid">
+          <figure class="ug-shot" onclick="openGuideLightbox('guide-images/important saving info.png', 'Important: Saving Progress on Phones, Tablets & School PCs')">
+            <img src="guide-images/important saving info.png" alt="Important saving info modal" loading="lazy" onerror="this.closest('.ug-shot').style.display='none'">
+            <figcaption><span>Saving Info Guide</span><span>&#128269; Enlarge</span></figcaption>
+          </figure>
+          <figure class="ug-shot" onclick="openGuideLightbox('guide-images/edit profile.png', 'Edit Profile & Course/Tier Settings')">
+            <img src="guide-images/edit profile.png" alt="Edit profile" loading="lazy" onerror="this.closest('.ug-shot').style.display='none'">
+            <figcaption><span>Edit Profile Settings</span><span>&#128269; Enlarge</span></figcaption>
+          </figure>
+        </div>
+      </section>
+    </div>
+  </div>
+</div>
+
+<!-- Click-to-Enlarge Screenshot Lightbox -->
+<div class="ug-lightbox" id="ug-lightbox" onclick="if(event.target===this) closeGuideLightbox()" role="dialog" aria-modal="true" aria-label="Enlarged screenshot preview">
+  <div class="ug-lightbox-inner">
+    <img id="ug-lightbox-img" src="" alt="">
+    <div class="ug-lightbox-bar">
+      <span id="ug-lightbox-caption"></span>
+      <button type="button" class="btn btn-sm" onclick="closeGuideLightbox()">&times; Close (Esc)</button>
+    </div>
+  </div>
+</div>
+
+<!-- Interactive ? Help Mode (Spotlight Tour) Overlay -->
+<div class="help-overlay" id="help-overlay" onclick="if(event.target===this) toggleHelpMode(false)">
+  <div id="help-spotlights-layer"></div>
+  <div class="help-callout" id="help-callout" role="dialog" aria-live="polite" onclick="event.stopPropagation()">
+    <div class="help-callout-step">
+      <span id="help-step-badge">Step 1 of 1</span>
+      <span>Spotlight Tour</span>
+    </div>
+    <div class="help-callout-title" id="help-callout-title"></div>
+    <div class="help-callout-desc" id="help-callout-desc"></div>
+    <div class="help-callout-nav">
+      <div style="display:flex;gap:0.35rem;">
+        <button type="button" class="btn btn-sm" id="help-prev-btn" onclick="stepHelpTour(-1)">&larr; Prev</button>
+        <button type="button" class="btn btn-primary btn-sm" id="help-next-btn" onclick="stepHelpTour(1)">Next &rarr;</button>
+      </div>
+      <div style="display:flex;gap:0.35rem;">
+        <button type="button" class="btn btn-sm" onclick="openGuideFromSpotlight()">&#128214; Full User Guide</button>
+        <button type="button" class="btn btn-sm" onclick="toggleHelpMode(false)">&#10005; Exit Help</button>
+      </div>
+    </div>
+  </div>
 </div>
 
 <script>
@@ -4389,7 +5164,16 @@ function confirmAllStillGreen() {
 }
 
 document.addEventListener("keydown", (e) => {
+  if (helpModeActive) {
+    if (e.key === "ArrowRight") { e.preventDefault(); stepHelpTour(1); return; }
+    if (e.key === "ArrowLeft")  { e.preventDefault(); stepHelpTour(-1); return; }
+    if (e.key === "Escape")     { e.preventDefault(); toggleHelpMode(false); return; }
+  }
   if (e.key === "Escape") {
+    const lb = document.getElementById("ug-lightbox");
+    if (lb && lb.classList.contains("open")) { closeGuideLightbox(); return; }
+    const gm = document.getElementById("guide-modal");
+    if (gm && gm.classList.contains("open")) { closeUserGuideModal(); return; }
     closeRefDrawer();
     closeResetModal();
     closeSprintModal();
@@ -5744,6 +6528,710 @@ render();
 if (!state.onboarded) {
   openWelcomeModal();
 }
+
+/* ============================================================================
+   INTERACTIVE USER GUIDE MODAL, KEYWORD SEARCH, LIGHTBOX & PDF 1.4 GENERATOR
+   ============================================================================ */
+let ugOriginalHTML = null;
+let ugMatches = [];
+let ugMatchIndex = -1;
+
+function openUserGuideModal(sectionId = null) {
+  if (helpModeActive) toggleHelpMode(false);
+  const body = document.getElementById("ug-scroll-body");
+  if (body && ugOriginalHTML === null) {
+    ugOriginalHTML = body.innerHTML;
+  }
+  document.getElementById("guide-modal").classList.add("open");
+  if (sectionId) {
+    setTimeout(() => jumpToGuideSection(sectionId), 40);
+  } else {
+    updateGuideScrollSpy();
+  }
+}
+
+function closeUserGuideModal() {
+  closeGuideLightbox();
+  const modal = document.getElementById("guide-modal");
+  if (modal) modal.classList.remove("open");
+}
+
+function jumpToGuideSection(sectionId) {
+  const body = document.getElementById("ug-scroll-body");
+  const target = document.getElementById(sectionId);
+  if (!body || !target) return;
+  body.scrollTo({ top: target.offsetTop - body.offsetTop, behavior: "smooth" });
+  document.querySelectorAll(".ug-pill").forEach(p => {
+    p.classList.toggle("active", p.dataset.ugTarget === sectionId);
+  });
+}
+
+function updateGuideScrollSpy() {
+  const body = document.getElementById("ug-scroll-body");
+  if (!body) return;
+  const sections = Array.from(body.querySelectorAll(".ug-section"));
+  const scrollPos = body.scrollTop + 48;
+  let activeId = sections[0]?.id || "ug-sec-1";
+  sections.forEach(sec => {
+    if ((sec.offsetTop - body.offsetTop) <= scrollPos) {
+      activeId = sec.id;
+    }
+  });
+  document.querySelectorAll(".ug-pill").forEach(p => {
+    p.classList.toggle("active", p.dataset.ugTarget === activeId);
+  });
+}
+
+function runGuideSearch() {
+  const input = document.getElementById("ug-search-input");
+  const body = document.getElementById("ug-scroll-body");
+  const clearBtn = document.getElementById("ug-search-clear");
+  if (!input || !body) return;
+  if (ugOriginalHTML === null) ugOriginalHTML = body.innerHTML;
+
+  const query = input.value.trim();
+  clearBtn.classList.toggle("visible", query.length > 0);
+  body.innerHTML = ugOriginalHTML;
+  ugMatches = [];
+  ugMatchIndex = -1;
+
+  if (!query) {
+    updateGuideMatchUI();
+    return;
+  }
+
+  const escaped = query.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const regex = new RegExp(`(${escaped})`, "gi");
+  const walker = document.createTreeWalker(body, NodeFilter.SHOW_TEXT, null);
+  const textNodes = [];
+  let node;
+  while ((node = walker.nextNode())) {
+    if (!node.nodeValue || !node.nodeValue.trim()) continue;
+    const parentTag = node.parentElement?.tagName;
+    if (parentTag === "SCRIPT" || parentTag === "STYLE") continue;
+    if (regex.test(node.nodeValue)) {
+      regex.lastIndex = 0;
+      textNodes.push(node);
+    }
+  }
+
+  textNodes.forEach(tNode => {
+    const frag = document.createDocumentFragment();
+    const parts = tNode.nodeValue.split(regex);
+    parts.forEach(part => {
+      if (!part) return;
+      if (part.toLowerCase() === query.toLowerCase()) {
+        const mark = document.createElement("mark");
+        mark.className = "ug-mark";
+        mark.textContent = part;
+        frag.appendChild(mark);
+        ugMatches.push(mark);
+      } else {
+        frag.appendChild(document.createTextNode(part));
+      }
+    });
+    tNode.parentNode.replaceChild(frag, tNode);
+  });
+
+  if (ugMatches.length > 0) {
+    ugMatchIndex = 0;
+    activateGuideMatch(0);
+  } else {
+    updateGuideMatchUI();
+  }
+}
+
+function activateGuideMatch(idx) {
+  if (!ugMatches.length) return;
+  ugMatches.forEach(m => m.classList.remove("active"));
+  ugMatchIndex = (idx + ugMatches.length) % ugMatches.length;
+  const activeEl = ugMatches[ugMatchIndex];
+  activeEl.classList.add("active");
+  activeEl.scrollIntoView({ behavior: "smooth", block: "center" });
+  updateGuideMatchUI();
+  updateGuideScrollSpy();
+}
+
+function stepGuideMatch(dir) {
+  if (!ugMatches.length) return;
+  activateGuideMatch(ugMatchIndex + dir);
+}
+
+function clearGuideSearch() {
+  const input = document.getElementById("ug-search-input");
+  if (input) {
+    input.value = "";
+    input.focus();
+  }
+  runGuideSearch();
+}
+
+function handleGuideSearchKey(e) {
+  if (e.key === "Enter") {
+    e.preventDefault();
+    stepGuideMatch(e.shiftKey ? -1 : 1);
+  }
+}
+
+function updateGuideMatchUI() {
+  const countEl = document.getElementById("ug-search-count");
+  const prevBtn = document.getElementById("ug-prev-match");
+  const nextBtn = document.getElementById("ug-next-match");
+  const hasMatches = ugMatches.length > 0;
+  if (countEl) {
+    countEl.textContent = hasMatches ? `${ugMatchIndex + 1} of ${ugMatches.length}` : "0 matches";
+  }
+  if (prevBtn) prevBtn.disabled = !hasMatches;
+  if (nextBtn) nextBtn.disabled = !hasMatches;
+}
+
+/* Click-to-Enlarge Screenshot Lightbox */
+function openGuideLightbox(src, caption) {
+  const lb = document.getElementById("ug-lightbox");
+  const img = document.getElementById("ug-lightbox-img");
+  const cap = document.getElementById("ug-lightbox-caption");
+  if (!lb || !img || !cap) return;
+  img.src = src;
+  img.alt = caption;
+  cap.textContent = caption;
+  lb.classList.add("open");
+}
+
+function closeGuideLightbox() {
+  const lb = document.getElementById("ug-lightbox");
+  if (lb) lb.classList.remove("open");
+}
+
+/* ============================================================================
+   SELF-CONTAINED CLIENT-SIDE PDF 1.4 GENERATOR (User_Guide.pdf)
+   ============================================================================ */
+function downloadUserGuidePDF() {
+  const guideBlocks = [
+    { type: "title", text: "St Romero's GCSE Science Tracker - Student User Guide" },
+    { type: "sub",   text: "AQA GCSE Biology, Chemistry & Physics Revision Handbook" },
+
+    { type: "h1", text: "1. Quick Start (Get Going in 60 Seconds)" },
+    { type: "p",  text: "St Romero's GCSE Science Tracker turns the entire AQA GCSE Biology, Chemistry, and Physics specification into an interactive confidence checklist so you always know what to revise next." },
+    { type: "li", text: "1. Set Up Your Profile (10 Seconds): Enter your name (used for your personal greeting and Google Classroom PDF reports) and select Year 10 or Year 11, Combined Science: Trilogy or Separate Science (Triple), and Foundation or Higher Tier." },
+    { type: "li", text: "2. Pick a Subject & Rate Statements (R / A / G): Open Biology, Chemistry, or Physics in the navigation bar, expand any topic accordion, and rate each AQA specification statement using R (Red - don't know it yet), A (Amber - partly sure / need practice), or G (Green - confident & exam-ready)." },
+    { type: "li", text: "3. Jot Down Memory Hooks: Click the pencil icon beside any statement to save a key formula, definition, or question to ask your teacher." },
+    { type: "li", text: "4. Target Your Weakest Areas: Return to the Dashboard to view your Top 3 Priority Revision Topics or launch a 20-Minute Focus Sprint with one-click links to BBC Bitesize, Cognito, FreeScienceLessons, and Physics & Maths Tutor." },
+
+    { type: "h1", text: "2. Feature Summary (Everything at a Glance)" },
+    { type: "li", text: "User Guide & ? Help Mode [Top header bar, left of Y10/Y11]: Opens the searchable Student User Guide (with User_Guide.pdf download) or activates interactive on-screen Spotlight Help." },
+    { type: "li", text: "Year, Course & Tier Toggles [Top header bar]: Switch between Y10 / Y11, Trilogy / Separate, and Foundation / Higher anytime without losing saved ratings." },
+    { type: "li", text: "Spec Link & Dark/Light Mode [Top header bar, right]: Opens the official AQA specification webpage or toggles between Light and Dark themes." },
+    { type: "li", text: "Subject Tabs & Paper Filter [Navigation bar below header]: Switch between Dashboard, Biology, Chemistry, and Physics, and filter by All Papers, Paper 1, or Paper 2." },
+    { type: "li", text: "Summer 2027 Exam Countdown [Year 11 Dashboard]: Shows live countdowns to your next Paper 1 and Paper 2 exams, plus an expandable timetable of all 6 AQA exam dates." },
+    { type: "li", text: "Interactive Subject Visuals [Dashboard & Subject headers]: Live Biology Knowledge Tree, Chemistry Mastery Periodic Table, and Physics National Grid Circuit coloured by your RAG ratings." },
+    { type: "li", text: "Readiness & Spaced Repetition [Dashboard top metric cards]: Tracks Overall Readiness %, R/A/G split, Reds Conquered count, and Green statements due a refresh after >21 days." },
+    { type: "li", text: "What Should I Revise Now? [Dashboard]: Automatically ranks your top 3 Red-heavy topics with direct links to BBC Bitesize, Cognito, FreeScienceLessons & PMT." },
+    { type: "li", text: "20-Minute Focus Sprint [Dashboard & Subject headers]: Selects 5 priority Red/Amber statements for a focused 20-minute revision session with live RAG updating inside the window." },
+    { type: "li", text: "Exam Reference Inserts [Chemistry & Physics headers]: Opens the searchable AQA Periodic Table Insert (Chemistry) or AQA Equations Sheet (Physics)." },
+    { type: "li", text: "Backup, PDF Report & Reset Bar [Bottom of every page]: Export/import portable .json backups, print a one-page PDF Report for Google Classroom, or reset ratings/notes." },
+
+    { type: "h1", text: "3. Step-by-Step Instructions" },
+    { type: "h2", text: "A. How to Rate Statements & Add Revision Notes" },
+    { type: "li", text: "1. Select Biology, Chemistry, or Physics in the navigation bar." },
+    { type: "li", text: "2. Click any topic bar (e.g., B1.1 Cell Structure or P1.1 Energy changes in a system) to expand its statements, or click Expand All." },
+    { type: "li", text: "3. Tap R, A, or G on the right of each statement. Tapping an active button a second time clears the rating." },
+    { type: "li", text: "4. Check the badges beneath statements to identify Required Practical, Maths / Equation, HT Only, or Separate Only items." },
+    { type: "li", text: "5. Click the pencil icon to open a personal note box under that statement; notes save automatically as you type." },
+
+    { type: "h2", text: "B. How to Search & Filter Statements" },
+    { type: "li", text: "1. Inside any subject tab, type a keyword into the search bar (e.g., osmosis, titration, Hooke, or practical) to filter matching statements immediately." },
+    { type: "li", text: "2. Click any filter chip below the search bar - Red Only, Amber Only, Green Only, Unrated, Needs Refresh >21d, My Notes, Required Practicals, or Maths / Equations - to focus on a specific subset." },
+
+    { type: "h2", text: "C. How to Run a 20-Minute Focus Sprint" },
+    { type: "li", text: "1. Click Start 20-Min Sprint on the Dashboard (for a mixed-science sprint) or 20-Min [Subject] Sprint at the top of Biology, Chemistry, or Physics." },
+    { type: "li", text: "2. Work through the 5 targeted Red/Amber statements using the direct BBC Bitesize, Cognito Videos, FreeScienceLessons, and Physics & Maths Tutor links underneath each item." },
+    { type: "li", text: "3. Tick each statement off, update its R / A / G rating directly inside the Sprint window, or click Shuffle 5 New for another set." },
+
+    { type: "h2", text: "D. How to Use the Built-In Exam Inserts (Chemistry & Physics)" },
+    { type: "li", text: "1. In Chemistry, click Periodic Table Insert to open the official AQA Periodic Table layout, search elements by name, symbol, or atomic number, or highlight Group 1, Group 7, Group 0, and Transition Metals." },
+    { type: "li", text: "2. In Physics, click Equation Sheet to search all AQA GCSE Physics equations (28 for Trilogy, 35 for Separate Science) and filter by Separate Only or Higher Tier (HT)." },
+
+    { type: "h2", text: "E. How to Save a Backup or Export a PDF Report for Google Classroom" },
+    { type: "li", text: "1. Scroll to the bottom bar (or click PDF / Backup in the Dashboard welcome card)." },
+    { type: "li", text: "2. Confirm your Student Name is filled in, then click Print / Save PDF Report and choose Save as PDF in your browser's print dialog to attach a one-page summary to Google Classroom." },
+    { type: "li", text: "3. Click Export Backup (.json) to download a portable save file you can keep in Google Drive and reload anywhere using Import Backup." },
+
+    { type: "h1", text: "4. Pro Tips (Revision Habits That Save Time)" },
+    { type: "li", text: "- Shared School Chromebooks & Desktop PCs - Always Export to Google Drive: This tracker is designed primarily for home use on your personal laptop, tablet, or phone, where your browser saves progress automatically. On shared school Chromebooks or school desktop PCs, your school account clears temporary browser storage when you log out. Whenever you use a school computer, click Export Backup (.json) and save the file to your Google Drive before signing off - then click Import Backup next lesson to restore everything in seconds." },
+    { type: "li", text: "- Click the Interactive Visual Maps to Jump Straight to Weak Spots: Every leaf on the Biology Knowledge Tree, tile on the Chemistry Mastery Periodic Table, and node on the Physics National Grid Circuit is linked to a real specification statement. Hover over any shape to preview it, or click it to jump straight to that row." },
+    { type: "li", text: "- Filter by Paper 1 or Paper 2 Before Mocks: Switch the navigation pill from All Papers to Paper 1 or Paper 2 during mock weeks so every readiness percentage, visual map, priority card, and 20-Minute Sprint focuses strictly on that exam paper." },
+    { type: "li", text: "- Build Your Reds Conquered & Spaced Repetition Momentum: Turning a Red statement into Amber or Green increments Reds Conquered, and Green ratings older than 21 days automatically flag under Spaced Repetition on the Dashboard so you re-test long-term recall." },
+    { type: "li", text: "- Use ? Help Mode Anytime: Click the ? Help button in the top header bar on any page to spotlight every control on screen and tap any highlighted region for a concise explanation." },
+
+    { type: "h1", text: "5. Quick Fixes (Troubleshooting & FAQ)" },
+    { type: "h2", text: "Q: Why did my progress disappear after logging off a school computer or not opening the app on my iPhone/iPad?" },
+    { type: "p",  text: "Fix: Your progress is stored privately in your browser's local storage (no school login required). On shared school Chromebooks or school PCs, logging out wipes local browser data - always save an Export Backup (.json) file to Google Drive before logging off. On iPhone or iPad Safari, Apple clears browser data after 7 days without a visit unless you tap Share -> Add to Home Screen and open the tracker from that Home Screen icon." },
+    { type: "h2", text: "Q: I can't see Triple Science topics or Higher Tier statements (or I'm seeing extra statements I don't study)." },
+    { type: "p",  text: "Fix: Check the Trilogy / Separate and Foundation / Higher toggles in the top header bar, or click Edit Profile on the Dashboard. Switching them updates every statement list and readiness score immediately without deleting saved ratings." },
+    { type: "h2", text: "Q: Buttons or text look cramped on my Chromebook or phone screen." },
+    { type: "p",  text: "Fix: Reset browser zoom to 100% (Ctrl + 0 on Chromebook/Windows or Cmd + 0 on Mac). On phones, the header and topic cards stack automatically for vertical scrolling." },
+    { type: "h2", text: "Q: How do I start fresh for a new term or mock cycle without losing my notes?" },
+    { type: "p",  text: "Fix: Click Reset... in the bottom bar. A two-step confirmation dialog lets you clear ratings only (keeping your notes), notes only, or everything, and reminds you to export a backup first." }
+  ];
+
+  // Sanitize to WinAnsi-safe ASCII & escape PDF string literals
+  const sanitizePdfText = (str) => str
+    .replace(/[\u2018\u2019]/g, "'")
+    .replace(/[\u201C\u201D]/g, '"')
+    .replace(/[\u2013\u2014]/g, "-")
+    .replace(/\u2022/g, "-")
+    .replace(/\u2192/g, "->")
+    .replace(/\u2191/g, "^")
+    .replace(/[^\x20-\x7E]/g, " ");
+
+  const escapePdfLiteral = (str) => sanitizePdfText(str)
+    .replace(/\\/g, "\\\\")
+    .replace(/\(/g, "\\(")
+    .replace(/\)/g, "\\)");
+
+  const wrapLine = (text, maxChars) => {
+    const clean = sanitizePdfText(text);
+    const words = clean.split(/\s+/);
+    const out = [];
+    let cur = "";
+    words.forEach(w => {
+      if (!w) return;
+      if (!cur) cur = w;
+      else if (cur.length + 1 + w.length <= maxChars) cur += " " + w;
+      else { out.push(cur); cur = w; }
+    });
+    if (cur) out.push(cur);
+    return out;
+  };
+
+  // Layout lines across A4 pages (595 x 842 pt)
+  const pageWidth = 595;
+  const pageHeight = 842;
+  const marginX = 48;
+  const topY = 788;
+  const bottomY = 56;
+  const pages = [[]];
+  let y = topY;
+
+  const ensureSpace = (needed) => {
+    if (y - needed < bottomY) {
+      pages.push([]);
+      y = topY;
+    }
+  };
+
+  guideBlocks.forEach(blk => {
+    if (blk.type === "title") {
+      ensureSpace(26);
+      pages[pages.length - 1].push({ font: "F2", size: 16, x: marginX, y, text: blk.text, color: "0.72 0.11 0.11" });
+      y -= 22;
+    } else if (blk.type === "sub") {
+      ensureSpace(20);
+      pages[pages.length - 1].push({ font: "F1", size: 10, x: marginX, y, text: blk.text, color: "0.35 0.39 0.45" });
+      y -= 20;
+    } else if (blk.type === "h1") {
+      y -= 6;
+      ensureSpace(24);
+      pages[pages.length - 1].push({ font: "F2", size: 12.5, x: marginX, y, text: blk.text, color: "0.72 0.11 0.11" });
+      y -= 18;
+    } else if (blk.type === "h2") {
+      y -= 3;
+      ensureSpace(18);
+      const wrapped = wrapLine(blk.text, 82);
+      wrapped.forEach(line => {
+        ensureSpace(15);
+        pages[pages.length - 1].push({ font: "F2", size: 10, x: marginX, y, text: line, color: "0.10 0.12 0.16" });
+        y -= 14;
+      });
+    } else if (blk.type === "li") {
+      const wrapped = wrapLine(blk.text, 86);
+      wrapped.forEach((line, idx) => {
+        ensureSpace(14);
+        pages[pages.length - 1].push({ font: "F1", size: 9.5, x: marginX + (idx === 0 ? 6 : 16), y, text: line, color: "0.12 0.14 0.18" });
+        y -= 13.5;
+      });
+      y -= 2;
+    } else {
+      const wrapped = wrapLine(blk.text, 88);
+      wrapped.forEach(line => {
+        ensureSpace(14);
+        pages[pages.length - 1].push({ font: "F1", size: 9.5, x: marginX, y, text: line, color: "0.15 0.17 0.21" });
+        y -= 13.5;
+      });
+      y -= 3;
+    }
+  });
+
+  // Build valid PDF 1.4 binary objects
+  const objects = [];
+  const addObj = (body) => {
+    objects.push(body);
+    return objects.length;
+  };
+
+  const catalogId = addObj(""); // placeholder 1
+  const pagesId = addObj("");   // placeholder 2
+  const fontRegId = addObj("<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>");
+  const fontBoldId = addObj("<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>");
+
+  const pageObjIds = [];
+  pages.forEach((items, pIdx) => {
+    let stream = "BT\n";
+    items.forEach(it => {
+      stream += `${it.color} rg\n/${it.font} ${it.size} Tf\n1 0 0 1 ${it.x.toFixed(1)} ${it.y.toFixed(1)} Tm\n(${escapePdfLiteral(it.text)}) Tj\n`;
+    });
+    // Footer with page number
+    const footerTxt = `St Romero's GCSE Science Tracker - Student User Guide   |   Page ${pIdx + 1} of ${pages.length}`;
+    stream += `0.45 0.48 0.54 rg\n/F1 8.5 Tf\n1 0 0 1 ${marginX} 30 Tm\n(${escapePdfLiteral(footerTxt)}) Tj\nET\n`;
+
+    const contentId = addObj(`<< /Length ${stream.length} >>\nstream\n${stream}endstream`);
+    const pageId = addObj(`<< /Type /Page /Parent ${pagesId} 0 R /MediaBox [0 0 ${pageWidth} ${pageHeight}] /Resources << /Font << /F1 ${fontRegId} 0 R /F2 ${fontBoldId} 0 R >> >> /Contents ${contentId} 0 R >>`);
+    pageObjIds.push(pageId);
+  });
+
+  objects[catalogId - 1] = `<< /Type /Catalog /Pages ${pagesId} 0 R >>`;
+  objects[pagesId - 1] = `<< /Type /Pages /Kids [${pageObjIds.map(id => `${id} 0 R`).join(" ")}] /Count ${pageObjIds.length} >>`;
+
+  let pdf = "%PDF-1.4\n";
+  const offsets = [0];
+  objects.forEach((objBody, i) => {
+    offsets.push(pdf.length);
+    pdf += `${i + 1} 0 obj\n${objBody}\nendobj\n`;
+  });
+
+  const xrefStart = pdf.length;
+  pdf += `xref\n0 ${objects.length + 1}\n`;
+  pdf += "0000000000 65535 f \n";
+  for (let i = 1; i <= objects.length; i++) {
+    pdf += `${String(offsets[i]).padStart(10, "0")} 00000 n \n`;
+  }
+  pdf += `trailer\n<< /Size ${objects.length + 1} /Root ${catalogId} 0 R >>\nstartxref\n${xrefStart}\n%%EOF`;
+
+  const bytes = new Uint8Array(pdf.length);
+  for (let i = 0; i < pdf.length; i++) bytes[i] = pdf.charCodeAt(i) & 0xff;
+  const blob = new Blob([bytes], { type: "application/pdf" });
+  const link = document.createElement("a");
+  link.href = URL.createObjectURL(blob);
+  link.download = "User_Guide.pdf";
+  link.click();
+  URL.revokeObjectURL(link.href);
+  showToast("Downloaded User_Guide.pdf!");
+}
+
+/* ============================================================================
+   INTERACTIVE ? HELP MODE (NUMBERED SPOTLIGHT TOUR)
+   ============================================================================ */
+let helpModeActive = false;
+let helpTourSteps = [];
+let helpTourIndex = 0;
+
+function collectHelpTourSteps() {
+  const candidates = [
+    {
+      selector: "#user-guide-btn",
+      title: "Student User Guide & PDF Download",
+      desc: "Opens the complete searchable handbook with step-by-step screenshots and an instant offline User_Guide.pdf download.",
+      guideSec: "ug-sec-1"
+    },
+    {
+      selector: "#btn-y10",
+      groupSelector: "#btn-y10, #btn-y11",
+      title: "Year Group Toggle (Y10 / Y11)",
+      desc: "Switch between Year 10 and Year 11. Selecting Year 11 activates the live May/June 2027 GCSE exam countdown on the Dashboard.",
+      guideSec: "ug-sec-2"
+    },
+    {
+      selector: "#btn-trilogy",
+      groupSelector: "#btn-trilogy, #btn-separate",
+      title: "Course Toggle (Trilogy / Separate)",
+      desc: "Filter the entire AQA specification between Combined Science: Trilogy (8464) and Separate Triple Science (8461/8462/8463) without losing saved ratings.",
+      guideSec: "ug-sec-5"
+    },
+    {
+      selector: "#btn-foundation",
+      groupSelector: "#btn-foundation, #btn-higher",
+      title: "Exam Tier Toggle (Foundation / Higher)",
+      desc: "Show or hide Higher Tier Only (HT) specification statements across all subjects and readiness scores.",
+      guideSec: "ug-sec-5"
+    },
+    {
+      selector: "#spec-btn",
+      title: "Official AQA Specification Link",
+      desc: "Opens the official AQA specification webpage for your active course or subject in a new browser tab.",
+      guideSec: "ug-sec-2"
+    },
+    {
+      selector: "#theme-toggle",
+      title: "Light & Dark Theme Switch",
+      desc: "Switch between clean Light mode for classroom printing and comfortable Dark mode for evening revision.",
+      guideSec: "ug-sec-2"
+    },
+    {
+      selector: ".subject-tabs",
+      title: "Subject Navigation Tabs",
+      desc: "Switch between your overall Dashboard and the full AQA specification checklists for Biology, Chemistry, and Physics.",
+      guideSec: "ug-sec-2"
+    },
+    {
+      selector: ".paper-pills",
+      title: "Paper 1 / Paper 2 Filter",
+      desc: "Filter every readiness percentage, visual map, priority card, and 20-Minute Sprint to All Papers, Paper 1, or Paper 2.",
+      guideSec: "ug-sec-4"
+    }
+  ];
+
+  if (state.subject === "dashboard") {
+    candidates.push(
+      {
+        selector: ".greeting-banner",
+        title: "Personal Profile & Saving Info",
+        desc: "Edit your name, course, or tier, jump to backup/PDF export tools, or check how browser storage works on phones and school Chromebooks.",
+        guideSec: "ug-sec-1"
+      },
+      {
+        selector: ".countdown-card",
+        title: state.yearGroup === "Y11" ? "Summer 2027 GCSE Exam Countdown" : "Quick 20-Minute Revision Sprint",
+        desc: state.yearGroup === "Y11"
+          ? "Live countdown to your next Paper 1 and Paper 2 exams, plus an expandable timetable of all 6 AQA exam dates."
+          : "Launch a targeted 20-minute revision session with 5 priority Red or Amber statements.",
+        guideSec: "ug-sec-2"
+      },
+      {
+        selector: ".viz-showcase-grid",
+        title: "Interactive Subject Visual Maps",
+        desc: "Live Biology Knowledge Tree, Chemistry Mastery Periodic Table, and Physics National Grid Circuit coloured by your R/A/G ratings. Click any card to open that subject.",
+        guideSec: "ug-sec-4"
+      },
+      {
+        selector: ".stats-grid",
+        title: "Readiness, Reds Conquered & Spaced Repetition",
+        desc: "Track your Overall Readiness %, R/A/G split, total Reds Conquered, and click Spaced Repetition to review Green statements older than 21 days.",
+        guideSec: "ug-sec-4"
+      },
+      {
+        selector: ".priority-list, .dash-grid .card:first-child",
+        title: "What Should I Revise Now? & 20-Min Sprint",
+        desc: "Automatically ranks your top 3 Red-heavy topics with direct links to BBC Bitesize, Cognito, FreeScienceLessons, and Physics & Maths Tutor.",
+        guideSec: "ug-sec-3"
+      }
+    );
+  } else {
+    candidates.push(
+      {
+        selector: "button[onclick*='openChemistryPeriodicDrawer'], button[onclick*='openPhysicsEquationDrawer']",
+        title: state.subject === "chemistry" ? "AQA Periodic Table Insert" : "AQA Physics Equations Sheet",
+        desc: state.subject === "chemistry"
+          ? "Opens the official searchable AQA Periodic Table insert with Group 1, Group 7, Group 0, and Transition Metal highlighting."
+          : "Opens the searchable AQA Equations Sheet (28 equations for Trilogy, 35 for Separate Science) with HT and Separate filters.",
+        guideSec: "ug-sec-3"
+      },
+      {
+        selector: "button[onclick='generateFocusSprint()']",
+        title: "20-Minute Subject Focus Sprint",
+        desc: "Picks 5 priority Red/Amber statements in this subject with direct revision links and live R/A/G updating.",
+        guideSec: "ug-sec-3"
+      },
+      {
+        selector: ".viz-subject-panel",
+        title: "Interactive Topic Map & Quick Jump",
+        desc: "Hover over any leaf, element tile, or circuit node to preview a statement, or click it to scroll straight to that row.",
+        guideSec: "ug-sec-4"
+      },
+      {
+        selector: ".filter-toolbar",
+        title: "Keyword Search & Filter Chips",
+        desc: "Search statements by keyword or filter by Red Only, Amber Only, Green Only, Unrated, Needs Refresh >21d, My Notes, Required Practicals, or Maths/Equations.",
+        guideSec: "ug-sec-3"
+      },
+      {
+        selector: ".accordion",
+        title: "Topic Accordions, R/A/G Ratings & Notes",
+        desc: "Expand any topic to rate statements Red (R), Amber (A), or Green (G), add personal memory-hook notes with the pencil icon, or open topic revision links.",
+        guideSec: "ug-sec-3"
+      }
+    );
+  }
+
+  candidates.push({
+    selector: "#backup-report-bar",
+    title: "Backup (.json), Google Classroom PDF & Reset",
+    desc: "Save a portable .json backup to Google Drive (essential on shared school Chromebooks), print a one-page PDF Report for Google Classroom, or reset ratings/notes.",
+    guideSec: "ug-sec-3"
+  });
+
+  const steps = [];
+  candidates.forEach(c => {
+    const el = document.querySelector(c.selector);
+    if (!el) return;
+    const rect = el.getBoundingClientRect();
+    if (rect.width <= 0 || rect.height <= 0) return;
+    steps.push({ ...c, el });
+  });
+  return steps;
+}
+
+function toggleHelpMode(forceState = null) {
+  helpModeActive = forceState !== null ? forceState : !helpModeActive;
+  const btn = document.getElementById("help-mode-btn");
+  const icon = document.getElementById("help-mode-icon");
+  const label = document.getElementById("help-mode-label");
+  const overlay = document.getElementById("help-overlay");
+
+  if (btn) {
+    btn.classList.toggle("active", helpModeActive);
+    btn.setAttribute("aria-pressed", String(helpModeActive));
+  }
+  if (icon) icon.innerHTML = helpModeActive ? "&#10005;" : "?";
+  if (label) label.textContent = helpModeActive ? "Exit Help" : "Help";
+
+  if (!helpModeActive) {
+    if (overlay) overlay.classList.remove("open");
+    return;
+  }
+
+  helpTourSteps = collectHelpTourSteps();
+  if (!helpTourSteps.length) {
+    helpModeActive = false;
+    return;
+  }
+  helpTourIndex = 0;
+  overlay.classList.add("open");
+  focusHelpStep(0);
+}
+
+function focusHelpStep(idx) {
+  if (!helpTourSteps.length) return;
+  helpTourIndex = (idx + helpTourSteps.length) % helpTourSteps.length;
+  const step = helpTourSteps[helpTourIndex];
+  if (step.el) {
+    const header = document.querySelector(".app-header");
+    const inHeader = header && header.contains(step.el);
+    if (!inHeader) {
+      const headerBottom = header ? header.getBoundingClientRect().bottom : 0;
+      const r = getStepBoundingRect(step);
+      const topSafe = headerBottom + 18;
+      const bottomSafe = window.innerHeight - 24;
+      if (r.top < topSafe || r.bottom > bottomSafe) {
+        const targetScrollY = window.scrollY + r.top - topSafe - 12;
+        window.scrollTo({ top: Math.max(0, targetScrollY), behavior: "smooth" });
+      }
+    }
+  }
+  renderHelpSpotlightOverlay();
+  setTimeout(renderHelpSpotlightOverlay, 160);
+  setTimeout(renderHelpSpotlightOverlay, 360);
+}
+
+function stepHelpTour(dir) {
+  focusHelpStep(helpTourIndex + dir);
+}
+
+function openGuideFromSpotlight() {
+  const sec = helpTourSteps[helpTourIndex]?.guideSec || "ug-sec-1";
+  toggleHelpMode(false);
+  openUserGuideModal(sec);
+}
+
+function getStepBoundingRect(step) {
+  if (step.groupSelector) {
+    const els = Array.from(document.querySelectorAll(step.groupSelector)).filter(e => {
+      const r = e.getBoundingClientRect();
+      return r.width > 0 && r.height > 0;
+    });
+    if (els.length) {
+      let left = Infinity, top = Infinity, right = -Infinity, bottom = -Infinity;
+      els.forEach(e => {
+        const r = e.getBoundingClientRect();
+        left = Math.min(left, r.left);
+        top = Math.min(top, r.top);
+        right = Math.max(right, r.right);
+        bottom = Math.max(bottom, r.bottom);
+      });
+      return { left, top, right, bottom, width: right - left, height: bottom - top };
+    }
+  }
+  return step.el.getBoundingClientRect();
+}
+
+function renderHelpSpotlightOverlay() {
+  if (!helpModeActive || !helpTourSteps.length) return;
+  const layer = document.getElementById("help-spotlights-layer");
+  const callout = document.getElementById("help-callout");
+  if (!layer || !callout) return;
+
+  const header = document.querySelector(".app-header");
+  const headerBottom = header ? header.getBoundingClientRect().bottom : 0;
+
+  layer.innerHTML = helpTourSteps.map((st, idx) => {
+    const r = getStepBoundingRect(st);
+    const pad = 4;
+    const isActive = idx === helpTourIndex;
+    const boxLeft = Math.max(2, r.left - pad);
+    const boxTop = Math.max(2, r.top - pad);
+
+    if (isActive) {
+      return `
+        <div class="help-spotlight-box active"
+             style="left:${boxLeft}px;top:${boxTop}px;width:${r.width + pad * 2}px;height:${r.height + pad * 2}px;"
+             title="${escapeHTML(st.title)}">
+          <span class="help-spot-num">${idx + 1}</span>
+        </div>`;
+    }
+
+    const inHeader = header && st.el && header.contains(st.el);
+    const pinLeft = Math.max(4, boxLeft - 11);
+    const pinTop = Math.max(4, boxTop - 11);
+
+    // Hide scrolled-off page pins so they never collide with sticky header numbers
+    if (!inHeader && (r.top < headerBottom - 6 || pinTop > window.innerHeight + 8)) {
+      return "";
+    }
+
+    return `
+      <button type="button"
+              class="help-spot-pin"
+              style="left:${pinLeft}px;top:${pinTop}px;"
+              onclick="event.stopPropagation(); focusHelpStep(${idx});"
+              title="Step ${idx + 1}: ${escapeHTML(st.title)}"
+              aria-label="Jump to step ${idx + 1}: ${escapeHTML(st.title)}">${idx + 1}</button>`;
+  }).join("");
+
+  const activeStep = helpTourSteps[helpTourIndex];
+  document.getElementById("help-step-badge").textContent = `Step ${helpTourIndex + 1} of ${helpTourSteps.length}`;
+  document.getElementById("help-callout-title").textContent = activeStep.title;
+  document.getElementById("help-callout-desc").textContent = activeStep.desc;
+
+  // Position floating callout card beside or below/above active target within viewport
+  const targetRect = getStepBoundingRect(activeStep);
+  const cRect = callout.getBoundingClientRect();
+  const margin = 14;
+  let left = targetRect.left;
+  let top = targetRect.bottom + margin;
+
+  if (top + cRect.height > window.innerHeight - margin) {
+    top = targetRect.top - cRect.height - margin;
+  }
+  if (top < margin) {
+    top = Math.max(margin, Math.min(window.innerHeight - cRect.height - margin, targetRect.top));
+    if (targetRect.right + margin + cRect.width <= window.innerWidth - margin) {
+      left = targetRect.right + margin;
+    } else if (targetRect.left - margin - cRect.width >= margin) {
+      left = targetRect.left - margin - cRect.width;
+    }
+  }
+  left = Math.max(margin, Math.min(window.innerWidth - cRect.width - margin, left));
+  top = Math.max(margin, Math.min(window.innerHeight - cRect.height - margin, top));
+
+  callout.style.left = `${left}px`;
+  callout.style.top = `${top}px`;
+}
+
+window.addEventListener("resize", () => {
+  if (helpModeActive) renderHelpSpotlightOverlay();
+});
+window.addEventListener("scroll", () => {
+  if (helpModeActive) renderHelpSpotlightOverlay();
+}, true);
 </script>
 </body>
 </html>
