@@ -254,6 +254,16 @@
     height: 13px;
     flex-shrink: 0;
   }
+  .spec-btn.disabled {
+    opacity: 0.42;
+    cursor: not-allowed;
+    background: rgba(255,255,255,0.06);
+    border-color: rgba(255,255,255,0.12);
+    color: rgba(255,255,255,0.65);
+  }
+  .spec-btn.disabled:hover {
+    background: rgba(255,255,255,0.06);
+  }
 
   /* Subject Navigation Bar */
   .nav-bar {
@@ -329,7 +339,7 @@
   .container {
     max-width: 1220px;
     margin: 0 auto;
-    padding: 1.15rem 1rem 3rem;
+    padding: 0.8rem 1rem 2.5rem;
   }
 
   /* Cards & Grids */
@@ -605,7 +615,8 @@
     align-items: center;
     justify-content: space-between;
     gap: 0.75rem;
-    margin-bottom: 1.1rem;
+    margin-top: 1.1rem;
+    margin-bottom: 0;
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: var(--radius);
@@ -654,7 +665,7 @@
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 0.85rem;
-    margin-bottom: 1.05rem;
+    margin-bottom: 0.9rem;
   }
   @media (max-width: 960px) {
     .viz-showcase-grid { grid-template-columns: 1fr; }
@@ -1498,88 +1509,130 @@
     color: var(--text-muted);
   }
 
-  /* Greeting & Year 11 Exam Countdown Banner */
+  /* Side-by-Side Hero Row: Greeting + Year 11 Exam Countdown */
+  .dash-hero-grid {
+    display: grid;
+    grid-template-columns: minmax(270px, 0.92fr) minmax(350px, 1.38fr);
+    gap: 0.75rem;
+    margin-bottom: 0.85rem;
+    align-items: stretch;
+  }
+  @media (max-width: 880px) {
+    .dash-hero-grid {
+      grid-template-columns: 1fr;
+    }
+  }
   .greeting-banner {
     display: flex;
-    flex-wrap: wrap;
-    align-items: center;
+    flex-direction: column;
     justify-content: space-between;
-    gap: 0.65rem;
+    gap: 0.5rem;
     background: var(--surface);
     border: 1px solid var(--border);
     border-left: 4px solid var(--accent);
     border-radius: var(--radius);
-    padding: 0.75rem 1rem;
-    margin-bottom: 0.95rem;
+    padding: 0.72rem 0.92rem;
     box-shadow: var(--shadow);
   }
   .greeting-title {
-    font-size: 0.96rem;
+    font-size: 0.95rem;
     font-weight: 800;
     color: var(--text);
+    line-height: 1.25;
   }
   .greeting-sub {
-    font-size: 0.77rem;
+    font-size: 0.76rem;
     color: var(--text-muted);
+    margin-top: 2px;
+  }
+  .greeting-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    align-items: center;
   }
   .countdown-card {
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: var(--radius);
     box-shadow: var(--shadow);
-    padding: 0.95rem 1.05rem;
-    margin-bottom: 1.05rem;
+    padding: 0.68rem 0.9rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 0.5rem;
   }
-  .countdown-top {
+  .countdown-head {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 0.75rem;
+    gap: 0.4rem;
+  }
+  .countdown-title {
+    font-size: 0.88rem;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    color: var(--text);
   }
   .countdown-timers {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.75rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.55rem;
+  }
+  @media (max-width: 520px) {
+    .countdown-timers {
+      grid-template-columns: 1fr;
+    }
   }
   .cd-pill {
     background: var(--surface-2);
     border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 0.55rem 0.85rem;
-    min-width: 195px;
+    border-radius: 9px;
+    padding: 0.44rem 0.68rem;
   }
   .cd-pill-label {
-    font-size: 0.7rem;
+    font-size: 0.68rem;
     font-weight: 800;
     text-transform: uppercase;
     letter-spacing: 0.03em;
     color: var(--text-muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
   .cd-pill-time {
-    font-size: 1.15rem;
+    font-size: 1.04rem;
     font-weight: 800;
     color: var(--accent);
-    line-height: 1.25;
-    margin: 2px 0;
+    line-height: 1.2;
+    margin: 1px 0;
   }
   .cd-pill-date {
-    font-size: 0.73rem;
+    font-size: 0.71rem;
     color: var(--text-muted);
+  }
+  .cd-schedule-panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 0.75rem 0.9rem;
+    margin-bottom: 0.85rem;
   }
   .cd-schedule-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-    gap: 0.55rem;
-    margin-top: 0.85rem;
-    padding-top: 0.85rem;
-    border-top: 1px dashed var(--border);
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 0.5rem;
+    margin-top: 0.5rem;
   }
   .cd-exam-row {
     background: var(--surface-2);
     border: 1px solid var(--border);
     border-radius: 8px;
-    padding: 0.55rem 0.7rem;
+    padding: 0.5rem 0.68rem;
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -1807,11 +1860,12 @@
       </div>
       <a class="icon-btn spec-btn"
          id="spec-btn"
-         href="https://www.aqa.org.uk/subjects/science/gcse"
+         href="https://www.aqa.org.uk/subjects/science/gcse/science-8464/specification"
          target="_blank"
          rel="noopener noreferrer"
          title="Open AQA Specification"
-         aria-label="Open AQA Specification">
+         aria-label="Open AQA Specification"
+         onclick="if(this.classList.contains('disabled')){event.preventDefault();}">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
           <polyline points="15 3 21 3 21 9"></polyline>
@@ -1852,8 +1906,11 @@
 </nav>
 
 <main class="container">
+  <!-- Main Dynamic App Root -->
+  <div id="app-root"></div>
+
   <!-- Portable Backup & Google Classroom Reporting Bar -->
-  <section class="utility-bar" aria-label="Student profile, backup, and PDF reporting">
+  <section class="utility-bar" id="backup-report-bar" aria-label="Student profile, backup, and PDF reporting">
     <div class="student-name-wrap">
       <label for="student-name">Student Name:</label>
       <input type="text" id="student-name" class="text-input" placeholder="Enter your name for PDF report..." oninput="saveStudentName(this.value)">
@@ -1870,9 +1927,6 @@
       <span><strong>Google Classroom:</strong> Click <em>Print / Save PDF Report</em>, choose <em>Save as PDF</em>, and attach it to your assignment.</span>
     </div>
   </section>
-
-  <!-- Main Dynamic App Root -->
-  <div id="app-root"></div>
 </main>
 
 <!-- 20-Minute Focus Sprint Modal -->
@@ -3363,20 +3417,28 @@ function applyChrome() {
         url: "https://www.aqa.org.uk/subjects/physics/gcse/physics-8463/specification",
         label: "Spec (8463)",
         title: "Open AQA GCSE Physics (8463) Specification"
-      },
-      separateDashboard: {
-        url: "https://www.aqa.org.uk/subjects/science/gcse",
-        label: "Spec",
-        title: "Open AQA GCSE Science Specifications"
       }
     };
-    const activeSpec = state.course === "trilogy"
-      ? specMap.trilogy
-      : (specMap[state.subject] || specMap.separateDashboard);
-    specBtn.href = activeSpec.url;
-    specBtn.title = activeSpec.title;
-    specBtn.setAttribute("aria-label", activeSpec.title);
-    if (specLabel) specLabel.textContent = activeSpec.label;
+    const isSeparateDashboard = (state.course === "separate" && state.subject === "dashboard");
+    if (isSeparateDashboard) {
+      specBtn.classList.add("disabled");
+      specBtn.removeAttribute("href");
+      specBtn.setAttribute("aria-disabled", "true");
+      specBtn.setAttribute("tabindex", "-1");
+      const disabledTip = "Select Biology, Chemistry, or Physics to view its AQA specification";
+      specBtn.title = disabledTip;
+      specBtn.setAttribute("aria-label", disabledTip);
+      if (specLabel) specLabel.textContent = "Spec";
+    } else {
+      const activeSpec = state.course === "trilogy" ? specMap.trilogy : specMap[state.subject];
+      specBtn.classList.remove("disabled");
+      specBtn.setAttribute("href", activeSpec.url);
+      specBtn.setAttribute("aria-disabled", "false");
+      specBtn.removeAttribute("tabindex");
+      specBtn.title = activeSpec.title;
+      specBtn.setAttribute("aria-label", activeSpec.title);
+      if (specLabel) specLabel.textContent = activeSpec.label;
+    }
   }
 
   document.getElementById("theme-label").textContent = state.theme === "dark" ? "Light" : "Dark";
@@ -4968,11 +5030,21 @@ function formatCountdownDiff(targetIso) {
   return `${days}d ${hours}h ${mins}m`;
 }
 
-function renderGreetingAndCountdownHTML() {
+function scrollToBackupBar() {
+  const el = document.getElementById("backup-report-bar");
+  if (el) {
+    el.scrollIntoView({ behavior: "smooth", block: "center" });
+    el.classList.remove("stmt-highlight");
+    void el.offsetWidth;
+    el.classList.add("stmt-highlight");
+  }
+}
+
+function renderGreetingAndCountdownHTML(overall) {
   const cleanName = (state.studentName || "").trim();
   const courseLabel = state.course === "trilogy" ? "Combined Science: Trilogy" : "Separate Science (Triple)";
   const tierLabel = state.tier === "foundation" ? "Foundation Tier" : "Higher Tier";
-  const greetingText = cleanName ? `Welcome back, ${escapeHTML(cleanName)}!` : "Welcome to your GCSE Science Revision Hub!";
+  const greetingText = cleanName ? `Welcome back, ${escapeHTML(cleanName)}!` : "Welcome to your GCSE Science Hub!";
 
   const greetingHTML = `
     <div class="greeting-banner">
@@ -4980,12 +5052,29 @@ function renderGreetingAndCountdownHTML() {
         <div class="greeting-title">&#128075; ${greetingText}</div>
         <div class="greeting-sub">${state.yearGroup} &bull; ${courseLabel} &bull; ${tierLabel}</div>
       </div>
-      <button type="button" class="btn btn-sm" onclick="openWelcomeModal()">&#9998; Edit Course / Profile</button>
+      <div class="greeting-actions">
+        <button type="button" class="btn btn-sm" onclick="openWelcomeModal()">&#9998; Edit Profile</button>
+        <button type="button" class="btn btn-sm" onclick="scrollToBackupBar()" title="Jump to Backup, PDF Report &amp; Reset tools">&#128424; PDF / Backup &#8595;</button>
+      </div>
     </div>
   `;
 
   if (state.yearGroup !== "Y11") {
-    return greetingHTML;
+    const y10RightHTML = `
+      <section class="countdown-card" aria-label="Quick revision sprint">
+        <div class="countdown-head">
+          <div class="countdown-title">&#9889; Quick Revision Sprint</div>
+          <span style="font-size:0.74rem;font-weight:700;color:var(--accent);">${overall.readiness}% Overall Readiness</span>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0.6rem;">
+          <span style="font-size:0.78rem;color:var(--text-muted);">
+            Tackle 5 targeted Red/Amber statements from your current specification in 20 minutes.
+          </span>
+          <button type="button" class="btn btn-primary btn-sm" onclick="generateFocusSprint()">&#9889; Start 20-Min Sprint</button>
+        </div>
+      </section>
+    `;
+    return `<div class="dash-hero-grid">${greetingHTML}${y10RightHTML}</div>`;
   }
 
   const now = Date.now();
@@ -5007,39 +5096,40 @@ function renderGreetingAndCountdownHTML() {
     `;
   }).join("");
 
-  return greetingHTML + `
+  const countdownHTML = `
     <section class="countdown-card" aria-label="Year 11 GCSE 2027 Exam Countdown">
-      <div class="countdown-top">
-        <div>
-          <div style="font-size:0.95rem;font-weight:800;display:flex;align-items:center;gap:0.4rem;">
-            &#9203; Year 11 GCSE Exam Countdown (Summer 2027)
-          </div>
-          <div style="font-size:0.76rem;color:var(--text-muted);">
-            AQA May/June 2027 timetable &bull; Stay on track with your Paper 1 &amp; Paper 2 readiness
-          </div>
-        </div>
-        <div class="countdown-timers">
-          <div class="cd-pill">
-            <div class="cd-pill-label">Next Paper 1 (${upcomingP1.label})</div>
-            <div class="cd-pill-time" data-cd-iso="${upcomingP1.iso}">${formatCountdownDiff(upcomingP1.iso)}</div>
-            <div class="cd-pill-date">${upcomingP1.dateStr}</div>
-          </div>
-          <div class="cd-pill">
-            <div class="cd-pill-label">First Paper 2 (${upcomingP2.label})</div>
-            <div class="cd-pill-time" data-cd-iso="${upcomingP2.iso}">${formatCountdownDiff(upcomingP2.iso)}</div>
-            <div class="cd-pill-date">${upcomingP2.dateStr}</div>
-          </div>
-        </div>
-      </div>
-      <div style="margin-top:0.65rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.4rem;">
-        <span style="font-size:0.73rem;color:var(--text-muted);">Final GCSE Science paper: Fri 18 Jun 2027 (Physics Paper 2)</span>
+      <div class="countdown-head">
+        <div class="countdown-title">&#9203; Summer 2027 GCSE Exam Countdown</div>
         <button type="button" class="btn btn-sm" onclick="state.showAllExams=!state.showAllExams; render();">
-          ${state.showAllExams ? "Hide All 6 Exam Dates &#9652;" : "View All 6 Exam Dates &#9662;"}
+          ${state.showAllExams ? "Hide 6 Dates &#9652;" : "All 6 Dates &#9662;"}
         </button>
       </div>
-      ${state.showAllExams ? `<div class="cd-schedule-grid">${examCardsHTML}</div>` : ""}
+      <div class="countdown-timers">
+        <div class="cd-pill">
+          <div class="cd-pill-label">Next P1: ${upcomingP1.label}</div>
+          <div class="cd-pill-time" data-cd-iso="${upcomingP1.iso}">${formatCountdownDiff(upcomingP1.iso)}</div>
+          <div class="cd-pill-date">${upcomingP1.dateStr}</div>
+        </div>
+        <div class="cd-pill">
+          <div class="cd-pill-label">First P2: ${upcomingP2.label}</div>
+          <div class="cd-pill-time" data-cd-iso="${upcomingP2.iso}">${formatCountdownDiff(upcomingP2.iso)}</div>
+          <div class="cd-pill-date">${upcomingP2.dateStr}</div>
+        </div>
+      </div>
     </section>
   `;
+
+  const expandedDatesHTML = state.showAllExams ? `
+    <section class="cd-schedule-panel" aria-label="All 6 Summer 2027 GCSE Science Exam Dates">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.4rem;">
+        <strong style="font-size:0.84rem;">AQA May/June 2027 GCSE Science Exam Timetable</strong>
+        <span style="font-size:0.73rem;color:var(--text-muted);">Final GCSE Science paper: Fri 18 Jun 2027 (Physics Paper 2)</span>
+      </div>
+      <div class="cd-schedule-grid">${examCardsHTML}</div>
+    </section>
+  ` : "";
+
+  return `<div class="dash-hero-grid">${greetingHTML}${countdownHTML}</div>${expandedDatesHTML}`;
 }
 
 setInterval(() => {
@@ -5111,7 +5201,11 @@ function renderDashboard() {
   }).join("");
 
   return `
-    ${renderGreetingAndCountdownHTML()}
+    ${renderGreetingAndCountdownHTML(overall)}
+
+    <!-- Interactive Animated Progress Guides (Biology Tree, Chemistry Periodic Table, Physics National Grid) -->
+    ${renderDashboardVisualShowcase()}
+
     <!-- Top Metrics -->
     <section class="stats-grid" aria-label="Overall progress summary">
       <div class="card stat-card">
@@ -5140,9 +5234,6 @@ function renderDashboard() {
         <div class="stat-sub">Green items due a refresh (&gt;21d) &bull; <strong>Click to review</strong></div>
       </div>
     </section>
-
-    <!-- Interactive Animated Progress Guides (Biology Tree, Chemistry Periodic Table, Physics National Grid) -->
-    ${renderDashboardVisualShowcase()}
 
     <div class="dash-grid">
       <!-- What Should I Revise Now? -->
