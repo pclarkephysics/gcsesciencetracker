@@ -3,6 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Science Tracker">
 <title>St Romero's GCSE Science Tracker</title>
 <style>
   :root {
@@ -1832,6 +1834,84 @@
     min-width: 54px;
   }
 
+  /* Important: Saving Progress Button, Banner & Modal */
+  .btn-info-amber {
+    border-color: var(--rag-a-border);
+    background: var(--rag-a-bg);
+    color: var(--rag-a);
+  }
+  .btn-info-amber:hover {
+    background: var(--rag-a);
+    border-color: var(--rag-a);
+    color: #fff;
+  }
+  .safari-tip-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.65rem;
+    background: var(--rag-a-bg);
+    border: 1px solid var(--rag-a-border);
+    border-left: 4px solid var(--rag-a);
+    border-radius: var(--radius);
+    padding: 0.65rem 0.9rem;
+    margin-bottom: 0.85rem;
+    font-size: 0.8rem;
+    color: var(--text);
+    box-shadow: var(--shadow);
+  }
+  .safari-tip-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    flex-shrink: 0;
+  }
+  .storage-status-box {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--accent);
+    border-radius: 9px;
+    padding: 0.7rem 0.85rem;
+    font-size: 0.82rem;
+    margin-bottom: 0.9rem;
+  }
+  .storage-table-wrap {
+    overflow-x: auto;
+    margin-bottom: 0.9rem;
+  }
+  .storage-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.8rem;
+  }
+  .storage-table th, .storage-table td {
+    text-align: left;
+    padding: 0.5rem 0.6rem;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  .storage-table th {
+    background: var(--surface-2);
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    color: var(--text-muted);
+  }
+  .storage-tip-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+  }
+  .storage-tip-card {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 0.65rem 0.8rem;
+    font-size: 0.8rem;
+  }
+
 </style>
 </head>
 <body>
@@ -2065,6 +2145,70 @@
   </div>
 </div>
 
+<!-- Important: How Your Progress Is Saved Modal -->
+<div class="modal-backdrop" id="storage-modal" onclick="if(event.target===this) closeStorageModal()">
+  <div class="modal" style="max-width:600px;" role="dialog" aria-modal="true" aria-labelledby="storage-title">
+    <div class="section-heading">
+      <h2 id="storage-title">&#9888; Important: How Your Progress Is Saved</h2>
+      <button type="button" class="btn btn-sm" onclick="closeStorageModal()">&times; Close</button>
+    </div>
+
+    <div id="storage-device-status" class="storage-status-box"></div>
+
+    <p style="font-size:0.82rem;color:var(--text-muted);margin-bottom:0.75rem;">
+      This tracker saves your RAG ratings and notes <strong>privately inside your browser</strong>&mdash;there is no school login or cloud account. How long your browser keeps your data depends on your device:
+    </p>
+
+    <div class="storage-table-wrap">
+      <table class="storage-table">
+        <thead>
+          <tr>
+            <th>Device &amp; Browser</th>
+            <th>7-Day Auto-Wipe?</th>
+            <th>What You Need to Know</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>iPhone / iPad</strong><br><span style="color:var(--text-muted);font-size:0.74rem;">Safari, Chrome or Edge tab</span></td>
+            <td><strong style="color:var(--rag-r);">Yes</strong></td>
+            <td>Apple automatically clears saved data if you don't open this site for <strong>7 days</strong>.</td>
+          </tr>
+          <tr>
+            <td><strong>iPhone / iPad</strong><br><span style="color:var(--text-muted);font-size:0.74rem;">Added to Home Screen</span></td>
+            <td><strong style="color:var(--rag-g);">No (Safe)</strong></td>
+            <td>Open in Safari &rarr; tap <strong>Share &#8593;</strong> &rarr; <strong>Add to Home Screen</strong>, and always launch from that icon.</td>
+          </tr>
+          <tr>
+            <td><strong>Mac</strong> (Safari)</td>
+            <td><strong style="color:var(--rag-r);">Yes</strong></td>
+            <td>Safari clears site data after 7 days of inactivity. Use <strong>Chrome/Edge</strong> or check in weekly.</td>
+          </tr>
+          <tr>
+            <td><strong>Windows, Chromebook, Android &amp; Mac</strong> (Chrome/Edge/Firefox)</td>
+            <td><strong style="color:var(--rag-g);">No (Safe)</strong></td>
+            <td>Saved indefinitely unless you clear browser history/site data, use Private/Incognito mode, or switch devices.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="storage-tip-list">
+      <div class="storage-tip-card">
+        <strong>&#128241; iPhone/iPad tip:</strong> Add to Home Screen <em>before</em> ticking off lots of topics (the Home Screen icon has its own separate storage). If you already ticked topics in Safari, export a backup below and import it once you open the Home Screen icon.
+      </div>
+      <div class="storage-tip-card">
+        <strong>&#9729; Holidays &amp; switching devices:</strong> Before a long holiday (Christmas, Easter, Summer) or moving to a new device, save a <strong>.json backup</strong> to your Google Drive so you can restore everything in seconds.
+      </div>
+    </div>
+
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.5rem;padding-top:0.65rem;border-top:1px solid var(--border);">
+      <button type="button" class="btn btn-primary btn-sm" onclick="exportBackup()">&#8681; Export Backup (.json) Now</button>
+      <button type="button" class="btn btn-sm" onclick="closeStorageModal()">Got It</button>
+    </div>
+  </div>
+</div>
+
 <!-- Print / PDF Report Container -->
 <section id="print-report" aria-hidden="true"></section>
 
@@ -2134,7 +2278,7 @@
     </div>
 
     <p style="font-size:0.75rem;color:var(--text-muted);margin-bottom:0.9rem;">
-      Your browser remembers these choices automatically. If you ever change groups (e.g. moving between Separate and Trilogy), you can switch anytime in the top bar without losing your saved ratings.
+      Your browser remembers these choices automatically, and you can switch Year, Course, or Tier anytime in the top bar without losing your saved ratings. <strong>On an iPhone or iPad?</strong> Open this page in Safari and tap <strong>Share &rarr; Add to Home Screen</strong> so Apple doesn't clear your ratings after 7 days without a visit.
     </p>
 
     <div style="display:flex;justify-content:flex-end;gap:0.5rem;">
@@ -3256,7 +3400,8 @@ let state = {
   notes: {},            // { [id]: "student mini-note" }
   openSections: {},     // { [sectionKey]: true }
   openNotes: {},        // { [id]: true }
-  showSubjectVisual: true
+  showSubjectVisual: true,
+  safariTipDismissed: false
 };
 
 function loadState() {
@@ -3290,7 +3435,8 @@ function saveState() {
       redsConquered: state.redsConquered,
       ratings: state.ratings,
       notes: state.notes,
-      showSubjectVisual: state.showSubjectVisual
+      showSubjectVisual: state.showSubjectVisual,
+      safariTipDismissed: state.safariTipDismissed
     };
     localStorage.setItem(STORAGE_KEY, JSON.stringify(toSave));
   } catch (e) { console.warn("Could not save state:", e); }
@@ -3647,6 +3793,62 @@ function showToast(msg) {
   toastTimer = setTimeout(() => t.classList.remove("show"), 3400);
 }
 
+/* ============================================================================
+   BROWSER STORAGE INFO MODAL & APPLE 7-DAY WIPE DETECTION
+   ============================================================================ */
+function isIOSDevice() {
+  return /iPad|iPhone|iPod/.test(navigator.userAgent) ||
+    (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+}
+
+function isStandaloneApp() {
+  return (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) ||
+    window.navigator.standalone === true;
+}
+
+function isMacSafari() {
+  const ua = navigator.userAgent;
+  return !isIOSDevice() && /Macintosh/.test(ua) && /Safari/.test(ua) &&
+    !/Chrome|Chromium|Edg|OPR|Firefox|FxiOS|CriOS/.test(ua);
+}
+
+function shouldShowAppleStorageTip() {
+  if (state.safariTipDismissed) return false;
+  if (isIOSDevice()) return !isStandaloneApp();
+  return isMacSafari();
+}
+
+function dismissSafariTip() {
+  state.safariTipDismissed = true;
+  saveState();
+  render();
+}
+
+function openStorageModal() {
+  const box = document.getElementById("storage-device-status");
+  if (box) {
+    if (isIOSDevice() && isStandaloneApp()) {
+      box.style.borderLeftColor = "var(--rag-g)";
+      box.innerHTML = `<strong>Detected on this device:</strong> You are running this tracker from your <strong>iPhone/iPad Home Screen</strong> &mdash; you are protected from Safari's 7-day auto-wipe. Still export a backup to Google Drive before switching devices.`;
+    } else if (isIOSDevice()) {
+      box.style.borderLeftColor = "var(--rag-r)";
+      box.innerHTML = `<strong>Detected on this device:</strong> You are viewing this in an <strong>iPhone/iPad browser tab</strong>. Apple clears saved progress after <strong>7 days</strong> without a visit. Tap <strong>Share &#8593; &rarr; Add to Home Screen</strong> in Safari to keep it safe (or check in at least once a week).`;
+    } else if (isMacSafari()) {
+      box.style.borderLeftColor = "var(--rag-a)";
+      box.innerHTML = `<strong>Detected on this device:</strong> You are using <strong>Safari on a Mac</strong>, which clears saved progress after <strong>7 days</strong> without a visit. Open this tracker in Chrome/Edge, or check in weekly and export a backup before holidays.`;
+    } else {
+      box.style.borderLeftColor = "var(--rag-g)";
+      box.innerHTML = `<strong>Detected on this device:</strong> Your browser does <strong>not</strong> auto-wipe after 7 days. Your progress will stay saved here as long as you use the same browser, avoid Private/Incognito mode, and don't clear site data.`;
+    }
+  }
+  document.getElementById("storage-modal").classList.add("open");
+}
+
+function closeStorageModal() {
+  const modal = document.getElementById("storage-modal");
+  if (modal) modal.classList.remove("open");
+}
+
 
 /* ============================================================================
    SLIDE-OUT REFERENCE DRAWERS (AQA PHYSICS EQUATIONS & CHEMISTRY PERIODIC TABLE)
@@ -3956,6 +4158,7 @@ function exportBackup() {
   const payload = {
     app: "St Romero's GCSE Science Tracker",
     exportedAt: new Date().toISOString(),
+    yearGroup: state.yearGroup,
     course: state.course,
     tier: state.tier,
     studentName: state.studentName,
@@ -3984,6 +4187,7 @@ function importBackup(event) {
       state.ratings = data.ratings;
       state.notes = data.notes || {};
       state.redsConquered = data.redsConquered || 0;
+      if (data.yearGroup) state.yearGroup = data.yearGroup;
       if (data.course) state.course = data.course;
       if (data.tier) state.tier = data.tier;
       if (data.studentName) state.studentName = data.studentName;
@@ -4190,6 +4394,7 @@ document.addEventListener("keydown", (e) => {
     closeResetModal();
     closeSprintModal();
     closeRefreshModal();
+    closeStorageModal();
   }
 });
 
@@ -5046,6 +5251,20 @@ function renderGreetingAndCountdownHTML(overall) {
   const tierLabel = state.tier === "foundation" ? "Foundation Tier" : "Higher Tier";
   const greetingText = cleanName ? `Welcome back, ${escapeHTML(cleanName)}!` : "Welcome to your GCSE Science Hub!";
 
+  const safariTipHTML = shouldShowAppleStorageTip() ? `
+    <div class="safari-tip-bar" role="region" aria-label="Browser storage tip for Apple devices">
+      <div>
+        ${isIOSDevice()
+          ? `<strong>&#9888; Using an iPhone or iPad?</strong> Apple wipes browser progress after <strong>7 days</strong> without a visit. In Safari, tap <strong>Share &#8593; &rarr; Add to Home Screen</strong> to keep your ratings safe (or check in weekly).`
+          : `<strong>&#9888; Using Safari on Mac?</strong> Safari clears saved progress after <strong>7 days</strong> without a visit. Check in at least once a week, switch to Chrome/Edge, or save a backup before holidays.`}
+      </div>
+      <div class="safari-tip-actions">
+        <button type="button" class="btn btn-sm" onclick="openStorageModal()">Learn More</button>
+        <button type="button" class="btn btn-sm" onclick="dismissSafariTip()" aria-label="Dismiss tip">&times;</button>
+      </div>
+    </div>
+  ` : "";
+
   const greetingHTML = `
     <div class="greeting-banner">
       <div>
@@ -5055,6 +5274,7 @@ function renderGreetingAndCountdownHTML(overall) {
       <div class="greeting-actions">
         <button type="button" class="btn btn-sm" onclick="openWelcomeModal()">&#9998; Edit Profile</button>
         <button type="button" class="btn btn-sm" onclick="scrollToBackupBar()" title="Jump to Backup, PDF Report &amp; Reset tools">&#128424; PDF / Backup &#8595;</button>
+        <button type="button" class="btn btn-info-amber btn-sm" onclick="openStorageModal()" title="How your progress is saved on phones, iPads &amp; laptops">&#9888; Important: Saving</button>
       </div>
     </div>
   `;
@@ -5074,7 +5294,7 @@ function renderGreetingAndCountdownHTML(overall) {
         </div>
       </section>
     `;
-    return `<div class="dash-hero-grid">${greetingHTML}${y10RightHTML}</div>`;
+    return `${safariTipHTML}<div class="dash-hero-grid">${greetingHTML}${y10RightHTML}</div>`;
   }
 
   const now = Date.now();
@@ -5129,7 +5349,7 @@ function renderGreetingAndCountdownHTML(overall) {
     </section>
   ` : "";
 
-  return `<div class="dash-hero-grid">${greetingHTML}${countdownHTML}</div>${expandedDatesHTML}`;
+  return `${safariTipHTML}<div class="dash-hero-grid">${greetingHTML}${countdownHTML}</div>${expandedDatesHTML}`;
 }
 
 setInterval(() => {
