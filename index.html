@@ -2324,6 +2324,145 @@
     border-top: 1px solid var(--border);
   }
 
+
+  /* === v9.6 Share with Teacher & Class/Set Profile Styles === */
+  .student-profile-inputs {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.65rem;
+    flex: 1 1 320px;
+  }
+  .student-class-wrap {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+  }
+  .student-class-wrap label {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    white-space: nowrap;
+  }
+  .student-class-wrap .text-input {
+    width: 112px;
+  }
+  .onboard-name-grid {
+    display: grid;
+    grid-template-columns: 1fr 145px;
+    gap: 0.6rem;
+  }
+  @media (max-width: 560px) {
+    .onboard-name-grid { grid-template-columns: 1fr; }
+  }
+  .btn-share-teacher {
+    background: var(--accent);
+    color: #fff;
+    border-color: var(--accent);
+    font-weight: 700;
+  }
+  .btn-share-teacher:hover {
+    filter: brightness(0.92);
+    background: var(--accent);
+    color: #fff;
+    border-color: var(--accent);
+  }
+  .share-code-box {
+    background: var(--surface-2);
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    padding: 0.75rem;
+    margin: 0.65rem 0;
+  }
+  .share-code-textarea {
+    width: 100%;
+    min-height: 76px;
+    resize: vertical;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.76rem;
+    line-height: 1.4;
+    padding: 0.55rem 0.65rem;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    word-break: break-all;
+  }
+  .share-meta-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    margin-bottom: 0.55rem;
+  }
+  .share-meta-pill {
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 0.2rem 0.55rem;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    border: 1px solid var(--border);
+  }
+  .share-inline-profile {
+    display: grid;
+    grid-template-columns: 1fr 135px;
+    gap: 0.55rem;
+    margin-bottom: 0.65rem;
+  }
+  @media (max-width: 520px) {
+    .share-inline-profile { grid-template-columns: 1fr; }
+  }
+  .share-inline-field label {
+    display: block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    margin-bottom: 0.2rem;
+  }
+  .share-inline-field .text-input {
+    width: 100%;
+  }
+  .share-option-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+    gap: 0.55rem;
+    margin-top: 0.65rem;
+  }
+  .share-option-card {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 0.65rem 0.75rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    justify-content: space-between;
+  }
+  .share-option-card strong { font-size: 0.82rem; }
+  .share-option-card p { font-size: 0.73rem; color: var(--text-muted); line-height: 1.38; margin: 0; }
+  .import-tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.45rem;
+    margin-bottom: 0.85rem;
+  }
+  .import-tab-btn {
+    padding: 0.55rem 0.7rem;
+    border-radius: 9px;
+    border: 1.5px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text);
+    font-weight: 700;
+    font-size: 0.8rem;
+    cursor: pointer;
+    text-align: center;
+  }
+  .import-tab-btn.active {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+
 </style>
 </head>
 <body>
@@ -2410,22 +2549,29 @@
   <!-- Main Dynamic App Root -->
   <div id="app-root"></div>
 
-  <!-- Portable Backup & Google Classroom Reporting Bar -->
-  <section class="utility-bar" id="backup-report-bar" aria-label="Student profile, backup, and PDF reporting">
-    <div class="student-name-wrap">
-      <label for="student-name">Student Name:</label>
-      <input type="text" id="student-name" class="text-input" placeholder="Enter your name for PDF report..." oninput="saveStudentName(this.value)">
+  <!-- Portable Backup, Share with Teacher & Google Classroom Reporting Bar -->
+  <section class="utility-bar" id="backup-report-bar" aria-label="Student profile, teacher sharing, backup, and PDF reporting">
+    <div class="student-profile-inputs">
+      <div class="student-name-wrap">
+        <label for="student-name">Student Name:</label>
+        <input type="text" id="student-name" class="text-input" placeholder="Enter your name..." oninput="saveStudentName(this.value)">
+      </div>
+      <div class="student-class-wrap">
+        <label for="student-class">Class / Set:</label>
+        <input type="text" id="student-class" class="text-input" placeholder="e.g. 11Sc1" maxlength="24" oninput="saveStudentClass(this.value)">
+      </div>
     </div>
     <div class="utility-actions">
+      <button class="btn btn-share-teacher btn-sm" id="share-teacher-bar-btn" onclick="openShareTeacherModal()">&#128228; Share with Teacher</button>
       <button class="btn btn-sm" onclick="exportBackup()">&#8681; Export Backup (.json)</button>
-      <button class="btn btn-sm" onclick="document.getElementById('import-file').click()">&#8679; Import Backup</button>
+      <button class="btn btn-sm" onclick="openImportModal()">&#8679; Import / Restore</button>
       <input type="file" id="import-file" accept=".json" style="display:none" onchange="importBackup(event)">
       <button class="btn btn-primary btn-sm" onclick="printPDFReport()">&#128424; Print / Save PDF Report</button>
       <button class="btn btn-danger-outline btn-sm" onclick="openResetModal()">&#8634; Reset...</button>
     </div>
     <div class="utility-hint">
-      <span><strong>Cloud Tip:</strong> Save your exported backup file to <strong>Google Drive</strong> to continue on another device.</span>
-      <span><strong>Google Classroom:</strong> Click <em>Print / Save PDF Report</em>, choose <em>Save as PDF</em>, and attach it to your assignment.</span>
+      <span><strong>Teacher Check-In:</strong> Click <em>Share with Teacher</em> to copy your short <strong>Progress Code</strong> for Google Forms, Classroom, or Teams.</span>
+      <span><strong>Switching Devices:</strong> Export a <strong>.json backup</strong> to Google Drive (keeps notes too), or restore via <em>Import / Restore</em> using a Progress Code.</span>
     </div>
   </section>
 </main>
@@ -2512,10 +2658,10 @@
           <input type="checkbox" class="reset-sub-opt" id="reset-opt-name" onchange="syncResetCheckboxes()">
           <div class="reset-option-body">
             <div class="reset-option-top">
-              <span class="reset-option-title">Student Name</span>
+              <span class="reset-option-title">Student Name &amp; Class / Set</span>
               <span class="reset-badge" id="reset-count-name">Empty</span>
             </div>
-            <div class="reset-option-desc">Clears the saved student name shown on PDF reports.</div>
+            <div class="reset-option-desc">Clears your saved student name and class/set shown on reports and teacher codes.</div>
           </div>
         </label>
       </div>
@@ -2630,6 +2776,97 @@
   </div>
 </div>
 
+<!-- Share with Teacher Modal (Progress Code + Email + Backup + PDF) -->
+<div class="modal-backdrop" id="share-teacher-modal" onclick="if(event.target===this) closeShareTeacherModal()">
+  <div class="modal" style="max-width:620px;" role="dialog" aria-modal="true" aria-labelledby="share-teacher-title">
+    <div class="section-heading">
+      <h2 id="share-teacher-title">&#128228; Share Progress with Your Teacher</h2>
+      <button type="button" class="btn btn-sm" onclick="closeShareTeacherModal()">&times; Close</button>
+    </div>
+
+    <p style="font-size:0.82rem;color:var(--text-muted);margin-bottom:0.75rem;">
+      Your <strong>Progress Code</strong> packs all of your current RAG ratings into one short line of text that your teacher can paste straight into the St Romero's Teacher Tracker.
+    </p>
+
+    <div class="share-inline-profile">
+      <div class="share-inline-field">
+        <label for="share-name-input">Your Name (required for teacher)</label>
+        <input type="text" id="share-name-input" class="text-input" placeholder="e.g. Maya Patel" oninput="syncProfileFromShareModal()">
+      </div>
+      <div class="share-inline-field">
+        <label for="share-class-input">Class / Set</label>
+        <input type="text" id="share-class-input" class="text-input" placeholder="e.g. 11Sc1" maxlength="24" oninput="syncProfileFromShareModal()">
+      </div>
+    </div>
+
+    <div class="share-code-box">
+      <div class="share-meta-pills" id="share-meta-pills"></div>
+      <label for="share-code-output" style="display:block;font-size:0.74rem;font-weight:700;color:var(--text-muted);margin-bottom:0.3rem;">
+        Your Progress Code (copy &amp; paste into Google Forms, Google Classroom, or Teams):
+      </label>
+      <textarea id="share-code-output" class="share-code-textarea" readonly onclick="this.select()"></textarea>
+      <div style="display:flex;flex-wrap:wrap;gap:0.45rem;margin-top:0.55rem;align-items:center;">
+        <button type="button" class="btn btn-primary btn-sm" id="copy-progress-code-btn" onclick="copyProgressCode()">&#128203; Copy Progress Code</button>
+        <button type="button" class="btn btn-sm" onclick="emailProgressToTeacher()">&#9993; Email to Teacher</button>
+        <span id="share-code-len" style="font-size:0.73rem;color:var(--text-muted);margin-left:auto;"></span>
+      </div>
+    </div>
+
+    <div class="share-option-grid">
+      <div class="share-option-card">
+        <div>
+          <strong>&#8681; Full Backup (.json)</strong>
+          <p>Includes all RAG ratings, timestamps &amp; personal mini-notes. Attach to Google Classroom or save to Google Drive.</p>
+        </div>
+        <button type="button" class="btn btn-sm" onclick="exportBackup()">Download .json File</button>
+      </div>
+      <div class="share-option-card">
+        <div>
+          <strong>&#128424; One-Page PDF Report</strong>
+          <p>Formatted summary of your overall readiness, Paper 1 vs Paper 2 scores, and top Red statements.</p>
+        </div>
+        <button type="button" class="btn btn-sm" onclick="closeShareTeacherModal(); printPDFReport();">Print / Save PDF</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Import / Restore Progress Modal (.json file OR pasted SRPROG1 code) -->
+<div class="modal-backdrop" id="import-modal" onclick="if(event.target===this) closeImportModal()">
+  <div class="modal" style="max-width:540px;" role="dialog" aria-modal="true" aria-labelledby="import-modal-title">
+    <div class="section-heading">
+      <h2 id="import-modal-title">&#8679; Import / Restore Progress</h2>
+      <button type="button" class="btn btn-sm" onclick="closeImportModal()">&times; Close</button>
+    </div>
+
+    <div class="import-tabs" role="tablist">
+      <button type="button" class="import-tab-btn active" id="imp-tab-code" onclick="switchImportTab('code')">&#128203; Paste Progress Code</button>
+      <button type="button" class="import-tab-btn" id="imp-tab-file" onclick="switchImportTab('file')">&#128193; Upload Backup (.json)</button>
+    </div>
+
+    <div id="import-pane-code">
+      <p style="font-size:0.81rem;color:var(--text-muted);margin-bottom:0.55rem;">
+        Paste a <strong>SRPROG1:...</strong> Progress Code to quickly transfer your RAG ratings, name, class, course, and tier onto this device.
+      </p>
+      <textarea id="import-code-input" class="share-code-textarea" placeholder="Paste SRPROG1:... code here"></textarea>
+      <div style="display:flex;justify-content:flex-end;gap:0.45rem;margin-top:0.65rem;">
+        <button type="button" class="btn btn-sm" onclick="closeImportModal()">Cancel</button>
+        <button type="button" class="btn btn-primary btn-sm" onclick="restoreFromProgressCode()">&#10003; Restore Ratings from Code</button>
+      </div>
+    </div>
+
+    <div id="import-pane-file" style="display:none;">
+      <p style="font-size:0.81rem;color:var(--text-muted);margin-bottom:0.7rem;">
+        Choose a previously exported <strong>.json</strong> backup file from your device or Google Drive. This restores all ratings, timestamps, and mini-notes.
+      </p>
+      <div style="display:flex;flex-wrap:wrap;gap:0.5rem;align-items:center;">
+        <button type="button" class="btn btn-primary btn-sm" onclick="document.getElementById('import-file').click()">&#128193; Choose .json Backup File...</button>
+        <button type="button" class="btn btn-sm" onclick="closeImportModal()">Cancel</button>
+      </div>
+    </div>
+  </div>
+</div>
+
 <!-- Print / PDF Report Container -->
 <section id="print-report" aria-hidden="true"></section>
 
@@ -2652,8 +2889,16 @@
     </div>
 
     <div class="onboard-group">
-      <label class="onboard-label" for="onboard-name">1. Your Name (for your personal greeting &amp; PDF reports)</label>
-      <input type="text" id="onboard-name" class="text-input" style="width:100%;" placeholder="e.g. Maya Patel">
+      <div class="onboard-name-grid">
+        <div>
+          <label class="onboard-label" for="onboard-name">1. Your Name (for reports &amp; teacher check-ins)</label>
+          <input type="text" id="onboard-name" class="text-input" style="width:100%;" placeholder="e.g. Maya Patel">
+        </div>
+        <div>
+          <label class="onboard-label" for="onboard-class">Class / Set (optional)</label>
+          <input type="text" id="onboard-class" class="text-input" style="width:100%;" maxlength="24" placeholder="e.g. 11Sc1">
+        </div>
+      </div>
     </div>
 
     <div class="onboard-group">
@@ -2964,11 +3209,11 @@
           </figure>
         </div>
 
-        <h4>E. How to Save a Backup or Export a PDF Report for Google Classroom</h4>
+        <h4>E. How to Share with Your Teacher, Save a Backup, or Export a PDF Report</h4>
         <ol>
-          <li>Scroll to the bottom bar (or click <strong>&#128424; PDF / Backup &#8595;</strong> in the Dashboard welcome card).</li>
-          <li>Confirm your <strong>Student Name</strong> is filled in, then click <strong>&#128424; Print / Save PDF Report</strong> and choose <strong>Save as PDF</strong> in your browser's print dialog to attach a one-page summary to Google Classroom.</li>
-          <li>Click <strong>&#8681; Export Backup (.json)</strong> to download a portable save file you can keep in Google Drive and reload anywhere using <strong>&#8679; Import Backup</strong>.</li>
+          <li><strong>Fastest Teacher Check-In (Progress Code):</strong> Click <strong>&#128228; Share with Teacher</strong> in the Dashboard welcome card or bottom bar, check your <strong>Name</strong> and <strong>Class / Set</strong> (e.g. 11Sc1), and click <strong>Copy Progress Code</strong>. Paste that short <code>SRPROG1:...</code> code straight into your teacher's Google Form, Google Classroom question, or Teams chat.</li>
+          <li><strong>One-Page PDF Report:</strong> Click <strong>&#128424; Print / Save PDF Report</strong> and choose <strong>Save as PDF</strong> in your browser's print dialog to attach a one-page summary to Google Classroom.</li>
+          <li><strong>Portable Backup (.json) &amp; Restore:</strong> Click <strong>&#8681; Export Backup (.json)</strong> to save a full backup (including mini-notes) to Google Drive. Use <strong>&#8679; Import / Restore</strong> on another device to upload your <code>.json</code> file or paste your <code>SRPROG1:...</code> code.</li>
         </ol>
         <div class="ug-shots-grid">
           <figure class="ug-shot" onclick="openGuideLightbox('guide-images/exprort import print report.png', 'Export Backup, Import Backup & PDF Report Bar')">
@@ -4170,6 +4415,7 @@ let state = {
   search: "",
   chip: "all",          // "all"|"R"|"A"|"G"|"U"|"refresh"|"rp"|"math"|"notes"
   studentName: "",
+  studentClass: "",
   redsConquered: 0,
   ratings: {},          // { [id]: { val: "R"|"A"|"G", updated: timestamp } }
   notes: {},            // { [id]: "student mini-note" }
@@ -4190,6 +4436,7 @@ function loadState() {
       if (!state.openSections) state.openSections = {};
       if (!state.openNotes) state.openNotes = {};
       if (!state.yearGroup) state.yearGroup = "Y11";
+      if (typeof state.studentClass !== "string") state.studentClass = "";
       // If returning user already had saved ratings/name before onboarding existed, mark onboarded
       if (parsed.onboarded === undefined && (Object.keys(state.ratings).length > 0 || (state.studentName || "").trim().length > 0)) {
         state.onboarded = true;
@@ -4207,6 +4454,7 @@ function saveState() {
       tier: state.tier,
       onboarded: state.onboarded,
       studentName: state.studentName,
+      studentClass: state.studentClass,
       redsConquered: state.redsConquered,
       ratings: state.ratings,
       notes: state.notes,
@@ -4372,6 +4620,8 @@ function applyChrome() {
     btn.classList.toggle("active", btn.dataset.paper === state.paper);
   });
   document.getElementById("student-name").value = state.studentName || "";
+  const clsEl = document.getElementById("student-class");
+  if (clsEl) clsEl.value = state.studentClass || "";
 }
 
 function toggleTheme() {
@@ -4405,6 +4655,8 @@ function openWelcomeModal() {
   };
   const nameInput = document.getElementById("onboard-name");
   if (nameInput) nameInput.value = state.studentName || "";
+  const classInput = document.getElementById("onboard-class");
+  if (classInput) classInput.value = state.studentClass || "";
   renderLogoInto(document.getElementById("welcome-logo-wrap"));
   syncOnboardCards();
   document.getElementById("welcome-modal").classList.add("open");
@@ -4431,7 +4683,9 @@ function syncOnboardCards() {
 
 function completeOnboarding() {
   const nameVal = (document.getElementById("onboard-name")?.value || "").trim();
+  const classVal = (document.getElementById("onboard-class")?.value || "").trim();
   state.studentName = nameVal;
+  state.studentClass = classVal;
   state.yearGroup = onboardDraft.yearGroup;
   state.course = onboardDraft.course;
   state.tier = onboardDraft.tier;
@@ -4447,6 +4701,7 @@ function setTier(t) { state.tier = t; saveState(); applyChrome(); render(); }
 function setSubject(s) { state.subject = s; state.search = ""; state.chip = "all"; if (s !== "dashboard") state.showSubjectVisual = true; applyChrome(); render(); window.scrollTo({ top: 0, behavior: "smooth" }); }
 function setPaper(p) { state.paper = p; applyChrome(); render(); }
 function saveStudentName(val) { state.studentName = val; saveState(); }
+function saveStudentClass(val) { state.studentClass = val; saveState(); }
 function setSearch(val) { state.search = val; renderSubjectSectionsOnly(); }
 function setChip(c) { state.chip = c; render(); }
 
@@ -4932,11 +5187,13 @@ function closeSprintModal() {
 function exportBackup() {
   const payload = {
     app: "St Romero's GCSE Science Tracker",
+    formatVersion: "9.6",
     exportedAt: new Date().toISOString(),
     yearGroup: state.yearGroup,
     course: state.course,
     tier: state.tier,
     studentName: state.studentName,
+    studentClass: state.studentClass || "",
     redsConquered: state.redsConquered,
     ratings: state.ratings,
     notes: state.notes
@@ -4944,11 +5201,13 @@ function exportBackup() {
   const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
   const a = document.createElement("a");
   const safeName = (state.studentName || "student").replace(/[^a-z0-9]/gi, "_").toLowerCase();
+  const safeCls = (state.studentClass || "").replace(/[^a-z0-9]/gi, "_").toLowerCase();
+  const clsPart = safeCls ? `_${safeCls}` : "";
   a.href = URL.createObjectURL(blob);
-  a.download = `st_romeros_science_${safeName}_${new Date().toISOString().slice(0,10)}.json`;
+  a.download = `st_romeros_science_${safeName}${clsPart}_${new Date().toISOString().slice(0,10)}.json`;
   a.click();
   URL.revokeObjectURL(a.href);
-  showToast("Backup downloaded! Save it to your Google Drive.");
+  showToast("Backup downloaded! Save to Google Drive or attach for your teacher.");
 }
 
 function importBackup(event) {
@@ -4965,10 +5224,13 @@ function importBackup(event) {
       if (data.yearGroup) state.yearGroup = data.yearGroup;
       if (data.course) state.course = data.course;
       if (data.tier) state.tier = data.tier;
-      if (data.studentName) state.studentName = data.studentName;
+      if (typeof data.studentName === "string") state.studentName = data.studentName;
+      if (typeof data.studentClass === "string") state.studentClass = data.studentClass;
+      state.onboarded = true;
       saveState();
       applyChrome();
       render();
+      closeImportModal();
       showToast("Backup restored successfully!");
     } catch (err) {
       alert("Sorry, that file doesn't look like a valid St Romero's Science Tracker backup (.json).");
@@ -4979,6 +5241,254 @@ function importBackup(event) {
 }
 
 /* ============================================================================
+   COMPACT TEACHER PROGRESS CODE (SRPROG1:...) ENCODER & DECODER
+   ============================================================================ */
+function bytesToBase64Url(bytes) {
+  let bin = "";
+  for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+  return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/g, "");
+}
+
+function base64UrlToBytes(b64url) {
+  const clean = b64url.replace(/-/g, "+").replace(/_/g, "/");
+  const pad = clean.length % 4 ? "=".repeat(4 - (clean.length % 4)) : "";
+  const bin = atob(clean + pad);
+  const out = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+  return out;
+}
+
+function encodeProgressCode() {
+  const valMap = { R: 1, A: 2, G: 3 };
+  const sparse = [];
+  let maxIdx = -1;
+  STATEMENTS.forEach((st, idx) => {
+    const v = valMap[state.ratings[st.id]?.val] || 0;
+    if (v) {
+      sparse.push(`${idx.toString(36)}:${v}`);
+      maxIdx = idx;
+    }
+  });
+
+  let mode = "s";
+  let dataStr = sparse.join(",");
+
+  if (maxIdx >= 0 && sparse.length > 50) {
+    const byteLen = Math.ceil((maxIdx + 1) / 4);
+    const buf = new Uint8Array(byteLen);
+    STATEMENTS.forEach((st, idx) => {
+      if (idx > maxIdx) return;
+      const v = valMap[state.ratings[st.id]?.val] || 0;
+      if (v) buf[idx >> 2] |= (v << ((idx & 3) * 2));
+    });
+    const packed = bytesToBase64Url(buf);
+    if (packed.length < dataStr.length) {
+      mode = "b";
+      dataStr = packed;
+    }
+  }
+
+  const payload = {
+    v: 1,
+    n: (state.studentName || "").trim(),
+    cl: (state.studentClass || "").trim(),
+    y: state.yearGroup || "Y11",
+    c: state.course === "trilogy" ? "T" : "S",
+    t: state.tier === "foundation" ? "F" : "H",
+    rc: state.redsConquered || 0,
+    ts: Math.floor(Date.now() / 1000),
+    m: mode,
+    d: dataStr
+  };
+
+  const jsonBytes = new TextEncoder().encode(JSON.stringify(payload));
+  return "SRPROG1:" + bytesToBase64Url(jsonBytes);
+}
+
+function decodeProgressCode(rawText) {
+  const match = String(rawText || "").match(/SRPROG1:[A-Za-z0-9_-]+/);
+  if (!match) throw new Error("No SRPROG1 Progress Code found.");
+  const b64 = match[0].slice("SRPROG1:".length);
+  const bytes = base64UrlToBytes(b64);
+  const payload = JSON.parse(new TextDecoder().decode(bytes));
+  if (!payload || payload.v !== 1) throw new Error("Unsupported Progress Code version.");
+
+  const revMap = { 1: "R", 2: "A", 3: "G" };
+  const ratings = {};
+  const tsMs = (payload.ts ? payload.ts * 1000 : Date.now());
+
+  if (payload.m === "b" && payload.d) {
+    const buf = base64UrlToBytes(payload.d);
+    for (let i = 0; i < STATEMENTS.length; i++) {
+      const byteIdx = i >> 2;
+      if (byteIdx >= buf.length) break;
+      const code = (buf[byteIdx] >> ((i & 3) * 2)) & 3;
+      if (revMap[code]) {
+        ratings[STATEMENTS[i].id] = { val: revMap[code], updated: tsMs };
+      }
+    }
+  } else if (payload.m === "s" && payload.d) {
+    payload.d.split(",").forEach(tok => {
+      const [iStr, vStr] = tok.split(":");
+      const idx = parseInt(iStr, 36);
+      const val = revMap[parseInt(vStr, 10)];
+      if (!isNaN(idx) && STATEMENTS[idx] && val) {
+        ratings[STATEMENTS[idx].id] = { val, updated: tsMs };
+      }
+    });
+  }
+
+  return {
+    studentName: payload.n || "",
+    studentClass: payload.cl || "",
+    yearGroup: payload.y === "Y10" ? "Y10" : "Y11",
+    course: payload.c === "T" ? "trilogy" : "separate",
+    tier: payload.t === "F" ? "foundation" : "higher",
+    redsConquered: Number(payload.rc) || 0,
+    ratings
+  };
+}
+
+function openShareTeacherModal() {
+  const nEl = document.getElementById("share-name-input");
+  const cEl = document.getElementById("share-class-input");
+  if (nEl) nEl.value = state.studentName || "";
+  if (cEl) cEl.value = state.studentClass || "";
+  refreshShareTeacherCode();
+  document.getElementById("share-teacher-modal").classList.add("open");
+}
+
+function closeShareTeacherModal() {
+  const m = document.getElementById("share-teacher-modal");
+  if (m) m.classList.remove("open");
+}
+
+function syncProfileFromShareModal() {
+  state.studentName = document.getElementById("share-name-input")?.value || "";
+  state.studentClass = document.getElementById("share-class-input")?.value || "";
+  saveState();
+  applyChrome();
+  if (state.subject === "dashboard") render();
+  refreshShareTeacherCode();
+}
+
+function refreshShareTeacherCode() {
+  const code = encodeProgressCode();
+  const out = document.getElementById("share-code-output");
+  if (out) out.value = code;
+  const lenEl = document.getElementById("share-code-len");
+  if (lenEl) lenEl.textContent = `${code.length} characters • Ready to paste`;
+
+  const all = getEligibleStatements(null, "all");
+  const st = computeStats(all);
+  const courseLbl = state.course === "trilogy" ? "Trilogy" : "Separate";
+  const tierLbl = state.tier === "foundation" ? "Foundation" : "Higher";
+  const pills = document.getElementById("share-meta-pills");
+  if (pills) {
+    pills.innerHTML = `
+      <span class="share-meta-pill">${state.yearGroup} &bull; ${courseLbl} &bull; ${tierLbl}</span>
+      <span class="share-meta-pill">${st.readiness}% Readiness</span>
+      <span class="share-meta-pill">G:${st.g} &bull; A:${st.a} &bull; R:${st.r}</span>
+      ${state.studentClass ? `<span class="share-meta-pill">Class: ${escapeHTML(state.studentClass)}</span>` : ""}
+    `;
+  }
+}
+
+function copyProgressCode() {
+  const out = document.getElementById("share-code-output");
+  if (!out) return;
+  const code = out.value;
+  if (!(state.studentName || "").trim()) {
+    showToast("Tip: Add your name above so your teacher knows whose code this is!");
+  }
+  const onCopied = () => {
+    const btn = document.getElementById("copy-progress-code-btn");
+    if (btn) {
+      btn.innerHTML = "&#10003; Copied! Ready to Paste";
+      setTimeout(() => { btn.innerHTML = "&#128203; Copy Progress Code"; }, 2200);
+    }
+    showToast("Progress Code copied! Paste it into Google Forms, Classroom, or Teams.");
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(code).then(onCopied).catch(() => {
+      out.focus();
+      out.select();
+      document.execCommand("copy");
+      onCopied();
+    });
+  } else {
+    out.focus();
+    out.select();
+    document.execCommand("copy");
+    onCopied();
+  }
+}
+
+function emailProgressToTeacher() {
+  const code = encodeProgressCode();
+  const all = getEligibleStatements(null, "all");
+  const st = computeStats(all);
+  const name = (state.studentName || "Student").trim();
+  const cls = (state.studentClass || "").trim();
+  const subj = `GCSE Science Tracker Progress - ${name}${cls ? " (" + cls + ")" : ""}`;
+  const body = [
+    `Hello,`,
+    ``,
+    `Here is my St Romero's GCSE Science Tracker progress update:`,
+    `Student: ${name}${cls ? " | Class: " + cls : ""}`,
+    `Course: ${state.yearGroup} ${state.course === "trilogy" ? "Combined Science: Trilogy" : "Separate Science"} (${state.tier === "foundation" ? "Foundation" : "Higher"})`,
+    `Readiness: ${st.readiness}% (${st.g} Green, ${st.a} Amber, ${st.r} Red, ${st.u} Unrated)`,
+    ``,
+    `Teacher Import Code (paste directly into Teacher Edition):`,
+    code
+  ].join("\n");
+  window.location.href = `mailto:?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(body)}`;
+}
+
+function openImportModal() {
+  switchImportTab("code");
+  const inp = document.getElementById("import-code-input");
+  if (inp) inp.value = "";
+  document.getElementById("import-modal").classList.add("open");
+}
+
+function closeImportModal() {
+  const m = document.getElementById("import-modal");
+  if (m) m.classList.remove("open");
+}
+
+function switchImportTab(tab) {
+  document.getElementById("imp-tab-code")?.classList.toggle("active", tab === "code");
+  document.getElementById("imp-tab-file")?.classList.toggle("active", tab === "file");
+  const pCode = document.getElementById("import-pane-code");
+  const pFile = document.getElementById("import-pane-file");
+  if (pCode) pCode.style.display = tab === "code" ? "block" : "none";
+  if (pFile) pFile.style.display = tab === "file" ? "block" : "none";
+}
+
+function restoreFromProgressCode() {
+  const raw = document.getElementById("import-code-input")?.value || "";
+  try {
+    const decoded = decodeProgressCode(raw);
+    state.ratings = decoded.ratings;
+    state.redsConquered = decoded.redsConquered;
+    state.yearGroup = decoded.yearGroup;
+    state.course = decoded.course;
+    state.tier = decoded.tier;
+    if (decoded.studentName) state.studentName = decoded.studentName;
+    if (decoded.studentClass) state.studentClass = decoded.studentClass;
+    state.onboarded = true;
+    saveState();
+    applyChrome();
+    render();
+    closeImportModal();
+    showToast(`Restored ${Object.keys(decoded.ratings).length} ratings from Progress Code!`);
+  } catch (err) {
+    alert("Could not read that Progress Code. Make sure you pasted the full text starting with SRPROG1:");
+  }
+}
+
+/* ============================================================================
    SELECTIVE RESET MODAL (TWO-STEP CONFIRMATION)
    ============================================================================ */
 function openResetModal() {
@@ -4986,11 +5496,13 @@ function openResetModal() {
   const redsCount = state.redsConquered || 0;
   const notesCount = Object.keys(state.notes || {}).length;
   const nameVal = (state.studentName || "").trim();
+  const classVal = (state.studentClass || "").trim();
+  const profileBadge = [nameVal, classVal].filter(Boolean).join(" • ");
 
   document.getElementById("reset-count-ratings").textContent = `${ratingsCount} rated`;
   document.getElementById("reset-count-reds").textContent = `${redsCount}`;
   document.getElementById("reset-count-notes").textContent = `${notesCount} note${notesCount === 1 ? "" : "s"}`;
-  document.getElementById("reset-count-name").textContent = nameVal ? `"${nameVal}"` : "Empty";
+  document.getElementById("reset-count-name").textContent = profileBadge || "Empty";
 
   // Start with everything unchecked so nothing can be wiped accidentally
   document.getElementById("reset-opt-all").checked = false;
@@ -5065,7 +5577,8 @@ function executeSelectedReset() {
   }
   if (document.getElementById("reset-opt-name").checked) {
     state.studentName = "";
-    cleared.push("student name");
+    state.studentClass = "";
+    cleared.push("student name & class");
   }
 
   saveState();
@@ -5179,6 +5692,8 @@ document.addEventListener("keydown", (e) => {
     closeSprintModal();
     closeRefreshModal();
     closeStorageModal();
+    closeShareTeacherModal();
+    closeImportModal();
   }
 });
 
@@ -5223,7 +5738,7 @@ function printPDFReport() {
         </div>
       </div>
       <div class="pr-meta">
-        <div><strong>Student:</strong> ${escapeHTML(state.studentName || "_______________________")}</div>
+        <div><strong>Student:</strong> ${escapeHTML(state.studentName || "_______________________")}${state.studentClass ? ` &nbsp;<strong>Class:</strong> ${escapeHTML(state.studentClass)}` : ""}</div>
         <div><strong>Date:</strong> ${new Date().toLocaleDateString("en-GB", { day:"numeric", month:"long", year:"numeric" })}</div>
       </div>
     </div>
@@ -6049,13 +6564,15 @@ function renderGreetingAndCountdownHTML(overall) {
     </div>
   ` : "";
 
+  const classBadgeTxt = (state.studentClass || "").trim() ? ` &bull; Class ${escapeHTML(state.studentClass.trim())}` : "";
   const greetingHTML = `
     <div class="greeting-banner">
       <div>
         <div class="greeting-title">&#128075; ${greetingText}</div>
-        <div class="greeting-sub">${state.yearGroup} &bull; ${courseLabel} &bull; ${tierLabel}</div>
+        <div class="greeting-sub">${state.yearGroup}${classBadgeTxt} &bull; ${courseLabel} &bull; ${tierLabel}</div>
       </div>
       <div class="greeting-actions">
+        <button type="button" class="btn btn-share-teacher btn-sm" onclick="openShareTeacherModal()" title="Copy a compact Progress Code or export for your teacher">&#128228; Share with Teacher</button>
         <button type="button" class="btn btn-sm" onclick="openWelcomeModal()">&#9998; Edit Profile</button>
         <button type="button" class="btn btn-sm" onclick="scrollToBackupBar()" title="Jump to Backup, PDF Report &amp; Reset tools">&#128424; PDF / Backup &#8595;</button>
         <button type="button" class="btn btn-info-amber btn-sm" onclick="openStorageModal()" title="How your progress is saved on phones, iPads &amp; laptops">&#9888; Important: Saving</button>
@@ -6751,10 +7268,10 @@ function downloadUserGuidePDF() {
     { type: "li", text: "1. In Chemistry, click Periodic Table Insert to open the official AQA Periodic Table layout, search elements by name, symbol, or atomic number, or highlight Group 1, Group 7, Group 0, and Transition Metals." },
     { type: "li", text: "2. In Physics, click Equation Sheet to search all AQA GCSE Physics equations (28 for Trilogy, 35 for Separate Science) and filter by Separate Only or Higher Tier (HT)." },
 
-    { type: "h2", text: "E. How to Save a Backup or Export a PDF Report for Google Classroom" },
-    { type: "li", text: "1. Scroll to the bottom bar (or click PDF / Backup in the Dashboard welcome card)." },
-    { type: "li", text: "2. Confirm your Student Name is filled in, then click Print / Save PDF Report and choose Save as PDF in your browser's print dialog to attach a one-page summary to Google Classroom." },
-    { type: "li", text: "3. Click Export Backup (.json) to download a portable save file you can keep in Google Drive and reload anywhere using Import Backup." },
+    { type: "h2", text: "E. How to Share with Your Teacher, Save a Backup, or Export a PDF Report" },
+    { type: "li", text: "1. Fastest Teacher Check-In (Progress Code): Click Share with Teacher in the Dashboard welcome card or bottom bar, check your Name and Class/Set, and click Copy Progress Code to paste into Google Forms, Classroom, or Teams." },
+    { type: "li", text: "2. One-Page PDF Report: Click Print / Save PDF Report and choose Save as PDF in your browser's print dialog to attach a one-page summary to Google Classroom." },
+    { type: "li", text: "3. Portable Backup (.json) & Restore: Click Export Backup (.json) to save a full backup (including mini-notes) to Google Drive, or use Import / Restore on another device with a .json file or SRPROG1 Progress Code." },
 
     { type: "h1", text: "4. Pro Tips (Revision Habits That Save Time)" },
     { type: "li", text: "- Shared School Chromebooks & Desktop PCs - Always Export to Google Drive: This tracker is designed primarily for home use on your personal laptop, tablet, or phone, where your browser saves progress automatically. On shared school Chromebooks or school desktop PCs, your school account clears temporary browser storage when you log out. Whenever you use a school computer, click Export Backup (.json) and save the file to your Google Drive before signing off - then click Import Backup next lesson to restore everything in seconds." },
@@ -7053,9 +7570,15 @@ function collectHelpTourSteps() {
   }
 
   candidates.push({
+    selector: "#share-teacher-bar-btn",
+    title: "Share with Teacher (Progress Code)",
+    desc: "Generates a short single-line SRPROG1 Progress Code you can copy and paste into a Google Form, Google Classroom question, or Teams chat for your science teacher.",
+    guideSec: "ug-sec-3"
+  });
+  candidates.push({
     selector: "#backup-report-bar",
-    title: "Backup (.json), Google Classroom PDF & Reset",
-    desc: "Save a portable .json backup to Google Drive (essential on shared school Chromebooks), print a one-page PDF Report for Google Classroom, or reset ratings/notes.",
+    title: "Profile, Backup (.json), Google Classroom PDF & Reset",
+    desc: "Set your Name and Class/Set, save a portable .json backup to Google Drive, restore from a file or Progress Code, print a one-page PDF Report, or reset data.",
     guideSec: "ug-sec-3"
   });
 
